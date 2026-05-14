@@ -1,0 +1,2198 @@
+Current time Tue Mar 10 15:24:24 EDT 2026
+Global Scratch directory (will move after job completion): /n/netscratch/joonholee_lab/Lab/pjrobinson/cohesive_test_65261139
+Local Scratch directory (for working): /scratch/cohesive_test_65261139
+job will start with empty scratch folder
+Files in the local scratch directory:
+                  Welcome to Q-Chem
+           with Periodic Boundary Condition
+     A Quantum Leap Into The Future Of Chemistry
+
+ Adam Rettig, Xintian Feng, Meng-Fu Chen, Hieu Dinh, Anton Ni,
+ Stephen Quiton, Paul J. Robinson, Jinghong Zhang, Joonho Lee
+
+Contributors to earlier versions of Q-Chem not listed above:
+ Evgeny Epifanovsky, Leo Cunha, Jerome F. Gonthier, Kuan-Yu Liu
+ Input file: neon_sc2_eda.in
+ Scratch folder: /scratch/cohesive_test_65261139
+ Auxillary files located at: /n/home07/pjrobinson/work/qcpbc/qcaux
+ Q-Chem begins on Tue Mar 10 15:24:25 2026
+
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $lattice
+ 3 ! dimension
+ 0.00000000000000 7.00000000000000 7.00000000000000
+ 7.00000000000000 0.00000000000000 7.00000000000000
+ 7.00000000000000 7.00000000000000 0.00000000000000
+ $end
+ 
+ $unitcell
+ absolute
+ 0 1
+ --
+ 0 1
+ Ne 3.5000000000 3.5000000000 3.5000000000 
+ Ne 7.0000000000 7.0000000000 3.5000000000 
+ Ne 7.0000000000 3.5000000000 7.0000000000 
+ Ne 10.5000000000 7.0000000000 7.0000000000 
+ Ne 3.5000000000 7.0000000000 7.0000000000 
+ Ne 7.0000000000 10.5000000000 7.0000000000 
+ Ne 7.0000000000 7.0000000000 10.5000000000 
+ Ne 10.5000000000 10.5000000000 10.5000000000 
+ --
+ 0 1
+ Ne 0.0000000000 0.0000000000 0.0000000000 
+ Ne 3.5000000000 3.5000000000 0.0000000000 
+ Ne 3.5000000000 0.0000000000 3.5000000000 
+ Ne 7.0000000000 3.5000000000 3.5000000000 
+ Ne 0.0000000000 3.5000000000 3.5000000000 
+ Ne 3.5000000000 7.0000000000 3.5000000000 
+ Ne 3.5000000000 3.5000000000 7.0000000000 
+ Ne 7.0000000000 7.0000000000 7.0000000000 
+ $end
+ 
+ $rem
+    jobtype  eda
+    eda_bsse  true
+    bsse_pad  5.05
+    frgm_method  stoll
+    cohesive_eda  false
+    method  pbe
+    kecut  3000
+    dft_d  4
+    scf_convergence  5
+    scf_guess  fragmo
+    scf_print_frgm  true
+    scf_algorithm  gdm
+    basis  def2-TZVPD
+    aux_basis  rij-def2-TZVP
+    input_bohr  false
+    symmetry  false
+    mp_mesh  [1, 1, 1]
+    grid_type_xc  1
+    mem_total  50000
+    threads  32
+    gpw_method  shellpair
+    integral_direct  true
+    bvk_cgto  true
+    thresh  14
+    madelung  false
+    omega  0.5
+    do_rij_bigmem  true
+    automate_g  true
+    is_basis_uctr  false
+    thresh_1e2c_sp  1e-14
+    thresh_2e3c_bra_ket_sep  1e-10
+    thresh_2e2c_sr  1e-18
+    thresh_g  1e-10
+    MAX_SCF_CYCLES  500
+ $end
+ 
+ 
+ $rem_frgm
+    incfock  1000
+ $end
+ 
+ 
+ $comment
+     
+ $end
+ 
+ 
+ -------------------------------------------------------------
+ Running PBC job
+
+ Requested Exchange Correlation Functionals: 
+  DFT Exchange:  1.00000 pbe_x
+  DFT Correlation:  1.00000 pbe_c
+ using 32 threads for computing.
+ ---------------------------------------------------------------
+      Coordinates of Atoms in Central Unit Cell (Angstroms)
+    I     Atom         X            Y            Z
+ ---------------------------------------------------------------
+    1      Ne      3.500000     3.500000     3.500000
+    2      Ne      7.000000     7.000000     3.500000
+    3      Ne      7.000000     3.500000     7.000000
+    4      Ne     10.500000     7.000000     7.000000
+    5      Ne      3.500000     7.000000     7.000000
+    6      Ne      7.000000    10.500000     7.000000
+    7      Ne      7.000000     7.000000    10.500000
+    8      Ne     10.500000    10.500000    10.500000
+    9      Ne      0.000000     0.000000     0.000000
+   10      Ne      3.500000     3.500000     0.000000
+   11      Ne      3.500000     0.000000     3.500000
+   12      Ne      7.000000     3.500000     3.500000
+   13      Ne      0.000000     3.500000     3.500000
+   14      Ne      3.500000     7.000000     3.500000
+   15      Ne      3.500000     3.500000     7.000000
+   16      Ne      7.000000     7.000000     7.000000
+ ---------------------------------------------------------------
+ ---------------------------------------------------------------
+      Multiple Fragments Specified In Input File
+          Number of Fragments: 2
+ ---------------------------------------------------------------
+     Fragment: 0 Charge: 0 Multiplicity: 1
+ ---------------------------------------------------------------
+      Coordinates of Atoms in Central Unit Cell (Angstroms)
+    I     Atom         X            Y            Z
+ ---------------------------------------------------------------
+    1      Ne      1.852120     1.852120     1.852120
+    2      Ne      3.704240     3.704240     1.852120
+    3      Ne      3.704240     1.852120     3.704240
+    4      Ne      5.556361     3.704240     3.704240
+    5      Ne      1.852120     3.704240     3.704240
+    6      Ne      3.704240     5.556361     3.704240
+    7      Ne      3.704240     3.704240     5.556361
+    8      Ne      5.556361     5.556361     5.556361
+ ---------------------------------------------------------------
+     Fragment: 1 Charge: 0 Multiplicity: 1
+ ---------------------------------------------------------------
+      Coordinates of Atoms in Central Unit Cell (Angstroms)
+    I     Atom         X            Y            Z
+ ---------------------------------------------------------------
+    1      Ne      0.000000     0.000000     0.000000
+    2      Ne      1.852120     1.852120     0.000000
+    3      Ne      1.852120     0.000000     1.852120
+    4      Ne      3.704240     1.852120     1.852120
+    5      Ne      0.000000     1.852120     1.852120
+    6      Ne      1.852120     3.704240     1.852120
+    7      Ne      1.852120     1.852120     3.704240
+    8      Ne      3.704240     3.704240     3.704240
+ ---------------------------------------------------------------
+ --------------------------------------------------
+              Lattice Vectors (Angstroms)
+              X            Y            Z
+ --------------------------------------------------
+   a1       0.000000     7.000000     7.000000
+   a2       7.000000     0.000000     7.000000
+   a3       7.000000     7.000000     0.000000
+ --------------------------------------------------
+ --------------------------------------------------
+       Reciprocal Lattice Vectors (Angstroms^-1)
+              X            Y            Z
+ --------------------------------------------------
+   b1      -0.448799     0.448799     0.448799
+   b2       0.448799    -0.448799     0.448799
+   b3       0.448799     0.448799    -0.448799
+ --------------------------------------------------
+
+ ---------------------------------------------------------------
+    Computing Frozen and Polarization Energy Contributions
+ ---------------------------------------------------------------
+
+ SCF-MI Single-point calculations 
+
+ K-Points calculation started.
+
+ There are 640 basis functions in the central unit cell.
+ There are 343 image cells after screening.
+ There are 225 image cells for CGTO evaluation after screening.
+ Real-Space grid for FFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for FFT: (63,63,63)
+ There are 2048383 real-space grid points.
+ Grid for AFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for AFT: (63,63,63)
+ There are 2048383 real-space grid points.
+
+ There are 51424 atom-centered grid points.
+
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ GPW method = shellpair
+ Total System:  Spacegroup symmetry group: Pm-3m  (hall_number: 517)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #0:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #1:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Largest common:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Monkhorst-Pack mesh is [1,1,1]
+ 1 k-points -> 1 irreducible k-points
+Symmetry reduced SCF is OFF
+ There are 1 k points.
+ GPW method = shellpair
+ ====== Initialize compute kernels for all-electron RI-J (kpts) ====== 
+ ========================================================== 
+ Range-separated parameter omega        = 0.500000000000000000
+ Threshold for 1e2c shellpair           = 0.000000000000010000
+ Threshold for 2e2c SR integral         = 0.000000000000000001
+ Threshold for 2e3c SR integral         = 0.000000000100000000
+ Threshold for AFT G-space screening is = 0.000000000100000000
+ The exponent cutoff for C/D classification (omega2 / 2) is  = 0.000010000000000000
+ ========================================================== 
+ === Process the basis set for RI calculation (exp_cutoff = 0.000010000000000000 ) === 
+nshells_b1 before uncontraction = 224
+nshells_b1 after uncontraction = 224
+nshells_baux before uncontraction = 240
+nshells_baux after uncontraction = 240
+===============================================
+nbsf total   = 640
+nbsf compact = 640
+nbsf diffuse = 0
+naux total   = 784
+naux compact = 784
+naux diffuse = 0
+nshells_bnuc = 16
+
+================= Automatically determine grid size for reciprocal space summation =================
+ Range-separated parameter = 0.50000000000000 and G-space screening threshold = 0.00000000010000
+The number of grid points along each axis dimension is (13, 13, 13)
+Total number of grid points = 19683
+
+No pseudopotential is requested, update FFT grid to AFT grid
+
+
+ Considering 2 fragments
+SCFMI starting with occupations equal accross all k-points
+AOs per fragment:           320          320
+Alpha electrons per fragment:         40        40
+Beta electrons per fragment:         40        40
+ == 0-th k-point nmo = 640 (0.00000,0.00000,0.00000) ==
+
+ Aufbau occupation scheme, occupation determined by eigenvalue
+SCFMI starts from fragmo guess
+ ---------------------------------------------------------------
+      Running Individual Job for Fragment 0
+ ---------------------------------------------------------------
+    Fragment Input file: /scratch/cohesive_test_65261139/frgmt_0/frgmt_input.in
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $molecule
+ 0 1.000000
+ Ne 3.5000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 3.5000000000000000 7.0000000000000000 
+ Ne 10.5000000000000000 7.0000000000000000 7.0000000000000000 
+ Ne 3.5000000000000000 7.0000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 10.5000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 10.5000000000000000 
+ Ne 10.5000000000000000 10.5000000000000000 10.5000000000000000 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 5.05 
+ cohesive_eda false 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ basis def2-tzvpd 
+ aux_basis rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 50000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 523 
+ $end
+ 
+ $comment
+ 
+ $end
+ 
+ $basis
+ Ne     0
+ S    6   1.00
+ 45069.4640220              0.21687155182D-03
+ 6755.9768656              0.16812736757D-02
+ 1537.6502864              0.87356062782D-02
+ 435.51697667             0.35361266922D-01
+ 142.28655638             0.11321521454
+ 51.692153804            0.26654653104
+ S    2   1.00
+ 20.315870490            0.39631959951
+ 8.2021942646           0.25582811251
+ S    1   1.00
+ 1.9681276278           1.0000000
+ S    1   1.00
+ 0.77904756001          1.0000000
+ S    1   1.00
+ 0.30229502043          1.0000000
+ S    1   1.00
+ 0.11246533684          1.0000000
+ P    4   1.00
+ 99.782996032            0.65569234163D-02
+ 23.176124101            0.45888009138D-01
+ 7.1163945872           0.17331287812
+ 2.4418711435           0.36475267512
+ P    1   1.00
+ 0.83389605766           .43831075171
+ P    1   1.00
+ 0.26607311301           .24160029835
+ P    1   1.00
+ 0.71067552401D-01      1.0000000
+ D    1   1.00
+ 4.01400000             1.0000000
+ D    1   1.00
+ 1.09600000             1.0000000
+ D    1   1.00
+ 0.23044808390          1.0000000
+ F    1   1.00
+ 2.54400000             1.0000000
+ ****
+ $end
+ 
+ $aux_basis
+ Ne     0
+ S    7   1.00
+ 4165.3443917              0.2215380
+ 1475.2326437              0.4503030
+ 549.2884359              1.5166656
+ 214.3631494              3.3680211
+ 87.3657300              5.1165136
+ 37.0296590              3.1485977
+ 16.2441770             -0.1945455
+ S    1   1.00
+ 7.3360628              0.1247267
+ S    1   1.00
+ 3.3907965              1.5785951
+ S    1   1.00
+ 1.5939747              1.2555710
+ S    1   1.00
+ 0.7570527              0.3695086
+ S    1   1.00
+ 0.3608023              0.0368256
+ P    2   1.00
+ 61.2                   -0.0346332
+ 16.7                   -0.0096069
+ P    1   1.00
+ 4.92                   0.0762067
+ P    1   1.00
+ 1.52                   1.0000000
+ P    1   1.00
+ 0.48                   1.0000000
+ D    2   1.00
+ 37.17                  -0.0113316
+ 8.41                  -0.0467639
+ D    1   1.00
+ 2.25                   1.0000000
+ D    1   1.00
+ 0.64                   1.0000000
+ F    2   1.00
+ 3.51                   1.0
+ 1.14                   1.0
+ G    1   1.00
+ 2.00                   1.0000000
+ ****
+ $end
+ 
+ 
+ 
+ -------------------------------------------------------------
+ Running molecular job
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 50000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  has_aux_basis_section
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ ------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+    I Atom            X                   Y                   Z
+ ------------------------------------------------------------------------
+    1   Ne        3.5000000007        3.5000000007        3.5000000007
+    2   Ne        7.0000000014        7.0000000014        3.5000000007
+    3   Ne        7.0000000014        3.5000000007        7.0000000014
+    4   Ne       10.5000000020        7.0000000014        7.0000000014
+    5   Ne        3.5000000007        7.0000000014        7.0000000014
+    6   Ne        7.0000000014       10.5000000020        7.0000000014
+    7   Ne        7.0000000014        7.0000000014       10.5000000020
+    8   Ne       10.5000000020       10.5000000020       10.5000000020
+ ------------------------------------------------------------------------
+ Running RSCF with 40 alpha, 40 beta electrons,
+nmo = 320, and 320 basis functions, 25736 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+   13    -128.8594921013      1.61e-06  Convergence criterion met
+ ----------------------------------------------
+ Integrated density by DFT XC:
+   Number of electrons = 10
+   Numerical integral  =    10.000000017611
+   Relative error      =     0.0000001761 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -1030.8761292021
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -1030.8761291416      5.74e-05   Normal BFGS step
+    2   -1030.8761292595      7.88e-05  Line search: overstep
+    3   -1030.8761292612      9.64e-06   Normal BFGS step
+    3   -1030.8761292612      9.64e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -2.77701365091852
+ DFT Exchange                    Energy = -96.22133478027925
+ Empirical Dispersion Correction Energy =  -0.00019540971999
+ Kinetic                         Energy = 1028.05228719542879
+ Nuclear Attraction              Energy = -2999.60969779808056
+ Nuclear Repulsion               Energy = 256.51618755515835
+ SEOQF                           Energy =  -0.00000000000000
+ Total Coulomb                   Energy = 783.16363762718458
+ ----------------------------------------------
+ Final SCF energy is -1030.8761292612
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.4904    -0.4904    -0.4903    -0.4903    -0.4903    -0.4903    -0.4903    -0.4903
+ -- Lowest 8 Virtual --
+     0.0150     0.0309     0.0502     0.0502     0.0523     0.0714     0.0714     0.0834
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 2.33 s
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    79.999902303245
+   Relative error      =     0.0001221209 %
+
+ Total energy is -1030.8761292612
+ Total time for computing energy nuclear gradient: 3.52 s
+
+ ---------------------------------------------------------------
+      Running Individual Job for Fragment 1
+ ---------------------------------------------------------------
+    Fragment Input file: /scratch/cohesive_test_65261139/frgmt_1/frgmt_input.in
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $molecule
+ 0 1.000000
+ Ne 0.0000000000000000 0.0000000000000000 0.0000000000000000 
+ Ne 3.5000000000000000 3.5000000000000000 0.0000000000000000 
+ Ne 3.5000000000000000 0.0000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 0.0000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 3.5000000000000000 7.0000000000000000 3.5000000000000000 
+ Ne 3.5000000000000000 3.5000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 7.0000000000000000 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 5.05 
+ cohesive_eda false 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ basis def2-tzvpd 
+ aux_basis rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 50000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 523 
+ $end
+ 
+ $comment
+ 
+ $end
+ 
+ $basis
+ Ne     0
+ S    6   1.00
+ 45069.4640220              0.21687155182D-03
+ 6755.9768656              0.16812736757D-02
+ 1537.6502864              0.87356062782D-02
+ 435.51697667             0.35361266922D-01
+ 142.28655638             0.11321521454
+ 51.692153804            0.26654653104
+ S    2   1.00
+ 20.315870490            0.39631959951
+ 8.2021942646           0.25582811251
+ S    1   1.00
+ 1.9681276278           1.0000000
+ S    1   1.00
+ 0.77904756001          1.0000000
+ S    1   1.00
+ 0.30229502043          1.0000000
+ S    1   1.00
+ 0.11246533684          1.0000000
+ P    4   1.00
+ 99.782996032            0.65569234163D-02
+ 23.176124101            0.45888009138D-01
+ 7.1163945872           0.17331287812
+ 2.4418711435           0.36475267512
+ P    1   1.00
+ 0.83389605766           .43831075171
+ P    1   1.00
+ 0.26607311301           .24160029835
+ P    1   1.00
+ 0.71067552401D-01      1.0000000
+ D    1   1.00
+ 4.01400000             1.0000000
+ D    1   1.00
+ 1.09600000             1.0000000
+ D    1   1.00
+ 0.23044808390          1.0000000
+ F    1   1.00
+ 2.54400000             1.0000000
+ ****
+ $end
+ 
+ $aux_basis
+ Ne     0
+ S    7   1.00
+ 4165.3443917              0.2215380
+ 1475.2326437              0.4503030
+ 549.2884359              1.5166656
+ 214.3631494              3.3680211
+ 87.3657300              5.1165136
+ 37.0296590              3.1485977
+ 16.2441770             -0.1945455
+ S    1   1.00
+ 7.3360628              0.1247267
+ S    1   1.00
+ 3.3907965              1.5785951
+ S    1   1.00
+ 1.5939747              1.2555710
+ S    1   1.00
+ 0.7570527              0.3695086
+ S    1   1.00
+ 0.3608023              0.0368256
+ P    2   1.00
+ 61.2                   -0.0346332
+ 16.7                   -0.0096069
+ P    1   1.00
+ 4.92                   0.0762067
+ P    1   1.00
+ 1.52                   1.0000000
+ P    1   1.00
+ 0.48                   1.0000000
+ D    2   1.00
+ 37.17                  -0.0113316
+ 8.41                  -0.0467639
+ D    1   1.00
+ 2.25                   1.0000000
+ D    1   1.00
+ 0.64                   1.0000000
+ F    2   1.00
+ 3.51                   1.0
+ 1.14                   1.0
+ G    1   1.00
+ 2.00                   1.0000000
+ ****
+ $end
+ 
+ 
+ 
+ -------------------------------------------------------------
+ Running molecular job
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 50000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  has_aux_basis_section
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ ------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+    I Atom            X                   Y                   Z
+ ------------------------------------------------------------------------
+    1   Ne        0.0000000000        0.0000000000        0.0000000000
+    2   Ne        3.5000000007        3.5000000007        0.0000000000
+    3   Ne        3.5000000007        0.0000000000        3.5000000007
+    4   Ne        7.0000000014        3.5000000007        3.5000000007
+    5   Ne        0.0000000000        3.5000000007        3.5000000007
+    6   Ne        3.5000000007        7.0000000014        3.5000000007
+    7   Ne        3.5000000007        3.5000000007        7.0000000014
+    8   Ne        7.0000000014        7.0000000014        7.0000000014
+ ------------------------------------------------------------------------
+ Running RSCF with 40 alpha, 40 beta electrons,
+nmo = 320, and 320 basis functions, 25736 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+   13    -128.8594921013      1.61e-06  Convergence criterion met
+ ----------------------------------------------
+ Integrated density by DFT XC:
+   Number of electrons = 10
+   Numerical integral  =    10.000000017611
+   Relative error      =     0.0000001761 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -1030.8761292021
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -1030.8761291416      5.74e-05   Normal BFGS step
+    2   -1030.8761292595      7.88e-05  Line search: overstep
+    3   -1030.8761292612      9.64e-06   Normal BFGS step
+    3   -1030.8761292612      9.64e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -2.77701365091853
+ DFT Exchange                    Energy = -96.22133478027932
+ Empirical Dispersion Correction Energy =  -0.00019540971999
+ Kinetic                         Energy = 1028.05228719542970
+ Nuclear Attraction              Energy = -2999.60969779808420
+ Nuclear Repulsion               Energy = 256.51618755515835
+ SEOQF                           Energy =  -0.00000000000000
+ Total Coulomb                   Energy = 783.16363762718493
+ ----------------------------------------------
+ Final SCF energy is -1030.8761292612
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.4904    -0.4904    -0.4903    -0.4903    -0.4903    -0.4903    -0.4903    -0.4903
+ -- Lowest 8 Virtual --
+     0.0150     0.0309     0.0502     0.0502     0.0523     0.0714     0.0714     0.0834
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 2.38 s
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    79.999902303245
+   Relative error      =     0.0001221209 %
+
+ Total energy is -1030.8761292612
+ Total time for computing energy nuclear gradient: 3.52 s
+
+Constructing the gas phase orbitals in lattice
+
+ K-Points calculation started.
+
+ There are 640 basis functions in the central unit cell.
+ There are 343 image cells after screening.
+ There are 225 image cells for CGTO evaluation after screening.
+ Real-Space grid for FFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for FFT: (63,63,63)
+ There are 2048383 real-space grid points.
+ Grid for AFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for AFT: (63,63,63)
+ There are 2048383 real-space grid points.
+
+ There are 51424 atom-centered grid points.
+
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ GPW method = shellpair
+ Total System:  Spacegroup symmetry group: Pm-3m  (hall_number: 517)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #0:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #1:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Largest common:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Monkhorst-Pack mesh is [1,1,1]
+ 1 k-points -> 1 irreducible k-points
+Symmetry reduced SCF is OFF
+ There are 1 k points.
+ GPW method = shellpair
+ ====== Initialize compute kernels for all-electron RI-J (kpts) ====== 
+ ========================================================== 
+ Range-separated parameter omega        = 0.500000000000000000
+ Threshold for 1e2c shellpair           = 0.000000000000010000
+ Threshold for 2e2c SR integral         = 0.000000000000000001
+ Threshold for 2e3c SR integral         = 0.000000000100000000
+ Threshold for AFT G-space screening is = 0.000000000100000000
+ The exponent cutoff for C/D classification (omega2 / 2) is  = 0.000010000000000000
+ ========================================================== 
+ === Process the basis set for RI calculation (exp_cutoff = 0.000010000000000000 ) === 
+nshells_b1 before uncontraction = 224
+nshells_b1 after uncontraction = 224
+nshells_baux before uncontraction = 240
+nshells_baux after uncontraction = 240
+===============================================
+nbsf total   = 640
+nbsf compact = 640
+nbsf diffuse = 0
+naux total   = 784
+naux compact = 784
+naux diffuse = 0
+nshells_bnuc = 16
+
+================= Automatically determine grid size for reciprocal space summation =================
+ Range-separated parameter = 0.50000000000000 and G-space screening threshold = 0.00000000010000
+The number of grid points along each axis dimension is (13, 13, 13)
+Total number of grid points = 19683
+
+No pseudopotential is requested, update FFT grid to AFT grid
+
+ ---------------------------------------------------------------
+     EDA Progress 
+ ---------------------------------------------------------------
+ Isolated Fragments:
+     Fragment  0, -1030.876129261
+     Fragment  1, -1030.876129261
+     -----------------------------
+             Sum, -2061.752258522
+--------------------
+
+After fragmo guess. SCFMI begins with: 
+ == 0-th k-point (0.0000,0.0000,0.0000)
+     Alpha electrons per fragment: 40, 40
+     Beta electrons per fragment:  40, 40
+
+
+Compute (P|Q) and solve linear equation on the fly!
+ ----------------------------------------------
+ SCFMI Frozen energy: -2061.7629256771
+ D3 correction      Energy =  -0.00575064266298
+ DFT Correlation    Energy =  -5.55595116282961
+ DFT Exchange       Energy = -192.46045110817766
+ Kinetic            Energy = 2056.17600962116876
+ Nuclear Attraction Energy = -4298.33061998834273
+ Nuclear Repulsion  Energy = -343.18472381578113
+ Total Coulomb      Energy = 721.59856141949570
+
+Info for fragment #0
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (0.00000,0.00000,0.00000) occupation: 40==
+ -30.42021 -30.42020 -30.42018 -30.42018 -30.42016 -30.42016 -30.42016 -30.42016 -1.26132 -1.26130
+ -1.26130 -1.26130 -1.26129 -1.26128 -1.26125 -1.26125 -0.42016 -0.42016 -0.42016 -0.42010
+ -0.41991 -0.41984 -0.41984 -0.41916 -0.41916 -0.41869 -0.41863 -0.41844 -0.41844 -0.41834
+ -0.41834 -0.41824 -0.41824 -0.41822 -0.41820 -0.41805 -0.41797 -0.41797 -0.41795 -0.41795
+ 0.08148 0.11766 0.11851 0.11851 0.12354 0.12464 0.14249 0.14249 0.14521 0.14521
+ 0.14626 0.14626 0.15340 0.15448 0.15448 0.15962 0.16741 0.16741 0.16881 0.18270
+ 0.18270 0.18677 0.18830 0.19107 0.20271 0.20493 0.20637 0.20637 0.21073 0.21073
+ 0.22994 0.22994 0.61481 0.61481 0.61501 0.62229 0.62229 0.62304 0.62346 0.62393
+ 0.62423 0.62423 0.62469 0.62469 0.62621 0.62621 0.62752 0.62885 0.63116 0.63116
+ 0.63196 0.63196 0.63292 0.63421 0.63421 0.63950 0.63950 0.64049 0.64049 0.64423
+ 0.64713 0.64867 0.64867 0.64880 0.64900 0.64900 0.64935 0.64935 0.65006 0.65392
+ 0.65392 0.65403 0.80852 0.80852 0.81985 0.81985 0.85494 0.85942 0.86048 0.86096
+ 0.86096 0.86467 0.86918 0.86918 0.87101 0.87432 0.87597 0.87607 0.87668 0.87668
+ 0.87804 0.87804 0.89926 0.89926 0.91485 0.91485 1.05472 1.13450 1.13738 1.13826
+ 1.13826 1.15013 1.16783 1.16783 2.77056 2.77056 2.77136 2.77178 2.77178 2.77204
+ 2.77246 2.77246 2.77276 2.77276 2.77318 2.77348 2.77370 2.77393 2.77427 2.77427
+ 2.77443 2.77443 2.77474 2.77474 2.77529 2.77529 2.77810 2.77810 2.77828 2.77990
+ 2.77990 2.78001 2.78143 2.78187 2.78187 2.78190 2.78190 2.78260 2.78322 2.78322
+ 2.78398 2.78506 2.78662 2.78662 3.91071 3.91071 3.91265 3.91265 3.91541 3.91584
+ 3.91584 3.91750 3.91750 3.91807 3.92115 3.93155 3.93200 3.93658 3.93658 3.94067
+ 3.94843 3.94843 3.95217 3.95431 3.95431 3.95976 3.96479 3.96479 4.74279 4.79349
+ 4.80635 4.80635 4.81176 4.81179 4.83124 4.83124 8.95091 8.95091 8.95091 8.95091
+ 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091
+ 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092
+ 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95093 8.95093 8.95093
+ 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093
+ 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093
+ 8.95093 8.95093 10.63579 10.63579 10.63593 10.63593 10.63608 10.63612 10.63645 10.63645
+ 10.63645 10.63645 10.63672 10.63677 10.63692 10.63695 10.63695 10.63721 10.63724 10.63724
+ 10.63726 10.63726 10.63729 10.63729 10.63861 10.63884 10.63884 10.63958 10.63958 10.64025
+ 10.64026 10.64055 10.64055 10.64087 10.64087 10.64097 10.64134 10.64134 10.64194 10.64211
+ 10.64304 10.64304 71.43853 71.48648 71.50164 71.50164 71.50729 71.50962 71.52652 71.52652
+
+ ---------------------------------------------------------------------------
+ VBM is at 0-th k-point with -11.37287 eV
+ CBM is at 0-th k-point with 2.21713 eV
+ Band gap is 13.59000 eV
+
+Info for fragment #1
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (0.00000,0.00000,0.00000) occupation: 40==
+ -30.42021 -30.42020 -30.42018 -30.42018 -30.42016 -30.42016 -30.42016 -30.42016 -1.26132 -1.26130
+ -1.26130 -1.26130 -1.26129 -1.26128 -1.26125 -1.26125 -0.42016 -0.42016 -0.42016 -0.42010
+ -0.41991 -0.41984 -0.41984 -0.41916 -0.41916 -0.41869 -0.41863 -0.41844 -0.41844 -0.41834
+ -0.41834 -0.41824 -0.41824 -0.41822 -0.41820 -0.41805 -0.41797 -0.41797 -0.41795 -0.41795
+ 0.08148 0.11766 0.11851 0.11851 0.12354 0.12464 0.14249 0.14249 0.14521 0.14521
+ 0.14626 0.14626 0.15340 0.15448 0.15448 0.15962 0.16741 0.16741 0.16881 0.18270
+ 0.18270 0.18677 0.18830 0.19107 0.20271 0.20493 0.20637 0.20637 0.21073 0.21073
+ 0.22994 0.22994 0.61481 0.61481 0.61501 0.62229 0.62229 0.62304 0.62346 0.62393
+ 0.62423 0.62423 0.62469 0.62469 0.62621 0.62621 0.62752 0.62885 0.63116 0.63116
+ 0.63196 0.63196 0.63292 0.63421 0.63421 0.63950 0.63950 0.64049 0.64049 0.64423
+ 0.64713 0.64867 0.64867 0.64880 0.64900 0.64900 0.64935 0.64935 0.65006 0.65392
+ 0.65392 0.65403 0.80852 0.80852 0.81985 0.81985 0.85494 0.85942 0.86048 0.86096
+ 0.86096 0.86467 0.86918 0.86918 0.87101 0.87432 0.87597 0.87607 0.87668 0.87668
+ 0.87804 0.87804 0.89926 0.89926 0.91485 0.91485 1.05472 1.13450 1.13738 1.13826
+ 1.13826 1.15013 1.16783 1.16783 2.77056 2.77056 2.77136 2.77178 2.77178 2.77204
+ 2.77246 2.77246 2.77276 2.77276 2.77318 2.77348 2.77370 2.77393 2.77427 2.77427
+ 2.77443 2.77443 2.77474 2.77474 2.77529 2.77529 2.77810 2.77810 2.77828 2.77990
+ 2.77990 2.78001 2.78143 2.78187 2.78187 2.78190 2.78190 2.78260 2.78322 2.78322
+ 2.78398 2.78506 2.78662 2.78662 3.91071 3.91071 3.91265 3.91265 3.91541 3.91584
+ 3.91584 3.91750 3.91750 3.91807 3.92115 3.93155 3.93200 3.93658 3.93658 3.94067
+ 3.94843 3.94843 3.95217 3.95431 3.95431 3.95976 3.96479 3.96479 4.74279 4.79349
+ 4.80635 4.80635 4.81176 4.81179 4.83124 4.83124 8.95091 8.95091 8.95091 8.95091
+ 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091 8.95091
+ 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092
+ 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95092 8.95093 8.95093 8.95093
+ 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093
+ 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093 8.95093
+ 8.95093 8.95093 10.63579 10.63579 10.63593 10.63593 10.63608 10.63612 10.63645 10.63645
+ 10.63645 10.63645 10.63672 10.63677 10.63692 10.63695 10.63695 10.63721 10.63724 10.63724
+ 10.63726 10.63726 10.63729 10.63729 10.63861 10.63884 10.63884 10.63958 10.63958 10.64025
+ 10.64026 10.64055 10.64055 10.64087 10.64087 10.64097 10.64134 10.64134 10.64194 10.64211
+ 10.64304 10.64304 71.43853 71.48648 71.50164 71.50164 71.50729 71.50962 71.52652 71.52652
+
+ ---------------------------------------------------------------------------
+ VBM is at 0-th k-point with -11.37287 eV
+ CBM is at 0-th k-point with 2.21713 eV
+ Band gap is 13.59000 eV
+
+
+ ----------------------------------------------
+ Guess energy: -2061.7629256771
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -2061.7632492651      3.95e-03   Normal BFGS step
+    2   -2061.7632478089      1.35e-03   Normal BFGS step
+    3   -2061.7632796674      1.45e-03   Normal BFGS step
+    4   -2061.7632796730      1.90e-05   Normal BFGS step
+    5   -2061.7632796730      1.44e-06   Normal BFGS step
+    5   -2061.7632796730      1.44e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ D3 correction      Energy =  -0.00575064266298
+ DFT Correlation    Energy =  -5.55452316615224
+ DFT Exchange       Energy = -192.43935617670152
+ Kinetic            Energy = 2056.09299244369640
+ Nuclear Attraction Energy = -4298.08623488487228
+ Nuclear Repulsion  Energy = -343.18472381578113
+ Total Coulomb      Energy = 721.41431656949749
+ ----------------------------------------------
+ Final energy is -2061.7632796730
+
+Info for fragment #0
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (0.00000,0.00000,0.00000) occupation: 40==
+ -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42185 -1.26231 -1.26231
+ -1.26231 -1.26231 -1.26227 -1.26226 -1.26226 -1.26226 -0.42024 -0.42024 -0.42024 -0.42024
+ -0.42018 -0.42018 -0.42018 -0.41977 -0.41977 -0.41977 -0.41977 -0.41977 -0.41977 -0.41960
+ -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41951 -0.41951 -0.41951
+ 0.06367 0.08840 0.08840 0.08840 0.08840 0.11061 0.11061 0.11061 0.15450 0.15450
+ 0.15450 0.15450 0.18638 0.18638 0.18638 0.22123 0.22123 0.22123 0.22123 0.22123
+ 0.22123 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.34754
+ 0.34754 0.34754 0.60627 0.60627 0.60627 0.61752 0.61752 0.61752 0.62053 0.62053
+ 0.62053 0.62053 0.62053 0.62053 0.62053 0.62053 0.62086 0.62086 0.62086 0.62931
+ 0.62931 0.62980 0.62980 0.62980 0.62980 0.64686 0.64686 0.64686 0.65179 0.65179
+ 0.65179 0.65179 0.65179 0.65179 0.65179 0.65179 0.65763 0.65763 0.65763 0.65763
+ 0.65763 0.65763 0.84746 0.84746 0.84746 0.84746 0.86375 0.86375 0.86375 0.92076
+ 0.92076 0.92076 0.92076 0.92076 0.92076 0.96624 1.04563 1.04563 1.04563 1.04563
+ 1.04563 1.04563 1.04563 1.04563 1.10548 1.10548 1.10548 1.10548 1.12109 1.12109
+ 1.12109 1.16717 1.16717 1.16717 2.76367 2.76367 2.76367 2.76766 2.76766 2.76766
+ 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.77164 2.77164
+ 2.77164 2.77268 2.77268 2.77661 2.77661 2.77661 2.77661 2.77971 2.77971 2.77971
+ 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78354 2.78354
+ 2.78354 2.78354 2.78354 2.78354 3.91012 3.91012 3.91012 3.91012 3.92349 3.92349
+ 3.92349 3.96749 3.96749 3.96749 3.96749 3.96749 3.96749 4.06262 4.06262 4.06262
+ 4.06262 4.06262 4.06262 4.06262 4.06262 4.12637 4.12637 4.12637 4.66617 4.78374
+ 4.78374 4.78374 4.78374 4.84408 4.84408 4.84408 8.94996 8.94996 8.94996 8.94996
+ 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996
+ 8.94996 8.94996 8.94996 8.94996 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997
+ 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997
+ 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.95000 8.95000
+ 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000
+ 8.95000 8.95000 10.63114 10.63114 10.63114 10.63299 10.63299 10.63299 10.63344 10.63344
+ 10.63344 10.63344 10.63344 10.63344 10.63344 10.63344 10.63500 10.63500 10.63500 10.63533
+ 10.63533 10.63755 10.63755 10.63755 10.63755 10.63871 10.63871 10.63871 10.63945 10.63945
+ 10.63945 10.63945 10.63945 10.63945 10.63945 10.63945 10.64060 10.64060 10.64060 10.64060
+ 10.64060 10.64060 71.35641 71.48045 71.48045 71.48045 71.48045 71.54175 71.54175 71.54175
+
+ ---------------------------------------------------------------------------
+ VBM is at 0-th k-point with -11.41544 eV
+ CBM is at 0-th k-point with 1.73243 eV
+ Band gap is 13.14787 eV
+
+Info for fragment #1
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (0.00000,0.00000,0.00000) occupation: 40==
+ -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42186 -30.42185 -1.26231 -1.26231
+ -1.26231 -1.26231 -1.26227 -1.26226 -1.26226 -1.26226 -0.42024 -0.42024 -0.42024 -0.42024
+ -0.42018 -0.42018 -0.42018 -0.41977 -0.41977 -0.41977 -0.41977 -0.41977 -0.41977 -0.41960
+ -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41960 -0.41951 -0.41951 -0.41951
+ 0.06367 0.08840 0.08840 0.08840 0.08840 0.11061 0.11061 0.11061 0.15450 0.15450
+ 0.15450 0.15450 0.18638 0.18638 0.18638 0.22123 0.22123 0.22123 0.22123 0.22123
+ 0.22123 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.30466 0.34754
+ 0.34754 0.34754 0.60627 0.60627 0.60627 0.61752 0.61752 0.61752 0.62053 0.62053
+ 0.62053 0.62053 0.62053 0.62053 0.62053 0.62053 0.62086 0.62086 0.62086 0.62931
+ 0.62931 0.62980 0.62980 0.62980 0.62980 0.64686 0.64686 0.64686 0.65179 0.65179
+ 0.65179 0.65179 0.65179 0.65179 0.65179 0.65179 0.65763 0.65763 0.65763 0.65763
+ 0.65763 0.65763 0.84746 0.84746 0.84746 0.84746 0.86375 0.86375 0.86375 0.92076
+ 0.92076 0.92076 0.92076 0.92076 0.92076 0.96624 1.04563 1.04563 1.04563 1.04563
+ 1.04563 1.04563 1.04563 1.04563 1.10548 1.10548 1.10548 1.10548 1.12109 1.12109
+ 1.12109 1.16717 1.16717 1.16717 2.76367 2.76367 2.76367 2.76766 2.76766 2.76766
+ 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.76874 2.77164 2.77164
+ 2.77164 2.77268 2.77268 2.77661 2.77661 2.77661 2.77661 2.77971 2.77971 2.77971
+ 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78123 2.78354 2.78354
+ 2.78354 2.78354 2.78354 2.78354 3.91012 3.91012 3.91012 3.91012 3.92349 3.92349
+ 3.92349 3.96749 3.96749 3.96749 3.96749 3.96749 3.96749 4.06262 4.06262 4.06262
+ 4.06262 4.06262 4.06262 4.06262 4.06262 4.12637 4.12637 4.12637 4.66617 4.78374
+ 4.78374 4.78374 4.78374 4.84408 4.84408 4.84408 8.94996 8.94996 8.94996 8.94996
+ 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996 8.94996
+ 8.94996 8.94996 8.94996 8.94996 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997
+ 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997
+ 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.94997 8.95000 8.95000
+ 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000 8.95000
+ 8.95000 8.95000 10.63114 10.63114 10.63114 10.63299 10.63299 10.63299 10.63344 10.63344
+ 10.63344 10.63344 10.63344 10.63344 10.63344 10.63344 10.63500 10.63500 10.63500 10.63533
+ 10.63533 10.63755 10.63755 10.63755 10.63755 10.63871 10.63871 10.63871 10.63945 10.63945
+ 10.63945 10.63945 10.63945 10.63945 10.63945 10.63945 10.64060 10.64060 10.64060 10.64060
+ 10.64060 10.64060 71.35641 71.48045 71.48045 71.48045 71.48045 71.54175 71.54175 71.54175
+
+ ---------------------------------------------------------------------------
+ VBM is at 0-th k-point with -11.41544 eV
+ CBM is at 0-th k-point with 1.73243 eV
+ Band gap is 13.14787 eV
+
+
+           Ground-State Mulliken Net Atomic Charges
+
+      Atom                 Charge (a.u.)          Spin (a.u.)
+   --------------------------------------------------------
+      1 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      2 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      3 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      4 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      5 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      6 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      7 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      8 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      9 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+     10 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     11 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     12 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     13 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     14 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     15 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     16 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+   --------------------------------------------------------
+  Sum of atomic charges =      (0.000000,-0.000000)
+  Sum of spin   charges =       (0.000000,0.000000)
+
+
+ ---------------------------------------------------------------
+     EDA Progress 
+ ---------------------------------------------------------------
+ Isolated Fragments:
+     Fragment  0, -1030.876129261
+     Fragment  1, -1030.876129261
+     -----------------------------
+             Sum, -2061.752258522
+ ---------------------------------------------------------------
+            Term,   Energy (a.u.),   Energy - Isolated (a.u.)
+ ---------------------------------------------------------------
+          Frozen, -2061.762925677,    -0.010667155
+    Polarization, -2061.763279673,    -0.011021151
+ ---------------------------------------------------------------
+
+--------------------
+Basic EDA Quantities
+--------------------
+ E_frz (kJ/ mol),  -28.0066
+ E_pol (kJ/ mol),   -0.9294
+--------------------
+
+ ---------------------------------------------------------------
+     Computing Charge Transfer Energy Contribution
+ ---------------------------------------------------------------
+
+ K-Points calculation started.
+
+ There are 640 basis functions in the central unit cell.
+ There are 343 image cells after screening.
+ There are 225 image cells for CGTO evaluation after screening.
+ Real-Space grid for FFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for FFT: (63,63,63)
+ There are 2048383 real-space grid points.
+ Grid for AFT initialized based on kinetic energy cutoff (eV) = 3000.0
+ Real-Space grid for AFT: (63,63,63)
+ There are 2048383 real-space grid points.
+
+ There are 51424 atom-centered grid points.
+
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ GPW method = shellpair
+ Total System:  Spacegroup symmetry group: Pm-3m  (hall_number: 517)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #0:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Frgmt. #1:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Largest common:  Spacegroup symmetry group: Fm-3m  (hall_number: 523)
+    Reducing spacegroup symmetry to symmorphic group: F m -3 m  (hall_number: 523)
+ Monkhorst-Pack mesh is [1,1,1]
+ 1 k-points -> 1 irreducible k-points
+Symmetry reduced SCF is OFF
+ There are 1 k points.
+ GPW method = shellpair
+ ====== Initialize compute kernels for all-electron RI-J (kpts) ====== 
+ ========================================================== 
+ Range-separated parameter omega        = 0.500000000000000000
+ Threshold for 1e2c shellpair           = 0.000000000000010000
+ Threshold for 2e2c SR integral         = 0.000000000000000001
+ Threshold for 2e3c SR integral         = 0.000000000100000000
+ Threshold for AFT G-space screening is = 0.000000000100000000
+ The exponent cutoff for C/D classification (omega2 / 2) is  = 0.000010000000000000
+ ========================================================== 
+ === Process the basis set for RI calculation (exp_cutoff = 0.000010000000000000 ) === 
+nshells_b1 before uncontraction = 224
+nshells_b1 after uncontraction = 224
+nshells_baux before uncontraction = 240
+nshells_baux after uncontraction = 240
+===============================================
+nbsf total   = 640
+nbsf compact = 640
+nbsf diffuse = 0
+naux total   = 784
+naux compact = 784
+naux diffuse = 0
+nshells_bnuc = 16
+
+================= Automatically determine grid size for reciprocal space summation =================
+ Range-separated parameter = 0.50000000000000 and G-space screening threshold = 0.00000000010000
+The number of grid points along each axis dimension is (13, 13, 13)
+Total number of grid points = 19683
+
+No pseudopotential is requested, update FFT grid to AFT grid
+
+ Aufbau occupation scheme, occupation determined by eigenvalue
+ k-points (Bohr^-1):
+ == 0-th k-point nmo = 640, nocc = (80, 80), (0.00000,0.00000,0.00000) ==
+
+ There are 80.000000 alpha and 80.000000 beta electrons per k-point
+ Reading guess density from scratch data context
+WARNING: nk(sym) = nk(no_sym). Prior calculation must be run with `symmetry = false` for correct read guess behaviour
+
+
+The total number of electrons in this calculation is 160.00000
+Compute (P|Q) and solve linear equation on the fly!
+ ----------------------------------------------
+ Guess energy: -2061.7649280759
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -2061.7649280968      4.30e-05   Normal BFGS step
+    2   -2061.7649281161      2.41e-05   Normal BFGS step
+    3   -2061.7649281178      9.84e-06   Normal BFGS step
+    3   -2061.7649281178      9.84e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ D3 correction      Energy =  -0.00575064266298
+ DFT Correlation    Energy =  -5.55469558572273
+ DFT Exchange       Energy = -192.43909618839595
+ Kinetic            Energy = 2056.09053898394359
+ Nuclear Attraction Energy = -4298.10023467127394
+ Nuclear Repulsion  Energy = -343.18472381578113
+ Total Coulomb      Energy = 721.42903380207258
+ ----------------------------------------------
+ Final energy is -2061.7649281178
+
+ SCF time:   CPU 1162.44s  wall 47.00s 
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (0.00000,0.00000,0.00000) occupation: 80==
+ -30.42176 -30.42174 -30.42174 -30.42174 -30.42174 -30.42174 -30.42174 -30.42174 -30.42174 -30.42174
+ -30.42174 -30.42174 -30.42173 -30.42173 -30.42173 -30.42172 -1.26268 -1.26234 -1.26234 -1.26234
+ -1.26219 -1.26219 -1.26219 -1.26219 -1.26219 -1.26219 -1.26219 -1.26219 -1.26202 -1.26202
+ -1.26202 -1.26171 -0.42429 -0.42429 -0.42429 -0.42296 -0.42296 -0.42296 -0.42296 -0.42296
+ -0.42296 -0.42185 -0.42185 -0.42185 -0.42012 -0.42012 -0.42012 -0.42012 -0.42012 -0.42012
+ -0.42012 -0.42012 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954
+ -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41954 -0.41699 -0.41699
+ -0.41699 -0.41635 -0.41635 -0.41635 -0.41635 -0.41635 -0.41635 -0.41580 -0.41580 -0.41580
+ 0.01670 0.09093 0.09093 0.09093 0.09093 0.09093 0.09093 0.09093 0.09093 0.11553
+ 0.11553 0.11553 0.13375 0.13375 0.13375 0.22463 0.22463 0.22463 0.22463 0.22463
+ 0.22463 0.26831 0.26831 0.26831 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905
+ 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905 0.29905
+ 0.33910 0.33910 0.33910 0.38352 0.38352 0.38352 0.38352 0.38352 0.38352 0.38352
+ 0.38352 0.45056 0.45056 0.45056 0.45351 0.45351 0.45351 0.47449 0.47449 0.48080
+ 0.48080 0.48080 0.50167 0.50167 0.50167 0.50201 0.57220 0.57220 0.57220 0.57220
+ 0.57220 0.57220 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568
+ 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568 0.63568 0.64473 0.64473
+ 0.64473 0.64473 0.64473 0.64473 0.67108 0.67108 0.67108 0.67108 0.67108 0.67108
+ 0.71835 0.71835 0.71835 0.75349 0.75349 0.75349 0.75349 0.75349 0.75349 0.75349
+ 0.75349 0.75620 0.75620 0.75620 0.82713 0.82713 0.82713 0.84683 0.84683 0.84683
+ 0.84683 0.84683 0.84683 0.84683 0.84683 0.84683 0.84683 0.84683 0.84683 0.84683
+ 0.84683 0.84683 0.84683 0.85201 0.85201 0.85201 0.85343 0.85343 0.85343 0.95461
+ 0.95461 0.95461 0.95461 0.95461 0.95461 0.95461 0.95461 0.95461 0.95461 0.95461
+ 0.98626 0.98626 0.98626 1.00912 1.00912 1.09242 1.10638 1.10638 1.10638 1.10638
+ 1.10638 1.10638 1.11050 1.11050 1.11050 1.19890 1.19890 1.19890 1.19890 1.19890
+ 1.19890 1.19890 1.19890 1.19890 1.19890 1.19890 1.19890 1.19890 1.19890 1.19890
+ 1.19890 1.21561 1.21561 1.21561 1.21561 1.21561 1.21561 1.28235 1.28235 1.28235
+ 1.42775 1.42775 1.42775 1.44568 1.44568 1.44568 1.44568 1.44568 1.44568 1.44568
+ 1.44568 1.53737 1.53737 1.53737 1.84819 1.84819 1.84819 1.91054 2.69496 2.69496
+ 2.69496 2.69774 2.69774 2.70417 2.70417 2.70417 2.70705 2.70705 2.70705 2.77729
+ 2.77729 2.77729 2.77729 2.77729 2.77729 2.78479 2.78479 2.78479 2.78479 2.78479
+ 2.78479 2.78479 2.78479 2.78479 2.78479 2.78479 2.78479 2.78479 2.78479 2.78479
+ 2.78479 2.79024 2.79024 2.79024 2.79024 2.79024 2.79024 2.87695 2.87695 2.87695
+ 2.87695 2.87695 2.87695 2.87695 2.87695 2.89369 2.89369 2.89369 2.89695 2.89695
+ 2.89695 2.91213 2.91213 2.91213 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393
+ 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393 2.92393
+ 2.96185 2.96185 2.96185 3.04895 3.04895 3.04895 3.07504 3.07504 3.95636 3.95636
+ 3.95636 3.95636 3.95636 3.95636 3.95636 3.95636 3.96302 3.96302 3.96302 4.08980
+ 4.08980 4.08980 4.08980 4.08980 4.08980 4.12367 4.12367 4.12367 4.13590 4.13590
+ 4.13590 4.13590 4.13590 4.13590 4.13590 4.13590 4.13590 4.13590 4.13590 4.13590
+ 4.13590 4.13590 4.13590 4.13590 4.18184 4.18184 4.18184 4.18184 4.18184 4.18184
+ 4.42625 4.42625 4.42625 4.69210 4.69210 4.69210 4.78753 4.91991 4.91991 4.91991
+ 5.10039 5.10039 5.10039 5.10039 5.10039 5.10039 5.10039 5.10039 5.15517 5.15517
+ 5.15517 5.55500 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006
+ 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006
+ 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006
+ 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006
+ 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006 8.95006
+ 8.95007 8.95007 8.95007 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009
+ 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009 8.95009 8.95017
+ 8.95017 8.95017 8.95017 8.95017 8.95017 8.95017 8.95017 8.95017 8.95017 8.95017
+ 8.95017 8.95017 8.95017 8.95017 8.95017 8.95033 8.95033 8.95033 8.95033 8.95033
+ 8.95033 8.95089 8.95089 8.95089 8.95089 8.95089 8.95089 8.95089 8.95089 8.95124
+ 8.95124 8.95124 8.95191 8.95191 8.95191 8.95338 8.95338 8.95338 8.95338 8.95338
+ 8.95338 8.95447 8.95447 8.95447 10.58580 10.58580 10.58951 10.58951 10.58951 10.59081
+ 10.59081 10.59081 10.59466 10.59466 10.59466 10.63726 10.63726 10.63726 10.63726 10.63726
+ 10.63726 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296
+ 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296 10.64296 10.64419 10.64419 10.64419
+ 10.64419 10.64419 10.64419 10.69404 10.69404 10.69404 10.69404 10.69404 10.69404 10.69404
+ 10.69404 10.70232 10.70232 10.70232 10.70525 10.70525 10.70525 10.71191 10.71191 10.71191
+ 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414
+ 10.72414 10.72414 10.72414 10.72414 10.72414 10.72414 10.74415 10.74415 10.74415 10.79399
+ 10.79399 10.79399 10.80786 10.80786 71.46679 71.61051 71.61051 71.61051 71.81882 71.81882
+ 71.81882 71.81882 71.81882 71.81882 71.81882 71.81882 71.86460 71.86460 71.86460 72.31941
+
+ ---------------------------------------------------------------------------
+ VBM is at 0-th k-point with -11.31461 eV
+ CBM is at 0-th k-point with 0.45437 eV
+ Band gap is 11.76898 eV
+
+
+           Ground-State Mulliken Net Atomic Charges
+
+      Atom                 Charge (a.u.)          Spin (a.u.)
+   --------------------------------------------------------
+      1 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      2 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      3 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      4 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      5 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+      6 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      7 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      8 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+      9 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     10 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     11 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     12 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+     13 Ne              (-0.000000,-0.000000)    (0.000000,0.000000)
+     14 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+     15 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+     16 Ne               (0.000000,-0.000000)    (0.000000,0.000000)
+   --------------------------------------------------------
+  Sum of atomic charges =     (-0.000000,-0.000000)
+  Sum of spin   charges =       (0.000000,0.000000)
+
+
+ ---------------------------------------------------------------
+     EDA Progress 
+ ---------------------------------------------------------------
+ Isolated Fragments:
+     Fragment  0, -1030.876129261
+     Fragment  1, -1030.876129261
+     -----------------------------
+             Sum, -2061.752258522
+ ---------------------------------------------------------------
+            Term,   Energy (a.u.),   Energy - Isolated (a.u.)
+ ---------------------------------------------------------------
+          Frozen, -2061.762925677,    -0.010667155
+    Polarization, -2061.763279673,    -0.011021151
+ Charge Transfer, -2061.764928118,    -0.012669595
+ ---------------------------------------------------------------
+
+--------------------
+Basic EDA Quantities
+--------------------
+ E_frz (kJ/ mol),  -28.0066
+ E_pol (kJ/ mol),   -0.9294
+ E_vct (kJ/ mol),   -4.3280
+--------------------
+ E_int (kJ/ mol),  -33.2640
+--------------------
+
+ ---------------------------------------------------------------
+     Computing Counterpoise Correction
+ ---------------------------------------------------------------
+ ---------------------------------------------------------------
+      Running Individual Job for Fragment 0
+ ---------------------------------------------------------------
+    Fragment Input file: /scratch/cohesive_test_65261139/frgmt_0/frgmt_input_bsse.in
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $molecule
+ 0 1.000000
+ Ne 3.5000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 3.5000000000000000 7.0000000000000000 
+ Ne 10.5000000000000000 7.0000000000000000 7.0000000000000000 
+ Ne 3.5000000000000000 7.0000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 10.5000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 10.5000000000000000 
+ Ne 10.5000000000000000 10.5000000000000000 10.5000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 14.0000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 14.0000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 14.0000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne 10.5000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne 14.0000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 10.5000000000000000 14.0000000000000000 7.0000000000000000 
+ @Ne 14.0000000000000000 14.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 14.0000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne 14.0000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 14.0000000000000000 
+ @Ne 14.0000000000000000 10.5000000000000000 14.0000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 14.0000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 14.0000000000000000 10.5000000000000000 10.5000000000000000 
+ @Ne 0.0000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 14.0000000000000000 7.0000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 14.0000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 14.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 14.0000000000000000 
+ @Ne 10.5000000000000000 14.0000000000000000 14.0000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 14.0000000000000000 7.0000000000000000 
+ @Ne 10.5000000000000000 14.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 14.0000000000000000 
+ @Ne 10.5000000000000000 10.5000000000000000 14.0000000000000000 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 5.05 
+ cohesive_eda false 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ basis def2-tzvpd 
+ aux_basis rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 50000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess no_ghost 
+ scf_guess2 read 
+ $end
+ 
+ $comment
+ 
+ $end
+ 
+ $basis
+ Ne     0
+ S    6   1.00
+ 45069.4640220              0.21687155182D-03
+ 6755.9768656              0.16812736757D-02
+ 1537.6502864              0.87356062782D-02
+ 435.51697667             0.35361266922D-01
+ 142.28655638             0.11321521454
+ 51.692153804            0.26654653104
+ S    2   1.00
+ 20.315870490            0.39631959951
+ 8.2021942646           0.25582811251
+ S    1   1.00
+ 1.9681276278           1.0000000
+ S    1   1.00
+ 0.77904756001          1.0000000
+ S    1   1.00
+ 0.30229502043          1.0000000
+ S    1   1.00
+ 0.11246533684          1.0000000
+ P    4   1.00
+ 99.782996032            0.65569234163D-02
+ 23.176124101            0.45888009138D-01
+ 7.1163945872           0.17331287812
+ 2.4418711435           0.36475267512
+ P    1   1.00
+ 0.83389605766           .43831075171
+ P    1   1.00
+ 0.26607311301           .24160029835
+ P    1   1.00
+ 0.71067552401D-01      1.0000000
+ D    1   1.00
+ 4.01400000             1.0000000
+ D    1   1.00
+ 1.09600000             1.0000000
+ D    1   1.00
+ 0.23044808390          1.0000000
+ F    1   1.00
+ 2.54400000             1.0000000
+ ****
+ $end
+ 
+ $aux_basis
+ Ne     0
+ S    7   1.00
+ 4165.3443917              0.2215380
+ 1475.2326437              0.4503030
+ 549.2884359              1.5166656
+ 214.3631494              3.3680211
+ 87.3657300              5.1165136
+ 37.0296590              3.1485977
+ 16.2441770             -0.1945455
+ S    1   1.00
+ 7.3360628              0.1247267
+ S    1   1.00
+ 3.3907965              1.5785951
+ S    1   1.00
+ 1.5939747              1.2555710
+ S    1   1.00
+ 0.7570527              0.3695086
+ S    1   1.00
+ 0.3608023              0.0368256
+ P    2   1.00
+ 61.2                   -0.0346332
+ 16.7                   -0.0096069
+ P    1   1.00
+ 4.92                   0.0762067
+ P    1   1.00
+ 1.52                   1.0000000
+ P    1   1.00
+ 0.48                   1.0000000
+ D    2   1.00
+ 37.17                  -0.0113316
+ 8.41                  -0.0467639
+ D    1   1.00
+ 2.25                   1.0000000
+ D    1   1.00
+ 0.64                   1.0000000
+ F    2   1.00
+ 3.51                   1.0
+ 1.14                   1.0
+ G    1   1.00
+ 2.00                   1.0000000
+ ****
+ $end
+ 
+ 
+ 
+ -------------------------------------------------------------
+ Running molecular job
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 50000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  has_aux_basis_section
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1   Ne        3.5000000007        3.5000000007        3.5000000007
+     2   Ne        7.0000000014        7.0000000014        3.5000000007
+     3   Ne        7.0000000014        3.5000000007        7.0000000014
+     4   Ne       10.5000000020        7.0000000014        7.0000000014
+     5   Ne        3.5000000007        7.0000000014        7.0000000014
+     6   Ne        7.0000000014       10.5000000020        7.0000000014
+     7   Ne        7.0000000014        7.0000000014       10.5000000020
+     8   Ne       10.5000000020       10.5000000020       10.5000000020
+     9  @Ne        3.5000000007        3.5000000007        0.0000000000
+    10  @Ne        3.5000000007        0.0000000000        3.5000000007
+    11  @Ne        7.0000000014        3.5000000007        3.5000000007
+    12  @Ne        0.0000000000        3.5000000007        3.5000000007
+    13  @Ne        3.5000000007        7.0000000014        3.5000000007
+    14  @Ne        3.5000000007        3.5000000007        7.0000000014
+    15  @Ne        7.0000000014        7.0000000014        7.0000000014
+    16  @Ne        3.5000000007        0.0000000000        0.0000000000
+    17  @Ne        7.0000000014        3.5000000007        0.0000000000
+    18  @Ne        7.0000000014        0.0000000000        3.5000000007
+    19  @Ne       10.5000000020        3.5000000007        3.5000000007
+    20  @Ne       10.5000000020        7.0000000014        0.0000000000
+    21  @Ne       14.0000000027        7.0000000014        3.5000000007
+    22  @Ne       10.5000000020        0.0000000000        7.0000000014
+    23  @Ne       14.0000000027        3.5000000007        7.0000000014
+    24  @Ne        0.0000000000        3.5000000007        0.0000000000
+    25  @Ne        3.5000000007        7.0000000014        0.0000000000
+    26  @Ne        0.0000000000        7.0000000014        3.5000000007
+    27  @Ne        3.5000000007       10.5000000020        3.5000000007
+    28  @Ne        7.0000000014       10.5000000020        0.0000000000
+    29  @Ne        7.0000000014       14.0000000027        3.5000000007
+    30  @Ne        0.0000000000        0.0000000000        3.5000000007
+    31  @Ne        3.5000000007        0.0000000000        7.0000000014
+    32  @Ne        0.0000000000        3.5000000007        7.0000000014
+    33  @Ne        3.5000000007        3.5000000007       10.5000000020
+    34  @Ne       10.5000000020       10.5000000020        3.5000000007
+    35  @Ne       14.0000000027       10.5000000020        7.0000000014
+    36  @Ne       10.5000000020       14.0000000027        7.0000000014
+    37  @Ne       14.0000000027       14.0000000027       10.5000000020
+    38  @Ne        7.0000000014        7.0000000014        0.0000000000
+    39  @Ne       10.5000000020        7.0000000014        3.5000000007
+    40  @Ne        7.0000000014       10.5000000020        3.5000000007
+    41  @Ne       10.5000000020       10.5000000020        7.0000000014
+    42  @Ne        7.0000000014        0.0000000000       10.5000000020
+    43  @Ne        7.0000000014        3.5000000007       14.0000000027
+    44  @Ne       10.5000000020        3.5000000007       10.5000000020
+    45  @Ne       14.0000000027        7.0000000014       10.5000000020
+    46  @Ne       10.5000000020        7.0000000014       14.0000000027
+    47  @Ne       14.0000000027       10.5000000020       14.0000000027
+    48  @Ne        7.0000000014        0.0000000000        7.0000000014
+    49  @Ne       10.5000000020        3.5000000007        7.0000000014
+    50  @Ne        7.0000000014        3.5000000007       10.5000000020
+    51  @Ne       10.5000000020        7.0000000014       10.5000000020
+    52  @Ne       14.0000000027        7.0000000014        7.0000000014
+    53  @Ne       14.0000000027       10.5000000020       10.5000000020
+    54  @Ne        0.0000000000       10.5000000020        7.0000000014
+    55  @Ne        3.5000000007       14.0000000027        7.0000000014
+    56  @Ne        0.0000000000        7.0000000014       10.5000000020
+    57  @Ne        3.5000000007        7.0000000014       14.0000000027
+    58  @Ne        3.5000000007       10.5000000020       10.5000000020
+    59  @Ne        7.0000000014       14.0000000027       10.5000000020
+    60  @Ne        7.0000000014       10.5000000020       14.0000000027
+    61  @Ne       10.5000000020       14.0000000027       14.0000000027
+    62  @Ne        0.0000000000        7.0000000014        7.0000000014
+    63  @Ne        3.5000000007       10.5000000020        7.0000000014
+    64  @Ne        3.5000000007        7.0000000014       10.5000000020
+    65  @Ne        7.0000000014       10.5000000020       10.5000000020
+    66  @Ne        7.0000000014       14.0000000027        7.0000000014
+    67  @Ne       10.5000000020       14.0000000027       10.5000000020
+    68  @Ne        7.0000000014        7.0000000014       14.0000000027
+    69  @Ne       10.5000000020       10.5000000020       14.0000000027
+ -------------------------------------------------------------------------
+ Running RSCF with 40 alpha, 40 beta electrons,
+nmo = 2760, and 2760 basis functions, 904271 basis function pairs (threshold: 1.00e-14).
+ SCF starts from SCF with no-ghost atoms 
+    1   -1030.8761292612      1.15e-07  Convergence criterion met
+ ----------------------------------------------
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    79.999902304001
+   Relative error      =     0.0001221200 %
+  Number of alpha electrons (after basis2 projection) = 39.99999999999783
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -1030.8782757239
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -1030.8782757391      1.51e-05   Normal BFGS step
+    2   -1030.8782757488      1.30e-05   Normal BFGS step
+    3   -1030.8782757502      4.45e-06   Normal BFGS step
+    3   -1030.8782757502      4.45e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -2.77709698675609
+ DFT Exchange                    Energy = -96.22194672541674
+ Empirical Dispersion Correction Energy =  -0.00019540971999
+ Kinetic                         Energy = 1028.03464245541250
+ Nuclear Attraction              Energy = -2999.59245086305054
+ Nuclear Repulsion               Energy = 256.51618755515835
+ SEOQF                           Energy =  -0.00000000000000
+ Total Coulomb                   Energy = 783.16258422414398
+ ----------------------------------------------
+ Final SCF energy is -1030.8782757502
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4903
+ -- Lowest 8 Virtual --
+    -0.0212    -0.0062     0.0048     0.0048     0.0109     0.0245     0.0245     0.0288
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 278.58 s
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    80.003259894028
+   Relative error      =     0.0040748675 %
+
+ Total energy is -1030.8782757502
+ Total time for computing energy nuclear gradient: 336.14 s
+
+ ---------------------------------------------------------------
+      Running Individual Job for Fragment 1
+ ---------------------------------------------------------------
+    Fragment Input file: /scratch/cohesive_test_65261139/frgmt_1/frgmt_input_bsse.in
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $molecule
+ 0 1.000000
+ Ne 0.0000000000000000 0.0000000000000000 0.0000000000000000 
+ Ne 3.5000000000000000 3.5000000000000000 0.0000000000000000 
+ Ne 3.5000000000000000 0.0000000000000000 3.5000000000000000 
+ Ne 7.0000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 0.0000000000000000 3.5000000000000000 3.5000000000000000 
+ Ne 3.5000000000000000 7.0000000000000000 3.5000000000000000 
+ Ne 3.5000000000000000 3.5000000000000000 7.0000000000000000 
+ Ne 7.0000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 0.0000000000000000 0.0000000000000000 -3.5000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 -3.5000000000000000 
+ @Ne 0.0000000000000000 -3.5000000000000000 0.0000000000000000 
+ @Ne 3.5000000000000000 -3.5000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 -3.5000000000000000 -3.5000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 -3.5000000000000000 
+ @Ne 3.5000000000000000 -3.5000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 -3.5000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 7.0000000000000000 -3.5000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne -3.5000000000000000 0.0000000000000000 0.0000000000000000 
+ @Ne -3.5000000000000000 3.5000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne -3.5000000000000000 0.0000000000000000 -3.5000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 -3.5000000000000000 
+ @Ne -3.5000000000000000 3.5000000000000000 0.0000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 -3.5000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 0.0000000000000000 
+ @Ne 0.0000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne -3.5000000000000000 -3.5000000000000000 0.0000000000000000 
+ @Ne 0.0000000000000000 -3.5000000000000000 3.5000000000000000 
+ @Ne -3.5000000000000000 0.0000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 7.0000000000000000 0.0000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne 10.5000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 -3.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 0.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 0.0000000000000000 7.0000000000000000 
+ @Ne 10.5000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 7.0000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne 10.5000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne -3.5000000000000000 7.0000000000000000 3.5000000000000000 
+ @Ne 0.0000000000000000 10.5000000000000000 3.5000000000000000 
+ @Ne -3.5000000000000000 3.5000000000000000 7.0000000000000000 
+ @Ne 0.0000000000000000 3.5000000000000000 10.5000000000000000 
+ @Ne 0.0000000000000000 7.0000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 10.5000000000000000 7.0000000000000000 
+ @Ne 3.5000000000000000 7.0000000000000000 10.5000000000000000 
+ @Ne 7.0000000000000000 10.5000000000000000 10.5000000000000000 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 5.05 
+ cohesive_eda false 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ basis def2-tzvpd 
+ aux_basis rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 50000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess no_ghost 
+ scf_guess2 read 
+ $end
+ 
+ $comment
+ 
+ $end
+ 
+ $basis
+ Ne     0
+ S    6   1.00
+ 45069.4640220              0.21687155182D-03
+ 6755.9768656              0.16812736757D-02
+ 1537.6502864              0.87356062782D-02
+ 435.51697667             0.35361266922D-01
+ 142.28655638             0.11321521454
+ 51.692153804            0.26654653104
+ S    2   1.00
+ 20.315870490            0.39631959951
+ 8.2021942646           0.25582811251
+ S    1   1.00
+ 1.9681276278           1.0000000
+ S    1   1.00
+ 0.77904756001          1.0000000
+ S    1   1.00
+ 0.30229502043          1.0000000
+ S    1   1.00
+ 0.11246533684          1.0000000
+ P    4   1.00
+ 99.782996032            0.65569234163D-02
+ 23.176124101            0.45888009138D-01
+ 7.1163945872           0.17331287812
+ 2.4418711435           0.36475267512
+ P    1   1.00
+ 0.83389605766           .43831075171
+ P    1   1.00
+ 0.26607311301           .24160029835
+ P    1   1.00
+ 0.71067552401D-01      1.0000000
+ D    1   1.00
+ 4.01400000             1.0000000
+ D    1   1.00
+ 1.09600000             1.0000000
+ D    1   1.00
+ 0.23044808390          1.0000000
+ F    1   1.00
+ 2.54400000             1.0000000
+ ****
+ $end
+ 
+ $aux_basis
+ Ne     0
+ S    7   1.00
+ 4165.3443917              0.2215380
+ 1475.2326437              0.4503030
+ 549.2884359              1.5166656
+ 214.3631494              3.3680211
+ 87.3657300              5.1165136
+ 37.0296590              3.1485977
+ 16.2441770             -0.1945455
+ S    1   1.00
+ 7.3360628              0.1247267
+ S    1   1.00
+ 3.3907965              1.5785951
+ S    1   1.00
+ 1.5939747              1.2555710
+ S    1   1.00
+ 0.7570527              0.3695086
+ S    1   1.00
+ 0.3608023              0.0368256
+ P    2   1.00
+ 61.2                   -0.0346332
+ 16.7                   -0.0096069
+ P    1   1.00
+ 4.92                   0.0762067
+ P    1   1.00
+ 1.52                   1.0000000
+ P    1   1.00
+ 0.48                   1.0000000
+ D    2   1.00
+ 37.17                  -0.0113316
+ 8.41                  -0.0467639
+ D    1   1.00
+ 2.25                   1.0000000
+ D    1   1.00
+ 0.64                   1.0000000
+ F    2   1.00
+ 3.51                   1.0
+ 1.14                   1.0
+ G    1   1.00
+ 2.00                   1.0000000
+ ****
+ $end
+ 
+ 
+ 
+ -------------------------------------------------------------
+ Running molecular job
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 50000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  has_aux_basis_section
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1   Ne        0.0000000000        0.0000000000        0.0000000000
+     2   Ne        3.5000000007        3.5000000007        0.0000000000
+     3   Ne        3.5000000007        0.0000000000        3.5000000007
+     4   Ne        7.0000000014        3.5000000007        3.5000000007
+     5   Ne        0.0000000000        3.5000000007        3.5000000007
+     6   Ne        3.5000000007        7.0000000014        3.5000000007
+     7   Ne        3.5000000007        3.5000000007        7.0000000014
+     8   Ne        7.0000000014        7.0000000014        7.0000000014
+     9  @Ne        3.5000000007        3.5000000007        3.5000000007
+    10  @Ne        7.0000000014        7.0000000014        3.5000000007
+    11  @Ne        7.0000000014        3.5000000007        7.0000000014
+    12  @Ne       10.5000000020        7.0000000014        7.0000000014
+    13  @Ne        3.5000000007        7.0000000014        7.0000000014
+    14  @Ne        7.0000000014       10.5000000020        7.0000000014
+    15  @Ne        7.0000000014        7.0000000014       10.5000000020
+    16  @Ne        0.0000000000        0.0000000000       -3.5000000007
+    17  @Ne        3.5000000007        3.5000000007       -3.5000000007
+    18  @Ne        0.0000000000       -3.5000000007        0.0000000000
+    19  @Ne        3.5000000007       -3.5000000007        3.5000000007
+    20  @Ne        3.5000000007        0.0000000000        0.0000000000
+    21  @Ne        7.0000000014        3.5000000007        0.0000000000
+    22  @Ne        7.0000000014        0.0000000000        3.5000000007
+    23  @Ne       10.5000000020        3.5000000007        3.5000000007
+    24  @Ne        0.0000000000       -3.5000000007       -3.5000000007
+    25  @Ne        3.5000000007        0.0000000000       -3.5000000007
+    26  @Ne        3.5000000007       -3.5000000007        0.0000000000
+    27  @Ne        7.0000000014        0.0000000000        0.0000000000
+    28  @Ne        7.0000000014        3.5000000007       -3.5000000007
+    29  @Ne       10.5000000020        3.5000000007        0.0000000000
+    30  @Ne        7.0000000014       -3.5000000007        3.5000000007
+    31  @Ne       10.5000000020        0.0000000000        3.5000000007
+    32  @Ne       -3.5000000007        0.0000000000        0.0000000000
+    33  @Ne       -3.5000000007        3.5000000007        3.5000000007
+    34  @Ne        0.0000000000        3.5000000007        0.0000000000
+    35  @Ne        3.5000000007        7.0000000014        0.0000000000
+    36  @Ne        0.0000000000        7.0000000014        3.5000000007
+    37  @Ne        3.5000000007       10.5000000020        3.5000000007
+    38  @Ne       -3.5000000007        0.0000000000       -3.5000000007
+    39  @Ne        0.0000000000        3.5000000007       -3.5000000007
+    40  @Ne       -3.5000000007        3.5000000007        0.0000000000
+    41  @Ne        0.0000000000        7.0000000014        0.0000000000
+    42  @Ne        3.5000000007        7.0000000014       -3.5000000007
+    43  @Ne        3.5000000007       10.5000000020        0.0000000000
+    44  @Ne        0.0000000000        0.0000000000        3.5000000007
+    45  @Ne        3.5000000007        0.0000000000        7.0000000014
+    46  @Ne        0.0000000000        3.5000000007        7.0000000014
+    47  @Ne        3.5000000007        3.5000000007       10.5000000020
+    48  @Ne       -3.5000000007       -3.5000000007        0.0000000000
+    49  @Ne        0.0000000000       -3.5000000007        3.5000000007
+    50  @Ne       -3.5000000007        0.0000000000        3.5000000007
+    51  @Ne        0.0000000000        0.0000000000        7.0000000014
+    52  @Ne        7.0000000014        7.0000000014        0.0000000000
+    53  @Ne       10.5000000020        7.0000000014        3.5000000007
+    54  @Ne        7.0000000014       10.5000000020        3.5000000007
+    55  @Ne       10.5000000020       10.5000000020        7.0000000014
+    56  @Ne        3.5000000007       -3.5000000007        7.0000000014
+    57  @Ne        3.5000000007        0.0000000000       10.5000000020
+    58  @Ne        7.0000000014        0.0000000000        7.0000000014
+    59  @Ne       10.5000000020        3.5000000007        7.0000000014
+    60  @Ne        7.0000000014        3.5000000007       10.5000000020
+    61  @Ne       10.5000000020        7.0000000014       10.5000000020
+    62  @Ne       -3.5000000007        7.0000000014        3.5000000007
+    63  @Ne        0.0000000000       10.5000000020        3.5000000007
+    64  @Ne       -3.5000000007        3.5000000007        7.0000000014
+    65  @Ne        0.0000000000        3.5000000007       10.5000000020
+    66  @Ne        0.0000000000        7.0000000014        7.0000000014
+    67  @Ne        3.5000000007       10.5000000020        7.0000000014
+    68  @Ne        3.5000000007        7.0000000014       10.5000000020
+    69  @Ne        7.0000000014       10.5000000020       10.5000000020
+ -------------------------------------------------------------------------
+ Running RSCF with 40 alpha, 40 beta electrons,
+nmo = 2760, and 2760 basis functions, 904271 basis function pairs (threshold: 1.00e-14).
+ SCF starts from SCF with no-ghost atoms 
+    1   -1030.8761292612      1.15e-07  Convergence criterion met
+ ----------------------------------------------
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    79.999902304001
+   Relative error      =     0.0001221200 %
+  Number of alpha electrons (after basis2 projection) = 40.00000000000020
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -1030.8782757239
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1   -1030.8782757391      1.51e-05   Normal BFGS step
+    2   -1030.8782757488      1.30e-05   Normal BFGS step
+    3   -1030.8782757502      4.45e-06   Normal BFGS step
+    3   -1030.8782757502      4.45e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -2.77709698675609
+ DFT Exchange                    Energy = -96.22194672541649
+ Empirical Dispersion Correction Energy =  -0.00019540971999
+ Kinetic                         Energy = 1028.03464245540931
+ Nuclear Attraction              Energy = -2999.59245086304145
+ Nuclear Repulsion               Energy = 256.51618755515835
+ SEOQF                           Energy =  -0.00000000000000
+ Total Coulomb                   Energy = 783.16258422414114
+ ----------------------------------------------
+ Final SCF energy is -1030.8782757502
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4904    -0.4903
+ -- Lowest 8 Virtual --
+    -0.0212    -0.0062     0.0048     0.0048     0.0109     0.0245     0.0245     0.0288
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 277.31 s
+ Integrated density by DFT XC:
+   Number of electrons = 80
+   Numerical integral  =    80.003259894028
+   Relative error      =     0.0040748675 %
+
+ Total energy is -1030.8782757502
+ Total time for computing energy nuclear gradient: 335.12 s
+
+ ---------------------------------------------------------------
+     Final EDA Results 
+ ---------------------------------------------------------------
+ Isolated Fragments:
+     Fragment  0, -1030.876129261
+     Fragment  1, -1030.876129261
+     -----------------------------
+             Sum, -2061.752258522
+
+ Counterpoise Correction:
+     Fragment  0, -1030.878275750
+     Fragment  1, -1030.878275750
+     -----------------------------
+             Sum, -2061.756551500
+   CP Correction,    +0.004292978
+ ---------------------------------------------------------------
+            Term,   Energy (a.u.),   Energy - Isolated (a.u.)
+ ---------------------------------------------------------------
+          Frozen, -2061.762925677,    -0.010667155
+    Polarization, -2061.763279673,    -0.011021151
+ Charge Transfer, -2061.764928118,    -0.008376617 (Counterpoise Corrected)
+ ---------------------------------------------------------------
+
+--------------------
+Basic EDA Quantities
+--------------------
+ E_frz (kJ/ mol),  -28.0066
+ E_pol (kJ/ mol),   -0.9294
+ E_vct (kJ/ mol),   +6.9432 (Counterpoise Corrected)
+--------------------
+ E_int (kJ/ mol),  -21.9928 (Counterpoise Corrected)
+--------------------
+
+-----------------------------------------------------
+                  Band Gap EDA (eV)
+-----------------------------------------------------
+            Term,       Gap,       VBM,       CBM
+-----------------------------------------------------
+    Gamma Frgm 0,  13.75048, -13.34175,   0.40873
+    Gamma Frgm 1,  13.75048, -13.34175,   0.40873
+-----------------------------------------------------
+      Frz Frgm 0,  13.59000, -11.37287,   2.21713
+      Frz Frgm 1,  13.59000, -11.37287,   2.21713
+-----------------------------------------------------
+      Pol Frgm 0,  13.14787, -11.41544,   1.73243
+      Pol Frgm 1,  13.14787, -11.41544,   1.73243
+-----------------------------------------------------
+ Charge Transfer,  11.76898, -11.31461,   0.45437
+-----------------------------------------------------
+
+
+ Total job time:  793.13 s.
+ Tue Mar 10 15:37:38 2026
+
+
+        *************************************************************
+        *                                                           *
+        *  Thank you very much for using QCPBC. Have a nice day.    *
+        *                                                           *
+        *************************************************************
+
+CLEAN UP
+Copying the scratch files from /scratch/cohesive_test_65261139 to /n/netscratch/joonholee_lab/Lab/pjrobinson/cohesive_test_65261139
+symbolically linking the persistant scratch to latest_scratch
+Tue Mar 10 15:37:39 EDT 2026
+SCRATCH STORAGE
+########
+/n/netscratch/joonholee_lab/Lab/pjrobinson/cohesive_test_65261139
+Finished copying the scratch files - Tue Mar 10 15:37:49 EDT 2026
+Current time Tue Mar 10 15:37:49 EDT 2026

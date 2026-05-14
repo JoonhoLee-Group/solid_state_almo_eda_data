@@ -1,0 +1,978 @@
+Current time Thu Apr 16 13:16:33 CDT 2026
+                  Welcome to Q-Chem
+           with Periodic Boundary Conditions
+     A Quantum Leap Into The Future Of Chemistry
+
+ Adam Rettig, Xintian Feng, Meng-Fu Chen, Hieu Dinh, Anton Ni,
+ Stephen Quiton, Paul J. Robinson, Jinghong Zhang, Joonho Lee
+
+Contributors to earlier versions of Q-Chem not listed above:
+ Evgeny Epifanovsky, Leo Cunha, Jerome F. Gonthier, Kuan-Yu Liu
+ Input file: df_frgm.in
+ Scratch folder: /scratch/begf/pjrobins/slurm_17666271_scratch
+ Auxillary files located at: /u/pjrobins/software/qcpbc/qcaux
+ Q-Chem begins on Thu Apr 16 13:16:39 2026
+
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+  $molecule
+  0 1.000000
+  C 5.1027861688999998 1.2328950862000001 5.5629510765000001 
+  C 4.1958985115000003 0.9870631505000000 4.5076581112999996 
+  N 5.0432420872000003 0.9504634734000000 6.9143731402000004 
+  C 6.2896433798000002 1.9381347817000001 5.3897387596000002 
+  O 3.0901434469000000 0.3938517011000000 4.5844771504999997 
+  N 4.6503137629999998 1.4906433760000000 3.2785265793999998 
+  H 4.2760082316999997 0.4123369402000000 7.3706783163000003 
+  C 6.1597432231999996 1.4852257346000000 7.4668346321000003 
+  N 6.9497713863000001 2.1005304470000001 6.5700859719000002 
+  N 6.6755551042999999 2.4059477621999998 4.1596685788999999 
+  C 3.8061318772999999 1.2870136799000000 2.0959545487000000 
+  C 5.8577845349000004 2.1918508123999998 3.0556984073000000 
+  H 6.3985868350999997 1.4063510260000001 8.5241238231000001 
+  C 7.9499637989999998 3.1162591489000002 4.0132522391999998 
+  H 3.1303616109000001 0.4552675194000000 2.3061250116999998 
+  H 3.2248819495999999 2.1921407499000001 1.8779550679999999 
+  H 4.4416178062000000 1.0599339534000001 1.2366050118000000 
+  O 6.1493898562000000 2.5908893793000001 1.9239781204999999 
+  H 8.7775739752999993 2.4219830955999999 4.1896219950000004 
+  H 8.0113510221999995 3.5268851774000001 3.0044796495999999 
+  H 8.0147000446999996 3.9203992942000001 4.7522167429000000 
+  $end
+  
+  $rem
+  jobtype sp 
+  eda_bsse true 
+  bsse_pad 4 
+  cohesive_eda true 
+  method pbe 
+  kecut 3000 
+  dft_d 4 
+  scf_convergence 5 
+  scf_print_frgm true 
+  scf_algorithm gdm 
+  scf_algorithm_cohesive_eda l_bfgs_ls 
+  basis def2-tzvp 
+  aux_basis_j rij-def2-tzvp 
+  input_bohr false 
+  symmetry false 
+  grid_type_xc 1 
+  mem_total 350000 
+  threads 32 
+  gpw_method shellpair 
+  integral_direct true 
+  bvk_cgto true 
+  thresh 14 
+  madelung false 
+  omega 0.5 
+  do_rij_bigmem true 
+  automate_g true 
+  is_basis_uctr false 
+  thresh_1e2c_sp 1e-14 
+  thresh_2e3c_bra_ket_sep 1e-10 
+  thresh_2e2c_sr 1e-18 
+  thresh_g 1e-10 
+  max_scf_cycles 500 
+  incfock 1000 
+  scf_guess autosad 
+  hall_number 1 
+  $end
+ 
+ @@@
+ 
+  $molecule
+  0 1.000000
+  C -1.3753495975000001 5.2783706974999998 6.0705316743999997 
+  N -1.3158055155999999 5.5608023102999997 4.7191096106000003 
+  C -0.4684619401000000 5.5242026331999998 7.1258246394000002 
+  C -2.5622068082000000 4.5731310019000002 6.2437439910999997 
+  H -0.5485716601000000 6.0989288434000004 4.2628044343999996 
+  C -2.4323066517999998 5.0260400489999997 4.1666481186000004 
+  N -0.9228771914000000 5.0206224077000003 8.3549561713999996 
+  O 0.6372931246000000 6.1174140825999999 7.0490056002000001 
+  N -2.9481185329000001 4.1053180214999996 7.4738141720000000 
+  N -3.2223348147999999 4.4107353367000002 5.0633967788999996 
+  H -2.6711502635000000 5.1049147576999996 3.1093589277000002 
+  C -0.0786953058000000 5.2242521036999996 9.5375282020000007 
+  C -2.1303479635000002 4.3194149711999996 8.5777843434999994 
+  C -4.2225272274999996 3.3950066348000001 7.6202305115000000 
+  H -0.7141812346999999 5.4513318303000000 10.3968777389000007 
+  H 0.5025546220000000 4.3191250336999998 9.7555276827000004 
+  H 0.5970749606000000 6.0559982642000003 9.3273577390000000 
+  O -2.4219532846999998 3.9203764042999998 9.7095046301999997 
+  H -4.2872634732000003 2.5908664894000002 6.8812660077999999 
+  H -4.2839144507000002 2.9843806061999998 8.6290031011000004 
+  H -5.0501374038000000 4.0892826881000000 7.4438607558000003 
+  $end
+  
+  $rem
+  jobtype sp 
+  eda_bsse true 
+  bsse_pad 4 
+  cohesive_eda true 
+  method pbe 
+  kecut 3000 
+  dft_d 4 
+  scf_convergence 5 
+  scf_print_frgm true 
+  scf_algorithm gdm 
+  scf_algorithm_cohesive_eda l_bfgs_ls 
+  basis def2-tzvp 
+  aux_basis_j rij-def2-tzvp 
+  input_bohr false 
+  symmetry false 
+  grid_type_xc 1 
+  mem_total 350000 
+  threads 32 
+  gpw_method shellpair 
+  integral_direct true 
+  bvk_cgto true 
+  thresh 14 
+  madelung false 
+  omega 0.5 
+  do_rij_bigmem true 
+  automate_g true 
+  is_basis_uctr false 
+  thresh_1e2c_sp 1e-14 
+  thresh_2e3c_bra_ket_sep 1e-10 
+  thresh_2e2c_sr 1e-18 
+  thresh_g 1e-10 
+  max_scf_cycles 500 
+  incfock 1000 
+  scf_guess autosad 
+  hall_number 1 
+  $end
+ 
+ @@@
+  
+ $molecule
+  0 1.000000
+  C -0.3741169420000000 -1.9311891209000001 7.9061772524000000 
+  C 0.7645729318000000 -1.3264385703999999 8.4678001009999999 
+  H -0.4355116159000000 -2.0323461631000002 6.8259259547999998 
+  C -1.4200614356000001 -2.3941826599999998 8.6975806077000009 
+  C 0.8113306625000000 -1.2064776907000001 9.8730963224000003 
+  C 1.8521374058000000 -0.8125024450000000 7.5892837878000003 
+  C -1.3527039651999999 -2.2481803504000002 10.0845831245999999 
+  H -2.2902526750000001 -2.8501379368999999 8.2290976540000003 
+  C -0.2363943436000000 -1.6557235066000000 10.6719202929999994 
+  O 1.9209838462000000 -0.6844258652000000 10.5313821280000006 
+  O 1.5582010291999999 -0.8487522320000001 6.2915704844000002 
+  O 2.9267231493999999 -0.3794454251000000 8.0252126904000001 
+  H -2.1740785319999998 -2.5798580331999998 10.7199937164999994 
+  H -0.1839228228000000 -1.5108251496000000 11.7502419614000004 
+  C 2.1589639433999999 0.6733875064000000 10.4155308009999992 
+  H 2.2767471922999998 -0.3791274586000000 5.7428390327000001 
+  O 1.3431372737000000 1.4412353880000000 9.9396148885999995 
+  C 3.5009273053999999 1.0120548616000000 10.9639392774999997 
+  H 3.6618452835999999 2.0904219705000000 10.9134001200000004 
+  H 4.2677149375000001 0.4895855613000000 10.3761630287000006 
+  H 3.5885069493000001 0.6522259387000000 11.9959454192999999 
+  $end
+  
+  $rem
+  jobtype sp 
+  eda_bsse true 
+  bsse_pad 4 
+  cohesive_eda true 
+  method pbe 
+  kecut 3000 
+  dft_d 4 
+  scf_convergence 5 
+  scf_print_frgm true 
+  scf_algorithm gdm 
+  scf_algorithm_cohesive_eda l_bfgs_ls 
+  basis def2-tzvp 
+  aux_basis_j rij-def2-tzvp 
+  input_bohr false 
+  symmetry false 
+  grid_type_xc 1 
+  mem_total 350000 
+  threads 32 
+  gpw_method shellpair 
+  integral_direct true 
+  bvk_cgto true 
+  thresh 14 
+  madelung false 
+  omega 0.5 
+  do_rij_bigmem true 
+  automate_g true 
+  is_basis_uctr false 
+  thresh_1e2c_sp 1e-14 
+  thresh_2e3c_bra_ket_sep 1e-10 
+  thresh_2e2c_sr 1e-18 
+  thresh_g 1e-10 
+  max_scf_cycles 500 
+  incfock 1000 
+  scf_guess autosad 
+  hall_number 1 
+  $end
+ 
+ @@@
+ 
+  $molecule
+  0 1.000000
+  C 4.1015535133999999 8.4424549045999999 3.7273054983999998 
+  C 2.9628636398000001 7.8377043540000004 3.1656826497999999 
+  H 4.1629481874999996 8.5436119467000005 4.8075567959000001 
+  C 5.1474980072000003 8.9054484436999992 2.9359021429999999 
+  C 1.8752991657000000 7.3237682286999997 4.0441989629000004 
+  C 2.9161059091000001 7.7177434742999997 1.7603864282999999 
+  H 6.0176892464999998 9.3614037205000002 3.4043850967000000 
+  C 5.0801405367000001 8.7594461339999992 1.5488996261000001 
+  O 0.8007134221000000 6.8907112087000000 3.6082700603000002 
+  O 2.1692355423000000 7.3600180155999997 5.3419122663999996 
+  O 1.8064527252000000 7.1956916488999996 1.1021006227000001 
+  C 3.9638309151000000 8.1669892902000001 0.9615624577000000 
+  H 5.9015151035000004 9.0911238167999997 0.9134890342999999 
+  H 1.4506893793000000 6.8903932422000000 5.8906437180999998 
+  C 1.5684726282000001 5.8378782772999998 1.2179519499000000 
+  H 3.9113593941999998 8.0220909332999994 -0.1167592107000000 
+  C 0.2265092661000000 5.4992109220999996 0.6695434732000000 
+  O 2.3842992979000002 5.0700303955999999 1.6938678621000001 
+  H -0.5402783659000000 6.0216802222999997 1.2573197221000001 
+  H 0.0655912879000000 4.4208438131000003 0.7200826309000000 
+  H 0.1389296222000000 5.8590398449999999 -0.3624626686000000 
+  $end
+  
+  $rem
+  jobtype sp 
+  eda_bsse true 
+  bsse_pad 4 
+  cohesive_eda true 
+  method pbe 
+  kecut 3000 
+  dft_d 4 
+  scf_convergence 5 
+  scf_print_frgm true 
+  scf_algorithm gdm 
+  scf_algorithm_cohesive_eda l_bfgs_ls 
+  basis def2-tzvp 
+  aux_basis_j rij-def2-tzvp 
+  input_bohr false 
+  symmetry false 
+  grid_type_xc 1 
+  mem_total 350000 
+  threads 32 
+  gpw_method shellpair 
+  integral_direct true 
+  bvk_cgto true 
+  thresh 14 
+  madelung false 
+  omega 0.5 
+  do_rij_bigmem true 
+  automate_g true 
+  is_basis_uctr false 
+  thresh_1e2c_sp 1e-14 
+  thresh_2e3c_bra_ket_sep 1e-10 
+  thresh_2e2c_sr 1e-18 
+  thresh_g 1e-10 
+  max_scf_cycles 500 
+  incfock 1000 
+  scf_guess autosad 
+  hall_number 1 
+  $end
+ 
+ -------------------------------------------------------------
+ Detected 4 deliminated inputs in input file
+ -------------------------------------------------------------
+ Running Job #1
+ -------------------------------------------------------------
+ Running molecular job
+ Finished reading basis section and get to ghost_absse
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 350000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis_j
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_algorithm_cohesive_eda
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1    C        5.1027861699        1.2328950864        5.5629510776
+     2    C        4.1958985123        0.9870631507        4.5076581122
+     3    N        5.0432420882        0.9504634736        6.9143731415
+     4    C        6.2896433810        1.9381347821        5.3897387606
+     5    O        3.0901434475        0.3938517012        4.5844771514
+     6    N        4.6503137639        1.4906433763        3.2785265800
+     7    H        4.2760082325        0.4123369403        7.3706783177
+     8    C        6.1597432244        1.4852257349        7.4668346336
+     9    N        6.9497713877        2.1005304474        6.5700859732
+    10    N        6.6755551056        2.4059477627        4.1596685797
+    11    C        3.8061318780        1.2870136802        2.0959545491
+    12    C        5.8577845360        2.1918508128        3.0556984079
+    13    H        6.3985868363        1.4063510263        8.5241238248
+    14    C        7.9499638005        3.1162591495        4.0132522400
+    15    H        3.1303616115        0.4552675195        2.3061250121
+    16    H        3.2248819502        2.1921407503        1.8779550684
+    17    H        4.4416178071        1.0599339536        1.2366050120
+    18    O        6.1493898574        2.5908893798        1.9239781209
+    19    H        8.7775739770        2.4219830961        4.1896219958
+    20    H        8.0113510238        3.5268851781        3.0044796502
+    21    H        8.0147000463        3.9203992950        4.7522167438
+ -------------------------------------------------------------------------
+ Running RSCF with 47 alpha, 47 beta electrons,
+nmo = 451, and 451 basis functions, 90656 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+ Finished reading basis section and get to ghost_absse
+   10     -37.7959773101      2.09e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 6
+   Numerical integral  =     6.000000025385
+   Relative error      =     0.0000004231 %
+ Finished reading basis section and get to ghost_absse
+   11     -54.5321408797      2.25e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 3.752
+ Integrated density by DFT XC:
+   Number of electrons = 7
+   Numerical integral  =     6.999999995977
+   Relative error      =     0.0000000575 %
+ Finished reading basis section and get to ghost_absse
+   12     -75.0096739577      5.77e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 8
+   Numerical integral  =     8.000000032773
+   Relative error      =     0.0000004097 %
+ Finished reading basis section and get to ghost_absse
+    4      -0.4995858942      2.44e-07  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 0.750
+ Integrated density by DFT XC:
+   Number of electrons = 1
+   Numerical integral  =     1.000000000354
+   Relative error      =     0.0000000354 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -640.2589932219
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1    -640.4157034262      3.89e-01   Descent step
+    2    -640.4253173050      3.38e-01   Descent step
+    3    -640.1833553383      4.56e-01   Descent step
+    4    -640.5535510516      8.63e-01  Line search: overstep
+    5    -640.5868382019      9.91e-02   Normal BFGS step
+    6    -640.5873103235      4.06e-02   Normal BFGS step
+    7    -640.5942979271      4.91e-02   Normal BFGS step
+    8    -640.5930230865      2.35e-02   Normal BFGS step
+    9    -640.5955011931      2.16e-02  Line search: overstep
+   10    -640.5955322375      8.89e-03   Normal BFGS step
+   11    -640.5956677118      1.10e-02   Normal BFGS step
+   12    -640.5957231137      5.95e-03   Normal BFGS step
+   13    -640.5957348100      2.20e-03   Normal BFGS step
+   14    -640.5957508201      2.45e-03   Normal BFGS step
+   15    -640.5957535105      9.12e-04   Normal BFGS step
+   16    -640.5957553144      4.22e-04   Normal BFGS step
+   17    -640.5957556614      2.69e-04   Normal BFGS step
+   18    -640.5957558394      2.08e-04   Normal BFGS step
+   19    -640.5957559461      1.42e-04   Normal BFGS step
+   20    -640.5957559589      6.16e-05   Normal BFGS step
+   21    -640.5957559727      7.17e-05   Normal BFGS step
+   22    -640.5957559812      4.77e-05   Normal BFGS step
+   23    -640.5957559863      2.40e-05   Normal BFGS step
+   24    -640.5957559873      9.98e-06   Normal BFGS step
+   24    -640.5957559873      9.98e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -3.19516804298108
+ DFT Exchange                    Energy = -81.96043805637490
+ Empirical Dispersion Correction Energy =  -0.01024781901588
+ Kinetic                         Energy = 637.74049251290330
+ Nuclear Attraction              Energy = -3123.21361490235267
+ Nuclear Repulsion               Energy = 813.18949699805466
+ SEOQF                           Energy =   0.00000010274561
+ Total Coulomb                   Energy = 1116.85372321975046
+ ----------------------------------------------
+ Final SCF energy is -640.5957559873
+ Integrated density by DFT XC:
+   Number of electrons = 94
+   Numerical integral  =    94.000618244570
+   Relative error      =     0.0006577070 %
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.3433    -0.3051    -0.2704    -0.2624    -0.2460    -0.2373    -0.2171    -0.2058
+ -- Lowest 8 Virtual --
+    -0.0767    -0.0256    -0.0165    -0.0056     0.0187     0.0402     0.0491     0.0529
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 453.09 s
+
+ Total energy is -640.5957559873
+ Total time for computing energy nuclear gradient: 491.25 s
+ -------------------------------------------------------------
+ Running Job #2
+ -------------------------------------------------------------
+ Running molecular job
+ Finished reading basis section and get to ghost_absse
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 350000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis_j
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_algorithm_cohesive_eda
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1    C       -1.3753495978        5.2783706985        6.0705316756
+     2    N       -1.3158055159        5.5608023114        4.7191096115
+     3    C       -0.4684619402        5.5242026343        7.1258246408
+     4    C       -2.5622068087        4.5731310028        6.2437439923
+     5    H       -0.5485716602        6.0989288446        4.2628044352
+     6    C       -2.4323066523        5.0260400500        4.1666481194
+     7    N       -0.9228771916        5.0206224087        8.3549561730
+     8    O        0.6372931247        6.1174140838        7.0490056016
+     9    N       -2.9481185335        4.1053180223        7.4738141735
+    10    N       -3.2223348154        4.4107353376        5.0633967799
+    11    H       -2.6711502640        5.1049147587        3.1093589283
+    12    C       -0.0786953058        5.2242521047        9.5375282039
+    13    C       -2.1303479639        4.3194149720        8.5777843452
+    14    C       -4.2225272283        3.3950066355        7.6202305130
+    15    H       -0.7141812348        5.4513318314       10.3968777409
+    16    H        0.5025546221        4.3191250345        9.7555276846
+    17    H        0.5970749607        6.0559982654        9.3273577408
+    18    O       -2.4219532852        3.9203764051        9.7095046321
+    19    H       -4.2872634740        2.5908664899        6.8812660091
+    20    H       -4.2839144515        2.9843806068        8.6290031028
+    21    H       -5.0501374048        4.0892826889        7.4438607572
+ -------------------------------------------------------------------------
+ Running RSCF with 47 alpha, 47 beta electrons,
+nmo = 451, and 451 basis functions, 90656 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+ Finished reading basis section and get to ghost_absse
+   10     -37.7959773101      2.09e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 6
+   Numerical integral  =     6.000000025385
+   Relative error      =     0.0000004231 %
+ Finished reading basis section and get to ghost_absse
+   11     -54.5321408797      2.25e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 3.752
+ Integrated density by DFT XC:
+   Number of electrons = 7
+   Numerical integral  =     6.999999995977
+   Relative error      =     0.0000000575 %
+ Finished reading basis section and get to ghost_absse
+    4      -0.4995858942      2.44e-07  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 0.750
+ Integrated density by DFT XC:
+   Number of electrons = 1
+   Numerical integral  =     1.000000000354
+   Relative error      =     0.0000000354 %
+ Finished reading basis section and get to ghost_absse
+   12     -75.0096739577      5.77e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 8
+   Numerical integral  =     8.000000032773
+   Relative error      =     0.0000004097 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -640.2589929592
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1    -640.4157031668      3.89e-01   Descent step
+    2    -640.4253170396      3.38e-01   Descent step
+    3    -640.1833551164      4.56e-01   Descent step
+    4    -640.5535507911      8.63e-01  Line search: overstep
+    5    -640.5868379368      9.91e-02   Normal BFGS step
+    6    -640.5873100533      4.06e-02   Normal BFGS step
+    7    -640.5942976595      4.91e-02   Normal BFGS step
+    8    -640.5930228144      2.35e-02   Normal BFGS step
+    9    -640.5955009281      2.16e-02  Line search: overstep
+   10    -640.5955319723      8.89e-03   Normal BFGS step
+   11    -640.5956674476      1.10e-02   Normal BFGS step
+   12    -640.5957228495      5.95e-03   Normal BFGS step
+   13    -640.5957345459      2.20e-03   Normal BFGS step
+   14    -640.5957505560      2.45e-03   Normal BFGS step
+   15    -640.5957532464      9.12e-04   Normal BFGS step
+   16    -640.5957550502      4.22e-04   Normal BFGS step
+   17    -640.5957553973      2.69e-04   Normal BFGS step
+   18    -640.5957555753      2.08e-04   Normal BFGS step
+   19    -640.5957556820      1.42e-04   Normal BFGS step
+   20    -640.5957556948      6.16e-05   Normal BFGS step
+   21    -640.5957557086      7.17e-05   Normal BFGS step
+   22    -640.5957557171      4.77e-05   Normal BFGS step
+   23    -640.5957557222      2.40e-05   Normal BFGS step
+   24    -640.5957557232      9.98e-06   Normal BFGS step
+   24    -640.5957557232      9.98e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -3.19516804297278
+ DFT Exchange                    Energy = -81.96043805621956
+ Empirical Dispersion Correction Energy =  -0.01024781901598
+ Kinetic                         Energy = 637.74049251609392
+ Nuclear Attraction              Energy = -3123.21361489460378
+ Nuclear Repulsion               Energy = 813.18949699653751
+ SEOQF                           Energy =   0.00000036685707
+ Total Coulomb                   Energy = 1116.85372321016916
+ ----------------------------------------------
+ Final SCF energy is -640.5957557232
+ Integrated density by DFT XC:
+   Number of electrons = 94
+   Numerical integral  =    94.000618244571
+   Relative error      =     0.0006577070 %
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.3433    -0.3051    -0.2704    -0.2624    -0.2460    -0.2373    -0.2171    -0.2058
+ -- Lowest 8 Virtual --
+    -0.0767    -0.0256    -0.0165    -0.0056     0.0187     0.0402     0.0491     0.0529
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 442.26 s
+
+ Total energy is -640.5957557232
+ Total time for computing energy nuclear gradient: 491.07 s
+ -------------------------------------------------------------
+ Running Job #3
+ -------------------------------------------------------------
+ Running molecular job
+ Finished reading basis section and get to ghost_absse
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 350000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis_j
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_algorithm_cohesive_eda
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1    C       -0.3741169421       -1.9311891213        7.9061772539
+     2    C        0.7645729319       -1.3264385707        8.4678001026
+     3    H       -0.4355116160       -2.0323461635        6.8259259561
+     4    C       -1.4200614359       -2.3941826605        8.6975806094
+     5    C        0.8113306627       -1.2064776909        9.8730963243
+     6    C        1.8521374062       -0.8125024452        7.5892837893
+     7    C       -1.3527039655       -2.2481803508       10.0845831266
+     8    H       -2.2902526754       -2.8501379375        8.2290976556
+     9    C       -0.2363943436       -1.6557235069       10.6719202951
+    10    O        1.9209838466       -0.6844258653       10.5313821300
+    11    O        1.5582010295       -0.8487522322        6.2915704856
+    12    O        2.9267231500       -0.3794454252        8.0252126920
+    13    H       -2.1740785324       -2.5798580337       10.7199937186
+    14    H       -0.1839228228       -1.5108251499       11.7502419637
+    15    C        2.1589639438        0.6733875065       10.4155308030
+    16    H        2.2767471927       -0.3791274587        5.7428390338
+    17    O        1.3431372740        1.4412353883        9.9396148905
+    18    C        3.5009273061        1.0120548618       10.9639392796
+    19    H        3.6618452843        2.0904219709       10.9134001221
+    20    H        4.2677149383        0.4895855614       10.3761630307
+    21    H        3.5885069500        0.6522259388       11.9959454216
+ -------------------------------------------------------------------------
+ Running RSCF with 47 alpha, 47 beta electrons,
+nmo = 451, and 451 basis functions, 89539 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+ Finished reading basis section and get to ghost_absse
+   10     -37.7959773101      2.09e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 6
+   Numerical integral  =     6.000000025385
+   Relative error      =     0.0000004231 %
+ Finished reading basis section and get to ghost_absse
+    4      -0.4995858942      2.44e-07  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 0.750
+ Integrated density by DFT XC:
+   Number of electrons = 1
+   Numerical integral  =     1.000000000354
+   Relative error      =     0.0000000354 %
+ Finished reading basis section and get to ghost_absse
+   12     -75.0096739577      5.77e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 8
+   Numerical integral  =     8.000000032773
+   Relative error      =     0.0000004097 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -647.8277587362
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1    -648.1466808301      2.07e-01   Descent step
+    2    -648.0617834465      1.42e-01   Descent step
+    3    -648.2070877288      3.75e-01  Line search: overstep
+    4    -648.2151653199      1.88e-02   Normal BFGS step
+    5    -648.2164457977      2.47e-02   Normal BFGS step
+    6    -648.2187866983      2.10e-02   Normal BFGS step
+    7    -648.2178471497      1.80e-02   Normal BFGS step
+    8    -648.2194507624      2.58e-02  Line search: overstep
+    9    -648.2195669757      5.28e-03   Normal BFGS step
+   10    -648.2196645695      3.31e-03   Normal BFGS step
+   11    -648.2196805464      2.66e-03   Normal BFGS step
+   12    -648.2196962797      2.58e-03   Normal BFGS step
+   13    -648.2197034248      2.19e-03   Normal BFGS step
+   14    -648.2197081534      7.58e-04   Normal BFGS step
+   15    -648.2197080080      3.04e-04   Normal BFGS step
+   16    -648.2197090212      3.22e-04   Normal BFGS step
+   17    -648.2197089790      6.75e-05   Normal BFGS step
+   18    -648.2197090798      1.73e-04  Line search: overstep
+   19    -648.2197090775      3.00e-05   Normal BFGS step
+   20    -648.2197090888      7.33e-05   Normal BFGS step
+   21    -648.2197090893      1.41e-05   Normal BFGS step
+   22    -648.2197090903      6.24e-06   Normal BFGS step
+   22    -648.2197090903      6.24e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -3.16058073216706
+ DFT Exchange                    Energy = -82.25858061587877
+ Empirical Dispersion Correction Energy =  -0.01065117203776
+ Kinetic                         Energy = 645.42039857483701
+ Nuclear Attraction              Energy = -3089.57250191882258
+ Nuclear Repulsion               Energy = 785.73641685231246
+ SEOQF                           Energy =   0.00000084558370
+ Total Coulomb                   Energy = 1095.62578907583747
+ ----------------------------------------------
+ Final SCF energy is -648.2197090903
+ Integrated density by DFT XC:
+   Number of electrons = 94
+   Numerical integral  =    94.000624114856
+   Relative error      =     0.0006639520 %
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.3259    -0.3217    -0.2889    -0.2735    -0.2503    -0.2389    -0.2324    -0.2282
+ -- Lowest 8 Virtual --
+    -0.0924    -0.0560    -0.0325    -0.0083     0.0016     0.0245     0.0342     0.0562
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 414.62 s
+
+ Total energy is -648.2197090903
+ Total time for computing energy nuclear gradient: 455.03 s
+ -------------------------------------------------------------
+ Running Job #4
+ -------------------------------------------------------------
+ Running molecular job
+ Finished reading basis section and get to ghost_absse
+
+ Here are some information from input settings:
+ Using 32 OpenMP threads.
+ Total memory available: 350000 MB 
+ Print level: 0
+
+ Requested Exchange Correlation Functionals: 
+    1.00000 pbe_x
+    1.00000 pbe_c
+ Whether to save data to scratch folder: Yes (rem: save_data_to_scratch_folder = true/false)
+ The file format is arma_ascii (rem: scratch_file_type = arma_binary/arma_ascii/arma_raw_binary/arma_raw_ascii/arma_csv_ascii)
+ The output matrix will be in libqints ordering (rem: is_qchem_dmatrix_ordering = true/false)
+ Only minium fraction of result matrices will be printed to shorten the size of output file.
+ To print full result matrices, set rem print_min_result_matrix = false
+ Here are some rems that were not able to be recognized: 
+  automate_g
+  aux_basis_j
+  basis
+  bsse_pad
+  bvk_cgto
+  cohesive_eda
+  do_rij_bigmem
+  eda_bsse
+  geom_opt
+  gpw_method
+  grid_type_xc
+  hall_number
+  input_bohr
+  integral_direct
+  is_basis_uctr
+  kecut
+  madelung
+  omega
+  scf_algorithm_cohesive_eda
+  scf_print_frgm
+  symmetry
+  thresh_1e2c_sp
+  thresh_2e2c_sr
+  thresh_2e3c_bra_ket_sep
+  thresh_g
+  xcfunc/coeff
+  xcfunc/fname
+
+
+ -------------------------------------------------------------------------
+                     Coordinates of Atoms (Angstroms)
+     I Atom            X                   Y                   Z
+ -------------------------------------------------------------------------
+     1    C        4.1015535142        8.4424549062        3.7273054991
+     2    C        2.9628636404        7.8377043555        3.1656826504
+     3    H        4.1629481883        8.5436119484        4.8075567968
+     4    C        5.1474980082        8.9054484454        2.9359021436
+     5    C        1.8752991661        7.3237682301        4.0441989637
+     6    C        2.9161059097        7.7177434758        1.7603864286
+     7    H        6.0176892477        9.3614037223        3.4043850974
+     8    C        5.0801405377        8.7594461357        1.5488996264
+     9    O        0.8007134223        6.8907112100        3.6082700610
+    10    O        2.1692355427        7.3600180170        5.3419122674
+    11    O        1.8064527256        7.1956916503        1.1021006229
+    12    C        3.9638309159        8.1669892918        0.9615624579
+    13    H        5.9015151046        9.0911238186        0.9134890345
+    14    H        1.4506893796        6.8903932435        5.8906437192
+    15    C        1.5684726285        5.8378782784        1.2179519501
+    16    H        3.9113593950        8.0220909349       -0.1167592107
+    17    C        0.2265092661        5.4992109232        0.6695434733
+    18    O        2.3842992984        5.0700303966        1.6938678624
+    19    H       -0.5402783660        6.0216802235        1.2573197223
+    20    H        0.0655912879        4.4208438140        0.7200826310
+    21    H        0.1389296222        5.8590398461       -0.3624626687
+ -------------------------------------------------------------------------
+ Running RSCF with 47 alpha, 47 beta electrons,
+nmo = 451, and 451 basis functions, 89539 basis function pairs (threshold: 1.00e-14).
+ Generating on-the-fly SAD Guess
+ Finished reading basis section and get to ghost_absse
+   10     -37.7959773101      2.09e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 6
+   Numerical integral  =     6.000000025385
+   Relative error      =     0.0000004231 %
+ Finished reading basis section and get to ghost_absse
+    4      -0.4995858942      2.44e-07  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 0.750
+ Integrated density by DFT XC:
+   Number of electrons = 1
+   Numerical integral  =     1.000000000354
+   Relative error      =     0.0000000354 %
+ Finished reading basis section and get to ghost_absse
+   12     -75.0096739577      5.77e-06  Convergence criterion met
+ ----------------------------------------------
+ <S^2> = 2.003
+ Integrated density by DFT XC:
+   Number of electrons = 8
+   Numerical integral  =     8.000000032773
+   Relative error      =     0.0000004097 %
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3(0) with
+ s6  =   1.00000
+ s8  =   0.72200
+ rs6 =   1.21700
+ rs8 =   1.00000
+ ----------------------------------------------------------------
+ ----------------------------------------------
+ Guess energy: -647.8277598923
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+    1    -648.1466819859      2.07e-01   Descent step
+    2    -648.0617846015      1.42e-01   Descent step
+    3    -648.2070888843      3.75e-01  Line search: overstep
+    4    -648.2151664753      1.88e-02   Normal BFGS step
+    5    -648.2164469529      2.47e-02   Normal BFGS step
+    6    -648.2187878535      2.10e-02   Normal BFGS step
+    7    -648.2178483048      1.80e-02   Normal BFGS step
+    8    -648.2194519178      2.58e-02  Line search: overstep
+    9    -648.2195681312      5.28e-03   Normal BFGS step
+   10    -648.2196657250      3.31e-03   Normal BFGS step
+   11    -648.2196817019      2.66e-03   Normal BFGS step
+   12    -648.2196974352      2.58e-03   Normal BFGS step
+   13    -648.2197045803      2.19e-03   Normal BFGS step
+   14    -648.2197093089      7.58e-04   Normal BFGS step
+   15    -648.2197091635      3.04e-04   Normal BFGS step
+   16    -648.2197101767      3.22e-04   Normal BFGS step
+   17    -648.2197101345      6.75e-05   Normal BFGS step
+   18    -648.2197102353      1.73e-04  Line search: overstep
+   19    -648.2197102330      3.00e-05   Normal BFGS step
+   20    -648.2197102443      7.33e-05   Normal BFGS step
+   21    -648.2197102448      1.41e-05   Normal BFGS step
+   22    -648.2197102458      6.24e-06   Normal BFGS step
+   22    -648.2197102458      6.24e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ DFT Correlation                 Energy =  -3.16058073216615
+ DFT Exchange                    Energy = -82.25858061554862
+ Empirical Dispersion Correction Energy =  -0.01065117203792
+ Kinetic                         Energy = 645.42039857424288
+ Nuclear Attraction              Energy = -3089.57250189095566
+ Nuclear Repulsion               Energy = 785.73641684427719
+ SEOQF                           Energy =  -0.00000030989913
+ Total Coulomb                   Energy = 1095.62578905626378
+ ----------------------------------------------
+ Final SCF energy is -648.2197102458
+ Integrated density by DFT XC:
+   Number of electrons = 94
+   Numerical integral  =    94.000624114858
+   Relative error      =     0.0006639520 %
+ ----------------------------------------------------------------------------------------
+                                 Orbital Energies (a.u.)
+ ----------------------------------------------------------------------------------------
+
+ -- Highest 8 Occupied --
+    -0.3259    -0.3217    -0.2889    -0.2735    -0.2503    -0.2389    -0.2324    -0.2282
+ -- Lowest 8 Virtual --
+    -0.0924    -0.0560    -0.0325    -0.0083     0.0016     0.0245     0.0342     0.0562
+ ----------------------------------------------------------------------------------------
+ Time for solving SCF: 476.73 s
+
+ Total energy is -648.2197102458
+ Total time for computing energy nuclear gradient: 520.16 s
+
+ Total job time:  1957.88 s.
+ Thu Apr 16 13:49:17 2026
+
+
+        *************************************************************
+        *                                                           *
+        *  Thank you very much for using QCPBC. Have a nice day.    *
+        *                                                           *
+        *************************************************************
+
+Current time Thu Apr 16 13:49:18 CDT 2026

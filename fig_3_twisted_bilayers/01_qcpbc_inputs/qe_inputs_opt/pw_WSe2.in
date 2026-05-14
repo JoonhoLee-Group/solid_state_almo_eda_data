@@ -1,0 +1,50 @@
+&CONTROL
+   calculation      = 'vc-relax'
+   outdir      = '/scratch/begf/pjrobins/slurm_17055674_scratch/',
+   prefix      = 'WSe2_17055674',
+   restart_mode     = 'from_scratch'
+   pseudo_dir       = '/u/pjrobins/begf_project/pseudofromQE'
+   forc_conv_thr  = 1e-4
+/
+&SYSTEM
+  occupations = 'smearing',
+  smearing    = 'gaussian',
+  degauss     =  0.02,
+  vdw_corr    = 'grimme-d3',
+  ibrav = 4,
+  space_group = 0,
+  celldm(1) = 6.1038153867,
+  celldm(3) = 9.2879256966,
+  nspin = 1,
+  nat = 3,
+  ntyp = 2,
+  nbnd = 50, 
+  ecutwfc = 60.0,
+/
+&ELECTRONS
+   conv_thr = 1e-8
+   electron_maxstep = 1000
+   mixing_beta = 0.1
+   mixing_mode = 'local-TF'
+   mixing_ndim = 12
+   diagonalization = 'david'
+   startingpot = 'atomic'
+   startingwfc = 'atomic+random'
+/
+&IONS
+/
+&CELL
+    cell_dofree   = 'ibrav+2Dxy'
+/
+ATOMIC_SPECIES
+W 183.84   W.pbe-spn-kjpaw_psl.1.0.0.UPF
+Se 78.971 Se.pbe-dn-kjpaw_psl.1.0.0.UPF
+
+
+ATOMIC_POSITIONS crystal
+W                0.3333333333        0.6666666667        0.6078135690
+Se               0.6666666667        0.3333333333        0.6647097445
+Se               0.6666666667        0.3333333333        0.5509373160
+
+K_POINTS automatic
+12 12 1 0 0 0

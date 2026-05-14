@@ -1,0 +1,221 @@
+ $molecule
+ 0 1.000000
+ C 6.9677429129000004 1.3255222312999999 6.7738183911999998 
+ H 6.6271222373000001 2.3613753631000001 6.7374181354999996 
+ C 7.9846637295000003 0.8962274709000000 5.9161300395999996 
+ C 6.3908675579000001 0.4268218197000000 7.6762182442000002 
+ H 8.4275575950999997 1.5938218656000001 5.2053775897000003 
+ C 8.4332288717000008 -0.4268218202000000 5.9596523838000000 
+ H 5.5888567673000003 0.7427487467000000 8.3451972034999997 
+ C 6.8394327000999997 -0.8962274714000000 7.7197405882999997 
+ H 9.2352396621999997 -0.7427487471999999 5.2906734245000004 
+ C 7.8563535166999996 -1.3255222318000000 6.8620522368000003 
+ H 6.3965388344000003 -1.5938218661000001 8.4304930382999999 
+ H 8.1969741922000008 -2.3613753635000001 6.8984524923999997 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 4 
+ cohesive_eda true 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ scf_algorithm_cohesive_eda l_bfgs_ls 
+ basis def2-tzvp 
+ aux_basis_j rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 64000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 2 
+ $end
+
+@@@
+ 
+$molecule
+ 0 1.000000
+ C 4.1503294089000002 6.0504202460999998 6.7738183911999998 
+ H 4.4909500843999997 7.0862733778000004 6.7374181354999996 
+ C 3.1334085927999999 5.6211254857000004 5.9161300395999996 
+ C 4.7272047638999997 5.1517198344999997 7.6762182442000002 
+ H 2.6905147271000001 6.3187198803999998 5.2053775897000003 
+ C 2.6848434505999998 4.2980761950000002 5.9596523838000000 
+ C 4.2786396217000000 3.8286705437999999 7.7197405882999997 
+ H 5.5292155545000004 5.4676467615000002 8.3451972034999997 
+ H 1.8828326600000000 3.9821492681000001 5.2906734245000004 
+ C 3.2617188056000002 3.3993757835000000 6.8620522368000003 
+ H 4.7215334874000003 3.1310761491000001 8.4304930382999999 
+ H 2.9210981300999999 2.3635226516999999 6.8984524923999997 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 4 
+ cohesive_eda true 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ scf_algorithm_cohesive_eda l_bfgs_ls 
+ basis def2-tzvp 
+ aux_basis_j rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 64000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 2 
+ $end
+
+@@@
+
+ $molecule
+ 0 1.000000
+ c 6.9677429129000004 3.3993757835000000 3.3648507342000000 
+ h 6.6271222373000001 2.3635226516999999 3.3284504785000002 
+ c 6.3908675579000001 4.2980761950000002 4.2672505872000004 
+ c 7.9846637295000003 3.8286705437999999 2.5071623826999998 
+ h 5.5888567673000003 3.9821492681000001 4.9362295464999999 
+ c 6.8394327000999997 5.6211254857000004 4.3107729312999998 
+ h 8.4275575950999997 3.1310761491000001 1.7964099327000000 
+ c 8.4332288717000008 5.1517198344999997 2.5506847268000001 
+ h 6.3965388344000003 6.3187198803999998 5.0215253813000000 
+ c 7.8563535166999996 6.0504202460999998 3.4530845798000001 
+ h 9.2352396621999997 5.4676467615000002 1.8817057675000000 
+ h 8.1969741922000008 7.0862733778000004 3.4894848353999999 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 4 
+ cohesive_eda true 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ scf_algorithm_cohesive_eda l_bfgs_ls 
+ basis def2-tzvp 
+ aux_basis_j rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 64000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 2 
+ $end
+
+@@@
+
+ $molecule
+ 0 1.000000
+ C 4.1503294089000002 8.1242737982000008 3.3648507342000000 
+ C 3.1334085927999999 8.5535685586000003 2.5071623826999998 
+ H 4.4909500843999997 7.0884206665000002 3.3284504785000002 
+ C 4.7272047638999997 9.0229742097999992 4.2672505872000004 
+ H 2.6905147271000001 7.8559741639000000 1.7964099327000000 
+ C 2.6848434505999998 9.8766178497000006 2.5506847268000001 
+ H 5.5292155545000004 8.7070472827999996 4.9362295464999999 
+ C 4.2786396217000000 10.3460235008999994 4.3107729312999998 
+ H 1.8828326600000000 10.1925447767000001 1.8817057675000000 
+ C 3.2617188056000002 10.7753182613000007 3.4530845798000001 
+ H 4.7215334874000003 11.0436178956000006 5.0215253813000000 
+ H 2.9210981300999999 11.8111713931000004 3.4894848353999999 
+ $end
+ 
+ $rem
+ jobtype sp 
+ eda_bsse true 
+ bsse_pad 4 
+ cohesive_eda true 
+ method pbe 
+ kecut 3000 
+ dft_d 4 
+ scf_convergence 5 
+ scf_print_frgm true 
+ scf_algorithm gdm 
+ scf_algorithm_cohesive_eda l_bfgs_ls 
+ basis def2-tzvp 
+ aux_basis_j rij-def2-tzvp 
+ input_bohr false 
+ symmetry false 
+ grid_type_xc 1 
+ mem_total 64000 
+ threads 32 
+ gpw_method shellpair 
+ integral_direct true 
+ bvk_cgto true 
+ thresh 14 
+ madelung false 
+ omega 0.5 
+ do_rij_bigmem true 
+ automate_g true 
+ is_basis_uctr false 
+ thresh_1e2c_sp 1e-14 
+ thresh_2e3c_bra_ket_sep 1e-10 
+ thresh_2e2c_sr 1e-18 
+ thresh_g 1e-10 
+ max_scf_cycles 500 
+ incfock 1000 
+ scf_guess autosad 
+ hall_number 2 
+ $end

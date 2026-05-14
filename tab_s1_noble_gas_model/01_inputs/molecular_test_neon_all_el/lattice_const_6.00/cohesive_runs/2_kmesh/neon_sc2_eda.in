@@ -1,0 +1,65 @@
+$lattice
+3 ! dimension
+0.00000000000000 3.00000000000000 3.00000000000000
+3.00000000000000 0.00000000000000 3.00000000000000
+3.00000000000000 3.00000000000000 0.00000000000000
+$end
+
+$unitcell
+absolute
+0 1
+--
+0 1
+Ne 0.0000000000 0.0000000000 0.0000000000 
+--
+0 1
+Ne 3.0000000000 3.0000000000 3.0000000000 
+$end
+
+$rem
+   jobtype  eda
+   eda_bsse  true
+   bsse_pad  4.34
+   frgm_method  stoll
+   cohesive_eda  true
+   method  pbe
+   kecut  3000
+   dft_d  4
+   scf_convergence  5
+   scf_guess  fragmo
+   scf_print_frgm  true
+   scf_algorithm  gdm
+   basis  def2-TZVPD
+   aux_basis  rij-def2-TZVP
+   input_bohr  false
+   symmetry  false
+   mp_mesh  [2, 2, 2]
+   grid_type_xc  1
+   mem_total  50000
+   threads  32
+   gpw_method  shellpair
+   integral_direct  true
+   bvk_cgto  true
+   thresh  14
+   madelung  false
+   omega  0.5
+   do_rij_bigmem  true
+   automate_g  true
+   is_basis_uctr  false
+   thresh_1e2c_sp  1e-14
+   thresh_2e3c_bra_ket_sep  1e-10
+   thresh_2e2c_sr  1e-18
+   thresh_g  1e-10
+   MAX_SCF_CYCLES  500
+$end
+
+
+$rem_frgm
+   incfock  1000
+$end
+
+
+$comment
+    
+$end
+
