@@ -1,6 +1,6 @@
 This repository contains scripts and data supporting the manuscript
 
-> * Chemical Origins of Non-Bonded Interactions Within and Between Solids* 
+> *Chemical Origins of Non-Bonded Interactions Within and Between Solids*.
 
 ## Directory Structure
 
@@ -47,7 +47,7 @@ use relative paths such as `03_data/...`.
 
 Table S2 was generated from the data in `tab_s2_dimer_eda` without additional scripts
 
-The data for Table S3 is collated alongside the molecular crystal plot in  `fig_2_molecular_crystals/` 
+The data for Table S3 is collated alongside the generation of Figure 2 in  `fig_2_molecular_crystals/` 
 
 The data for Table S4 is compiled from the following files in `fig_3_twisted_bilayers/02_outputs/` without additional scripts:
 
