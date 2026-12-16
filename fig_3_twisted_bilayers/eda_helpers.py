@@ -99,6 +99,14 @@ def pad_staggered(seqs: Any, pad_value=np.nan, dtype=float) -> np.ndarray:
     return out
 
 
+# A phase is kept only if its EDA energy key is present.
+PHASE_REQUIRES = {
+    "ct_orbs": "charge_transfer",
+    "pol_orbs": "polarization",
+    "frz_orbs": "frozen",
+}
+
+
 def get_eda_from_json(qcpbc_data: dict[str, Any]) -> dict[str, Any]:
     """
     Extracts the orbital energies + k-point structure from one QCPBC JSON,
@@ -167,12 +175,107 @@ def get_eda_from_json(qcpbc_data: dict[str, Any]) -> dict[str, Any]:
             out[f"frgm_orbs_{nfrgm:d}"] = pad_staggered(frag["orbital_energies"])
         nfrgm += 1
 
+    # Guard against incomplete runs: keep a phase only if its EDA energy is present
+    # (sp monolayers have no "eda" block and are left alone).
+    eda = raw.get("eda", {}) or {}
+    if eda:
+        dropped = []
+        # final_calc may be a fragment SCF in an incomplete run; keep CT only if its
+        # energy matches the EDA charge-transfer energy.
+        ct_energy = (raw.get("final_calc", {}) or {}).get("energy")
+        if ("charge_transfer" in eda and ct_energy is not None
+                and abs(ct_energy - eda["charge_transfer"]) > 1e-6):
+            _warn(f"{qcpbc_data.get('name', '<json>')}: final_calc is not the "
+                  "charge-transfer calculation; dropping its bands")
+            eda = {k: v for k, v in eda.items() if k != "charge_transfer"}
+        for prefix, energy_key in PHASE_REQUIRES.items():
+            if energy_key in eda:
+                continue
+            dropped += [k for k in list(out) if k.startswith(prefix)]
+            for k in [k for k in list(out) if k.startswith(prefix)]:
+                out.pop(k)
+        if dropped:
+            _warn(f"{qcpbc_data.get('name', '<json>')}: still running; dropped "
+                  + ", ".join(sorted(dropped)))
+
+    # If ct_orbs has no more bands than a fragment, final_calc was a fragment SCF; drop
+    # it. Fragments are counted from the raw file.
+    ct = out.get("ct_orbs")
+    n_frag = sum(1 for key in (raw.get("fragmo", {}) or {}) if key.startswith("frgmt_"))
+    frag_bands = [a.shape[1] for k, a in out.items()
+                  if k != "ct_orbs" and "orbs" in k
+                  and isinstance(a, np.ndarray) and a.ndim == 2]
+    if (isinstance(ct, np.ndarray) and ct.ndim == 2 and n_frag > 1 and frag_bands
+            and ct.shape[1] <= max(frag_bands)):
+        _warn(f"{qcpbc_data.get('name', '<json>')}: final_calc has {ct.shape[1]} bands, "
+              f"no more than one fragment's {max(frag_bands)}, so it is not the "
+              "supersystem; dropping its bands")
+        out.pop("ct_orbs")
+
     # convert energy arrays to eV
     for k, v in list(out.items()):
         if isinstance(v, np.ndarray) and v.ndim == 2 and ("orbs" in k.lower()):
             out[k] = v * hartree_to_eV
 
     return out
+
+
+_BAND_GAP_EDA_ROW = re.compile(
+    r"^\s*(PBC|Frz|Pol)\s+Frgm\s+(\d+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*$"
+)
+
+
+def read_band_gap_eda(path: Path) -> dict[tuple[str, int], tuple[float, float, float]]:
+    """Read the 'Band Gap EDA (eV)' table printed at the end of a QCPBC EDA output.
+
+    Returns {(stage, fragment): (gap, vbm, cbm)} for stages "PBC" (the isolated
+    fragments), "Frz" and "Pol". Used as a fallback when the JSON lacks fragmo energies.
+    """
+    table: dict[tuple[str, int], tuple[float, float, float]] = {}
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as fh:
+            inside = False
+            for line in fh:
+                if "Band Gap EDA" in line:
+                    inside = True
+                    continue
+                if not inside:
+                    continue
+                match = _BAND_GAP_EDA_ROW.match(line)
+                if match:
+                    table[(match.group(1), int(match.group(2)))] = (
+                        float(match.group(3)), float(match.group(4)), float(match.group(5))
+                    )
+                elif line.startswith(" Charge Transfer"):
+                    break
+    except OSError as e:
+        _warn(f"Cannot read band-gap EDA table from '{path.name}': {e}")
+        return {}
+    return table
+
+
+def frgm_gap_from_out(out_dir: Path, pattern: str) -> float:
+    """Isolated-fragment band gap (eV) from the 'PBC Frgm' rows of the EDA output.
+
+    Matches how plot_data_panel forms a gap from two fragments: the gap runs from the
+    higher of the two fragment VBMs to the lower of the two CBMs.
+    """
+    matches = sorted(out_dir.glob(pattern))
+    if not matches:
+        _warn(f"No EDA output matching '{pattern}' in {out_dir}/")
+        return float("nan")
+    if len(matches) > 1:
+        _warn(f"Multiple outputs match '{pattern}'; using '{matches[-1].name}'")
+
+    table = read_band_gap_eda(matches[-1])
+    rows = [table.get(("PBC", i)) for i in (0, 1)]
+    if any(r is None for r in rows):
+        _warn(f"No 'PBC Frgm' rows in '{matches[-1].name}'")
+        return float("nan")
+
+    vbm_max = max(r[1] for r in rows)
+    cbm_min = min(r[2] for r in rows)
+    return float(cbm_min - vbm_max)
 
 
 _kidx_re = re.compile(r"_(\d+)\.json$", re.IGNORECASE)
@@ -190,7 +293,7 @@ def load_kpoint_series(
     Loads per-kpoint JSONs for one stacking.
 
     If k_indices is None:
-      auto-scan files matching '{base_name}_{stacking}_*.json' and sort by numeric suffix.
+      auto-scan files matching '{stacking}_{base_name}_*.json' and sort by numeric suffix.
 
     Returns list of {"name": filename, "data": json}.
     """
@@ -229,6 +332,33 @@ def load_kpoint_series(
     if not results:
         _warn(f"No usable k-point JSONs loaded for stacking '{stacking}'.")
     return results
+
+
+def load_series(data_dir: Path, prefix: str) -> list[dict[str, Any]]:
+    """Load every '<prefix><n>.json' in data_dir, ordered by the numeric suffix.
+
+    Used for datasets split one file per k-point, such as the k-path scan's
+    <stacking>_data/ folders.
+    """
+    if not data_dir.is_dir():
+        _warn(f"No such directory: {data_dir}")
+        return []
+
+    found: list[tuple[int, Path]] = []
+    for path in data_dir.iterdir():
+        if not (path.is_file() and path.suffix.lower() == ".json"):
+            continue
+        if not path.name.startswith(prefix):
+            continue
+        m = _kidx_re.search(path.name)
+        if m:
+            found.append((int(m.group(1)), path))
+
+    if not found:
+        _warn(f"No files matching '{prefix}*.json' in {data_dir}/")
+        return []
+
+    return [{"name": p.name, "data": _read_json(p)} for _, p in sorted(found)]
 
 
 def _irred_kpts_from_blocks(kpts_blocks: Any) -> np.ndarray:
@@ -291,7 +421,6 @@ def merge_eda_dicts_along_kpath(
     k_path = np.asarray(k_path, dtype=float)
     n_k = len(k_path)
 
-    # Collect all orbital keys and infer band count per key
     orb_keys = sorted({
         k for d in eda_dicts for k, v in d.items()
         if ("orbs" in k.lower()) and isinstance(v, np.ndarray) and v.ndim == 2
@@ -309,7 +438,6 @@ def merge_eda_dicts_along_kpath(
         nb = infer_nbands(key)
         out[key] = np.full((n_k, nb), np.nan, dtype=float)
 
-    # Precompute irreducible kpts per dict
     irred_list = []
     for d in eda_dicts:
         irred_list.append(_irred_kpts_from_blocks(d.get(kpts_key, None)))

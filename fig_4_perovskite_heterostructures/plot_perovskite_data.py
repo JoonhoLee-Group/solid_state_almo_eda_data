@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Plot the perovskite band-energy decomposition figure.
 
-The script expects the cleaned data layout used in this repository:
+The gap panel marks a negative contribution the way figure 3 does: one full-width bar
+per structure, hanging below zero by the terms that lower the gap, with those terms
+redrawn as unfilled hatched boxes over the section they cancel.
 
-    03_data/json_data_eda/perovskite_Liexpt.json
-    03_data/json_data_eda/perovskite_Naexpt.json
-    03_data/mulliken_data/Liexpt_mulliken_by_frgm.npy
-    03_data/mulliken_data/Naexpt_mulliken_by_frgm.npy
+By default it reads:
+
+    version_2/json_data_eda/perovskite_Liexpt.json
+    version_2/json_data_eda/perovskite_Naexpt.json
+
+The Mulliken table that picks the charge-transfer bands comes from each file's
+"mulliken" block. The older layout, version_1/03_data (with mulliken_data/*.npy), can
+be passed via --data-root.
 
 It only reads from the data directory. Rendered figures are written to a
-separate output directory, which defaults to ``figures``.
+separate output directory, which defaults to this script's directory.
 """
 
 from __future__ import annotations
@@ -25,16 +31,22 @@ from scipy.constants import physical_constants
 
 try:
     import matplotlib.pyplot as plt
+    import matplotlib.patheffects as patheffects
     from matplotlib.patches import FancyArrowPatch, Patch
+    from matplotlib.path import Path as MplPath
     from matplotlib.ticker import MultipleLocator
+    from matplotlib.transforms import blended_transform_factory
 except ImportError:  # pragma: no cover - exercised only in minimal environments.
     plt = None
+    patheffects = None
     FancyArrowPatch = None
     Patch = None
+    MplPath = None
     MultipleLocator = None
+    blended_transform_factory = None
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DEFAULT_DATA_ROOT = SCRIPT_DIR / "03_data"
+DEFAULT_DATA_ROOT = SCRIPT_DIR / "version_2"
 DEFAULT_OUTPUT_DIR = SCRIPT_DIR
 
 BOHR_IN_ANGSTROM = physical_constants["Bohr radius"][0] * 1e10
@@ -68,6 +80,9 @@ COLORS = {
     "orange": "#FDB913",
     "green": "#00A651",
     "gray": "gray",
+    # The subsystems term takes the gray figure 3 gives the monolayers, so the two
+    # gap panels read the same way.
+    "subsystems_gray": "darkgray",
 }
 
 HOMO_INDICES_LI = (35, 51, 3, 3, 3, 3, 0, 0, 0, 0, 31, 31, 31, 31)
@@ -79,11 +94,69 @@ SOC_CORRECTIONS = np.array([-0.8805000, -0.8805000, -0.8602000, -0.8619000], dty
 GAP_COMPONENT_LABELS = ("SOC", "Subsystems", "Frozen", "Polarization", "Charge\nTransfer")
 GAP_COMPONENT_COLORS = (
     COLORS["green"],
-    COLORS["gray"],
-    COLORS["blue"],
+    COLORS["subsystems_gray"],
+    # Frozen takes the purple figure 3 gives it, which is the color figure 2 gives
+    # Pauli repulsion, the frozen term's dominant component.
+    COLORS["purple"],
     COLORS["red"],
     COLORS["orange"],
 )
+
+# y range of the gap panel. It has to hold the bar hanging to the sum of the negative
+# terms, the row of labels under it, and the total over the top of the stack.
+GAP_YLIM = (-4., 4.75)
+
+# Legend row spacing, in font-size units; smaller frees height for panel (b).
+LEGEND_LABEL_SPACING = 0.3
+
+# Overlap of panel (b)'s top over the legend's padded bottom edge, in figure heights.
+GAP_PANEL_TOP_OVERLAP = 0.004
+
+# Legend anchor in its own axes, before it is raised to align with the "1_Li" label.
+LEGEND_ANCHOR = (1.05, 0.5)
+
+# Bar width, in units of the spacing between bars.
+GAP_BAR_WIDTH = 0.75
+
+GAP_NEG_HATCH = "////"
+# Final stroke width: drawn at 2x and clipped to the box, since matplotlib centers
+# edges on the outline.
+GAP_NEG_HATCH_LW = 0.75 * 1.35
+
+# Every number in the figure is set in math mode. A text-mode "-" is a hyphen, which
+# is narrower than "+", so a column of signed numbers would not line up; the math minus
+# matches the plus.
+GAP_LABEL_FMT = "${:+3.2f}$"
+GAP_TOTAL_FMT = "${:3.2f}$"
+# The gap arrows on the band panels, which carry one decimal rather than two.
+BAND_GAP_LABEL_FMT = "${:2.1f}$"
+# Clearance between a label set against a panel's right spine and the spine itself, in
+# points, so it does not read as touching the frame.
+BAND_GAP_LABEL_PAD = 3.0
+
+# A number inside a hatched box is read against the hatch, so it is haloed in the
+# term's own color the way figure 2 haloes its percentages: the halo blocks out the
+# hatch immediately around the digits, leaving them on solid color, and matches the
+# box's own border where it reaches an edge.
+GAP_LABEL_HALO_LW = 2.5
+
+# How tall a section has to be, in label heights, to carry its label inside. A label's
+# measured extent carries the font's ascent and descent, which these labels have
+# neither of, so a section somewhat under one label height still holds the digits.
+GAP_INSIDE_LABEL_MIN = 0.70
+
+# Labels that go in the row under their bar rather than the stack over it, as
+# {bar index: (term indices,)}. 1_Na (II) is the one bar with two sections too short to
+# label inside, and stacking both over it drives the total off the top of the panel;
+# the frozen one reads just as well underneath, where that bar has nothing else.
+GAP_LABELS_BELOW = {3: (2,)}
+
+# Spacing of the labels stacked over a bar, and of the total above them, in label
+# heights, and the gap left under the lowest hatched box before the row of labels
+# that did not fit inside one.
+GAP_ABOVE_LABEL_STEP = 1.0
+GAP_ABOVE_LABEL_PAD = 0.09
+GAP_BELOW_LABEL_PAD = 0.05
 
 BAND_MARKERS = ("s", "^") + ("v",) * 4 + ("o",) * 4 + ("x",) * 4
 SELECTED_FRAGMENT_LABELS = (r"PbCl$_4^{2-}$", r"PbCl$_2$")
@@ -119,7 +192,8 @@ class MaterialData:
     kpoints: np.ndarray
     kpath: KPathSelection
     orbitals: dict[str, np.ndarray]
-    charge_transfer_band_pairs: np.ndarray
+    # None where the Mulliken populations that choose the bands are not there.
+    charge_transfer_band_pairs: np.ndarray | None
 
 
 @dataclass(frozen=True)
@@ -251,20 +325,34 @@ def convert_kpoints(
     )
 
 
-def extract_orbitals(raw_data: dict) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-    """Extract k-points and all orbital-energy arrays needed by the plot."""
+def extract_orbitals(data: dict) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """Extract k-points and all orbital-energy arrays needed by the plot.
 
-    lattice = np.asarray(raw_data["lattice_vectors"], dtype=float)
-    kpoints = convert_kpoints(raw_data["final_calc"]["kpts"], lattice)
+    One file carries every stage of a system. A stage the job had not reached when the
+    file was written is simply absent. A missing stage is drawn as a blank panel, and
+    the gap term that reads it comes out blank too.
 
-    orbitals: dict[str, np.ndarray] = {
-        "ct_orbs": pad_staggered(raw_data["final_calc"]["orbital_energies"]) * HARTREE_TO_EV
-    }
+    The figure's k-points are the full system's where it has them, and the fragments'
+    otherwise -- every stage is sampled on the same mesh, so the two agree.
+    """
+
+    lattice = np.asarray(data["lattice_vectors"], dtype=float)
+    orbitals: dict[str, np.ndarray] = {}
+
+    final_calc = data.get("final_calc")
+    if final_calc is None:
+        first_fragment = iter_fragment_keys(data["fragmo"])[0]
+        kpoints = convert_kpoints(data["fragmo"][first_fragment]["kpts"], lattice)
+    else:
+        kpoints = convert_kpoints(final_calc["kpts"], lattice)
+        orbitals["ct_orbs"] = (
+            pad_staggered(final_calc["orbital_energies"]) * HARTREE_TO_EV
+        )
 
     fragment_sections = (
-        ("frgm_orbs", raw_data["fragmo"]),
-        ("pol_orbs", raw_data["scfmi"]),
-        ("frz_orbs", raw_data["scfmi"]["frz"]),
+        ("frgm_orbs", data["fragmo"]),
+        ("pol_orbs", data["scfmi"]),
+        ("frz_orbs", data["scfmi"].get("frz") or {}),
     )
     for prefix, section in fragment_sections:
         for key in iter_fragment_keys(section):
@@ -272,6 +360,21 @@ def extract_orbitals(raw_data: dict) -> tuple[np.ndarray, dict[str, np.ndarray]]
             orbitals[f"{prefix}_{index}"] = (
                 pad_staggered(section[key]["orbital_energies"]) * HARTREE_TO_EV
             )
+
+    # The full system must be as wide as the fragments combined; anything else is a
+    # fragment block, which would show polarized fragment bands in the charge-transfer
+    # panel.
+    fragment_width = sum(
+        orbitals[f"frgm_orbs_{fragment_index(key)}"].shape[1]
+        for key in iter_fragment_keys(data["fragmo"])
+    )
+    if "ct_orbs" in orbitals and orbitals["ct_orbs"].shape[1] != fragment_width:
+        print(
+            f"  charge-transfer bands are {orbitals['ct_orbs'].shape[1]} wide but the "
+            f"fragments come to {fragment_width}: this is a fragment block, not the "
+            "full system, so it is left out"
+        )
+        del orbitals["ct_orbs"]
 
     return kpoints, orbitals
 
@@ -377,6 +480,43 @@ def select_charge_transfer_bands(
     return np.column_stack((vbm_by_fragment, cbm_by_fragment)).astype(int)
 
 
+def select_charge_transfer_bands_in_window(
+    contributions: np.ndarray,
+    homo_offsets: np.ndarray,
+    n_occupied: int,
+    cutoff: float = MULLIKEN_CUTOFF,
+) -> np.ndarray:
+    """Choose one occupied and one virtual CT band per fragment from the printed window.
+
+    The table the CT job prints is already normalized per band, and covers a window
+    around the gap rather than every band, so the search runs over what is in it: for
+    each fragment the occupied band nearest the HOMO carrying more than `cutoff` of
+    that band, and the virtual band nearest the LUMO that does. Offsets are counted
+    from the HOMO, so an absolute index is (n_occupied - 1) + offset.
+
+    A fragment with nothing over the cutoff anywhere in the window has no band near the
+    gap worth naming; it takes the one it contributes most to on that side, so it is
+    still drawn rather than dropping to the bottom of the stack.
+    """
+
+    homo = n_occupied - 1
+    is_occupied = homo_offsets <= 0
+
+    pairs = []
+    for row in contributions:
+        chosen = []
+        for side, nearest_last in ((is_occupied, True), (~is_occupied, False)):
+            values = np.where(side, row, -np.inf)
+            above = np.flatnonzero(values > cutoff)
+            if above.size:
+                index = int(above[-1] if nearest_last else above[0])
+            else:
+                index = int(np.argmax(values))
+            chosen.append(homo + int(homo_offsets[index]))
+        pairs.append(chosen)
+    return np.asarray(pairs, dtype=int)
+
+
 def kpath_segment_indices(kpath: KPathSelection, segment: tuple[int, int]) -> np.ndarray:
     """Return full-mesh indices on one selected high-symmetry path segment."""
 
@@ -409,27 +549,58 @@ def vbm_search_indices(material: MaterialData, stage: PlotStage) -> np.ndarray |
 
 
 def load_material(spec: MaterialSpec, data_root: Path, path_tolerance: float) -> MaterialData:
+    """Read one system from its single JSON file.
+
+    Everything the figure needs is in that one file: the fragment stages, the full
+    system, and the Mulliken table that picks the charge-transfer bands. A missing
+    stage is drawn as a blank panel rather than stopping the figure. The
+    version_1/03_data layout has no Mulliken table in its JSON: every band,
+    unnormalized, is in a .npy beside it, used when there is one.
+    """
+
     json_path = data_root / "json_data_eda" / f"perovskite_{spec.key}.json"
     mulliken_path = data_root / "mulliken_data" / f"{spec.key}_mulliken_by_frgm.npy"
 
-    raw_data = load_json(json_path)
-    kpoints, orbitals = extract_orbitals(raw_data)
-    mulliken_populations = np.load(mulliken_path)
+    data = load_json(json_path)
+    if "final_calc" not in data:
+        print(f"{spec.key}: no charge-transfer bands in {json_path.name} yet")
+    kpoints, orbitals = extract_orbitals(data)
 
-    if mulliken_populations.shape[0] != len(spec.homo_indices):
-        raise ValueError(
-            f"{mulliken_path} has {mulliken_populations.shape[0]} fragments, "
-            f"but {spec.key} is configured for {len(spec.homo_indices)}."
+    band_pairs = None
+    table = data.get("mulliken")
+    if table is not None:
+        # The fragment-by-band table the job prints at the end, over a window around
+        # the gap, already normalized.
+        contributions = np.asarray(table["contributions"], dtype=float)
+        if contributions.shape[0] != len(spec.homo_indices):
+            raise ValueError(
+                f"{json_path} has a Mulliken table of {contributions.shape[0]} "
+                f"fragments, but {spec.key} is configured for "
+                f"{len(spec.homo_indices)}."
+            )
+        band_pairs = select_charge_transfer_bands_in_window(
+            contributions,
+            np.asarray(table["homo_offsets"], dtype=int),
+            spec.n_occupied,
         )
+    elif mulliken_path.is_file():
+        # The version_1/03_data layout: every band, unnormalized, in a .npy.
+        mulliken_populations = np.load(mulliken_path)
+        if mulliken_populations.shape[0] != len(spec.homo_indices):
+            raise ValueError(
+                f"{mulliken_path} has {mulliken_populations.shape[0]} fragments, "
+                f"but {spec.key} is configured for {len(spec.homo_indices)}."
+            )
+        band_pairs = select_charge_transfer_bands(mulliken_populations, spec.n_occupied)
+    else:
+        print(f"{spec.key}: no Mulliken table in {json_path.name} yet")
 
     return MaterialData(
         spec=spec,
         kpoints=kpoints,
         kpath=select_kpath(kpoints, path_tolerance),
         orbitals=orbitals,
-        charge_transfer_band_pairs=select_charge_transfer_bands(
-            mulliken_populations, spec.n_occupied
-        ),
+        charge_transfer_band_pairs=band_pairs,
     )
 
 
@@ -453,6 +624,20 @@ def configure_matplotlib(use_tex: bool) -> None:
     )
 
 
+def set_kpath_axis(ax, special_distances: np.ndarray) -> None:
+    """Give a panel the k-path frame: lines at the special points, ticks, limits.
+
+    A panel whose stage has no data to draw still gets this, so a blank one is an empty
+    frame on the same axis as the rest rather than a default 0-to-1 box.
+    """
+
+    for x_position in special_distances:
+        ax.axvline(x_position, color="k", lw=0.25, zorder=0, alpha=0.6)
+    ax.set_xticks(special_distances)
+    ax.set_xticklabels(K_PATH_LABELS)
+    ax.set_xlim(special_distances[0], special_distances[-1])
+
+
 def plot_band_data(
     ax,
     distances: np.ndarray,
@@ -468,9 +653,6 @@ def plot_band_data(
 
     lumo_index = homo_index + 1
     line_handle = None
-
-    for x_position in special_distances:
-        ax.axvline(x_position, color="k", lw=0.25, zorder=0, alpha=0.6)
 
     for band_index in range(energies.shape[1]):
         linewidth = background_linewidth
@@ -505,9 +687,7 @@ def plot_band_data(
         if band_index == homo_index:
             line_handle = plotted[0]
 
-    ax.set_xticks(special_distances)
-    ax.set_xticklabels(K_PATH_LABELS)
-    ax.set_xlim(special_distances[0], special_distances[-1])
+    set_kpath_axis(ax, special_distances)
     return line_handle
 
 
@@ -524,6 +704,24 @@ def validate_band_index(energies: np.ndarray, index: int, label: str) -> None:
         )
 
 
+def stage_is_available(material: MaterialData, stage: PlotStage) -> bool:
+    """Whether a stage has everything it needs to be drawn.
+
+    A missing stage is drawn as a blank panel, its gap term comes out blank, and the
+    rest of the figure is still made.
+    """
+
+    if stage.orbital_key_template == "ct_orbs":
+        return (
+            "ct_orbs" in material.orbitals
+            and material.charge_transfer_band_pairs is not None
+        )
+    return all(
+        orbital_key_for_stage(stage, index) in material.orbitals
+        for index in range(len(material.spec.homo_indices))
+    )
+
+
 def plot_material_panels(axes: Sequence, material: MaterialData) -> tuple[np.ndarray, list]:
     """Plot all four band panels for a material and return full-BZ gap data."""
 
@@ -535,6 +733,11 @@ def plot_material_panels(axes: Sequence, material: MaterialData) -> tuple[np.nda
     path_indices = material.kpath.indices
 
     for stage_index, stage in enumerate(PLOT_STAGES):
+        if not stage_is_available(material, stage):
+            set_kpath_axis(axes[stage_index], material.kpath.special_distances)
+            gaps.extend([np.nan] * (2 * len(material.spec.homo_indices)))
+            continue
+
         vbms: list[float] = []
         cbms: list[float] = []
         stage_series: list[tuple[np.ndarray, int]] = []
@@ -620,118 +823,292 @@ def compute_gap_decomposition(
     return direct_minus_indirect, staged_contributions
 
 
+def clip_stroke_inside(ax, artist, vertices) -> None:
+    """Clip an artist to its own outline, so a doubled stroke stays inside it.
+
+    Matplotlib centers an edge on the outline, so half of it lies outside the shape and
+    over whatever the shape is drawn on. Clipping to the shape removes that outer half;
+    the caller compensates by stroking at twice the intended width.
+    """
+    codes = [MplPath.MOVETO] + [MplPath.LINETO] * (len(vertices) - 2) + [MplPath.CLOSEPOLY]
+    artist.set_clip_path(MplPath(vertices, codes), transform=ax.transData)
+
+
+def text_descent(fig, text_obj) -> float:
+    """How far a text's lowest ink falls below its own baseline, in display units.
+
+    Measured from a copy anchored on its baseline, so it covers whatever the text is
+    set in -- plain, mathtext or TeX.
+    """
+
+    probe = fig.text(
+        0.5,
+        0.5,
+        text_obj.get_text(),
+        fontproperties=text_obj.get_fontproperties(),
+        va="baseline",
+    )
+    bbox = probe.get_window_extent(renderer=fig.canvas.get_renderer())
+    probe.remove()
+    return float(fig.transFigure.transform((0.5, 0.5))[1] - bbox.y0)
+
+
+def text_baseline(fig, text_obj) -> float:
+    """Display-space y of a text's baseline: the bottom of its box, less its descent."""
+
+    bbox = text_obj.get_window_extent(renderer=fig.canvas.get_renderer())
+    return float(bbox.y0 + text_descent(fig, text_obj))
+
+
+def raise_legend_to_baseline(fig, legend, legend_ax, reference_text) -> float:
+    """Shift `legend` so its first entry sits on `reference_text`'s baseline.
+
+    Returns the shift as a fraction of the figure height, positive upwards -- the
+    space freed under the legend, which panel (b) is grown into.
+    """
+
+    fig.canvas.draw()
+    shift = text_baseline(fig, reference_text) - text_baseline(
+        fig, legend.get_texts()[0]
+    )
+    # The anchor moves in figure coordinates: a point anchor carries the whole legend
+    # with it, and going through the figure keeps the shift clear of the axes it
+    # happens to be hung in.
+    anchor_x, anchor_y = legend_ax.transAxes.transform(LEGEND_ANCHOR)
+    legend.set_bbox_to_anchor(
+        fig.transFigure.inverted().transform((anchor_x, anchor_y + shift)),
+        transform=fig.transFigure,
+    )
+    return shift / fig.bbox.height
+
+
+def label_height_in_data(ax, sample: str = GAP_LABEL_FMT.format(0.0)) -> float:
+    """Height of one bar label in y-data units. The axis limits must already be set."""
+
+    renderer = ax.figure.canvas.get_renderer()
+    dummy = ax.text(0.0, 0.0, sample)
+    bbox = dummy.get_window_extent(renderer=renderer)
+    dummy.remove()
+    y0_display = ax.transData.transform((0.0, 0.0))[1]
+    y1_display = ax.transData.transform((0.0, 1.0))[1]
+    pixels_per_unit = abs(y1_display - y0_display) or 1.0
+    return float(bbox.height / pixels_per_unit)
+
+
+def label_half_width_in_data(ax) -> float:
+    """Half the width of a signed bar number, in x-data units.
+
+    Labels are right-aligned at this offset so the digits of signed and unsigned
+    numbers line up.
+    """
+
+    renderer = ax.figure.canvas.get_renderer()
+    probe = ax.text(0.0, 0.0, GAP_LABEL_FMT.format(0.0))
+    width = probe.get_window_extent(renderer=renderer).width
+    probe.remove()
+    inverted = ax.transData.inverted()
+    return float(
+        inverted.transform((width / 2.0, 0.0))[0] - inverted.transform((0.0, 0.0))[0]
+    )
+
+
+def text_centered_on_ink(ax, x: float, y: float, label: str, **kwargs):
+    """Draw `label` with the middle of its digits on `y`.
+
+    Matplotlib centers a label on its font box, which carries an ascent and a descent
+    that these digits do not use, so a label centered that way sits high in its section
+    and runs into the top edge of a shallow one. Centering the ink itself leaves the
+    same clearance above and below, which is all the room a shallow section has to give.
+    """
+
+    artist = ax.text(x, y, label, va="baseline", **kwargs)
+    if plt.rcParams["text.usetex"]:
+        measured, ismath = label, "TeX"
+    else:
+        ismath = label.startswith("$") and label.endswith("$")
+        measured = label[1:-1] if ismath else label
+    _, height, descent = ax.figure.canvas.get_renderer().get_text_width_height_descent(
+        measured, artist.get_fontproperties(), ismath
+    )
+    baseline = ax.transData.transform((x, y))[1] - (height - descent) / 2.0
+    artist.set_y(float(ax.transData.inverted().transform((0.0, baseline))[1]))
+    return artist
+
+
+def gap_bar_spans(values: np.ndarray) -> tuple[dict[int, tuple[float, float]], float, float]:
+    """Where each term of one bar sits: {column: (bottom, top)}, and the bar's ends.
+
+    The terms that lower the gap are stacked first, so the bar hangs from zero down to
+    their sum, and the terms that raise it stack up from there; the top of the bar is
+    the total. A term that is exactly zero gets no section at all.
+    """
+
+    spans: dict[int, tuple[float, float]] = {}
+
+    bottom = 0.0
+    for column, value in enumerate(values):
+        if value < 0.0:
+            spans[column] = (bottom + value, bottom)
+            bottom += value
+    negative_total = bottom
+
+    for column, value in enumerate(values):
+        if value > 0.0:
+            spans[column] = (bottom, bottom + value)
+            bottom += value
+
+    return spans, negative_total, bottom
+
+
 def plot_stacked_gap_bars(
-    ax, data: np.ndarray, color_cycle: Sequence[str], group_gap: float = 0.125
+    ax, data: np.ndarray, color_cycle: Sequence[str], bar_width: float = GAP_BAR_WIDTH
 ):
-    """Plot signed stacked bars for the gap decomposition panel."""
+    """Plot signed stacked bars for the gap decomposition panel.
+
+    Each structure gets one bar, built by :func:`gap_bar_spans`. The sub-zero part of a
+    bar is redrawn as an unfilled hatched box in the term's own color, over the section
+    it cancels, which is how figure 3's gap panel marks what a negative term takes
+    away.
+
+    A label goes inside its own section when the section is tall enough to hold it,
+    in white -- a hatched box is unfilled, but it lies over the section it cancels, so
+    its label is read against that section too. Otherwise it goes in the row under the
+    lowest hatched box (a negative term) or in the stack over the bar (a positive one),
+    on the background and so in the term's own color. The total sits above both.
+    """
 
     data = np.asarray(data, dtype=float)
     n_rows, _ = data.shape
     x_positions = np.arange(n_rows)
-    bar_width = 1.0 - group_gap
     if not 0.0 < bar_width <= 1.0:
-        raise ValueError("group_gap must be in [0, 1).")
+        raise ValueError("bar_width must be in (0, 1].")
+
+    ax.set_xlim(-0.5, n_rows - 0.5)
+    text_height = label_height_in_data(ax)
+    label_right = label_half_width_in_data(ax)
+    min_inside_height = GAP_INSIDE_LABEL_MIN * text_height
 
     for row_index, values in enumerate(data):
-        negative_columns = [col for col, value in enumerate(values) if value < 0.0]
-        positive_columns = [col for col, value in enumerate(values) if value > 0.0]
+        x_center = float(x_positions[row_index])
+        spans, negative_total, bar_top = gap_bar_spans(values)
 
-        bottom = 0.0
-        for column in negative_columns:
-            value = values[column]
+        # Terms that raise the gap.
+        above_labels = []
+        below_labels = []
+        send_below = GAP_LABELS_BELOW.get(row_index, ())
+        for column, value in enumerate(values):
+            if column not in spans or value <= 0.0:
+                continue
+            bottom, top = spans[column]
             ax.bar(
-                x_positions[row_index] - bar_width / 4.0,
+                x_center,
                 value,
                 bottom=bottom,
-                width=bar_width / 2.0,
+                width=bar_width,
                 color=color_cycle[column],
-                zorder=-row_index,
+                zorder=1,
             )
-            bottom += value
-
-        negative_total = bottom
-        bottom = 0.0
-        text_side_taken = False
-        for column in negative_columns:
-            value = values[column]
-            bottom += value
-            if value < -0.8:
-                ax.text(
-                    x_positions[row_index] - bar_width / 4.0,
-                    bottom - value / 2.0 - 0.05,
-                    f"{value:+2.1f}",
+            # The hatched boxes cover everything below zero, so a label belongs in the
+            # part of its section that is still visible there.
+            visible_bottom = max(bottom, 0.0)
+            if top - visible_bottom >= min_inside_height:
+                text_centered_on_ink(
+                    ax,
+                    x_center + label_right,
+                    (visible_bottom + top) / 2.0,
+                    GAP_LABEL_FMT.format(value),
                     color="white",
-                    ha="center",
-                    va="center",
-                    zorder=row_index + 5,
+                    ha="right",
+                    zorder=5,
                 )
-            elif not text_side_taken:
-                ax.text(
-                    x_positions[row_index] - bar_width / 4.0,
-                    negative_total,
-                    f"{value:+2.1f}",
-                    color=color_cycle[column],
-                    ha="center",
-                    va="top",
-                )
-                text_side_taken = True
+            elif column in send_below:
+                below_labels.append((value, color_cycle[column]))
             else:
-                ax.text(
-                    x_positions[row_index] + bar_width / 4.0,
-                    negative_total,
-                    f"{value:+2.1f}",
-                    color=color_cycle[column],
-                    ha="center",
-                    va="top",
-                )
+                above_labels.append((value, color_cycle[column]))
 
-        bottom = negative_total
-        side_offset = 0.0
-        for column in positive_columns:
-            value = values[column]
-            ax.bar(
-                x_positions[row_index] + bar_width / 4.0,
+        # Terms that lower the gap.
+        for column, value in enumerate(values):
+            if column not in spans or value >= 0.0:
+                continue
+            bottom, top = spans[column]
+            vertices = [
+                (x_center - bar_width / 2.0, bottom),
+                (x_center + bar_width / 2.0, bottom),
+                (x_center + bar_width / 2.0, top),
+                (x_center - bar_width / 2.0, top),
+                (x_center - bar_width / 2.0, bottom),
+            ]
+            patch = ax.bar(
+                x_center,
                 value,
-                bottom=bottom,
-                width=bar_width / 2.0,
-                color=color_cycle[column],
-                zorder=row_index + 1,
-            )
-            if value > 0.8:
-                ax.text(
-                    x_positions[row_index],
-                    bottom + value / 2.0,
-                    f"{value:+2.1f}",
+                bottom=top,
+                width=bar_width,
+                facecolor="none",
+                edgecolor=color_cycle[column],
+                hatch=GAP_NEG_HATCH,
+                linewidth=2.0 * GAP_NEG_HATCH_LW,
+                zorder=2.5,
+            ).patches[0]
+            clip_stroke_inside(ax, patch, vertices)
+            if top - bottom >= min_inside_height:
+                text_centered_on_ink(
+                    ax,
+                    x_center + label_right,
+                    (bottom + top) / 2.0,
+                    GAP_LABEL_FMT.format(value),
                     color="white",
-                    ha="left",
-                    va="center",
-                    zorder=row_index + 5,
+                    ha="right",
+                    zorder=5,
+                    path_effects=[
+                        patheffects.withStroke(
+                            linewidth=GAP_LABEL_HALO_LW,
+                            foreground=color_cycle[column],
+                        )
+                    ],
                 )
             else:
-                ax.text(
-                    x_positions[row_index] - bar_width / 4.0,
-                    side_offset,
-                    f"{value:+2.1f}",
-                    color=color_cycle[column],
-                    ha="center",
-                    va="bottom",
-                    zorder=row_index + 5,
-                )
-                side_offset += 0.8
-            bottom += value
+                below_labels.append((value, color_cycle[column]))
+
+        # Labels that did not fit inside a section: under the lowest box, and stacked
+        # over the top of the bar, with the total above them.
+        y_label = negative_total - GAP_BELOW_LABEL_PAD * text_height
+        for value, color in below_labels:
+            ax.text(
+                x_center + label_right,
+                y_label,
+                GAP_LABEL_FMT.format(value),
+                color=color,
+                ha="right",
+                va="top",
+                zorder=5,
+            )
+            y_label -= GAP_ABOVE_LABEL_STEP * text_height
+
+        y_label = bar_top + GAP_ABOVE_LABEL_PAD * text_height
+        for value, color in above_labels:
+            ax.text(
+                x_center + label_right,
+                y_label,
+                GAP_LABEL_FMT.format(value),
+                color=color,
+                ha="right",
+                va="bottom",
+                zorder=5,
+            )
+            y_label += GAP_ABOVE_LABEL_STEP * text_height
 
         ax.text(
-            x_positions[row_index] + bar_width / 2.0,
-            bottom,
-            f"{sum(values):2.1f}",
+            x_center + label_right,
+            y_label,
+            GAP_TOTAL_FMT.format(bar_top),
             color="k",
             ha="right",
             va="bottom",
+            zorder=5,
         )
 
     ax.axhline(0.0, color="k", zorder=0, lw=0.25)
     ax.set_xticks(x_positions)
-    ax.set_xlim(-0.5, n_rows - 0.5)
 
 
 def add_gap_label(
@@ -742,7 +1119,19 @@ def add_gap_label(
     text_offset: float,
     arrow_offset: float,
     text_y_offset: float,
+    *,
+    text_at_axis_right: bool = False,
 ) -> None:
+    """Draw the gap arrow for one band panel, with its value beside it.
+
+    `text_at_axis_right` puts the value against the right spine instead of beside the
+    arrow, for a panel where the bands leave no room next to it. Its baseline sits
+    `text_y_offset` above the energy zero; `text_offset` does not apply, since the
+    spine itself fixes the horizontal position.
+    """
+
+    if not (np.isfinite(energy_start) and np.isfinite(energy_end)):
+        return
     arrow = FancyArrowPatch(
         (0.95 + arrow_offset, energy_start - energy_reference),
         (0.95 + arrow_offset, energy_end - energy_reference),
@@ -758,10 +1147,27 @@ def add_gap_label(
     )
     arrow.set_clip_on(False)
     ax.add_patch(arrow)
+    label = BAND_GAP_LABEL_FMT.format(energy_start - energy_end)
+    if text_at_axis_right:
+        # x in axes fractions so it sits on the spine whatever the k-path is, y in data
+        # so the baseline is placed against the energy scale, then backed off the
+        # spine by a fixed number of points rather than a share of the panel's width.
+        ax.annotate(
+            label,
+            xy=(1.0, text_y_offset),
+            xycoords=blended_transform_factory(ax.transAxes, ax.transData),
+            xytext=(-BAND_GAP_LABEL_PAD, 0.0),
+            textcoords="offset points",
+            ha="right",
+            va="baseline",
+            color=COLORS["red"],
+        )
+        return
+
     ax.text(
         np.sum(ax.get_xlim()) / 2.0 + text_offset,
         (energy_start + energy_end - 2.0 * energy_reference) / 2.0 + text_y_offset,
-        f"{(energy_start - energy_end):2.1f}",
+        label,
         ha="left",
         va="center",
         color=COLORS["red"],
@@ -791,8 +1197,10 @@ def render_figure(materials: Sequence[MaterialData], use_tex: bool):
     bottom_axes = [fig.add_subplot(grid[1, col]) for col in range(2, 6)]
 
     fig.text(30 / 2025, 797 / 900, "(a)", ha="left", va="bottom")
-    fig.text(30 / 2025, 408 / 900, "(b)", ha="left", va="bottom")
-    fig.text(948 / 2025, 837 / 900, materials[0].spec.panel_label, ha="left", va="bottom")
+    gap_panel_label = fig.text(30 / 2025, 408 / 900, "(b)", ha="left", va="bottom")
+    top_panel_label = fig.text(
+        948 / 2025, 837 / 900, materials[0].spec.panel_label, ha="left", va="bottom"
+    )
     fig.text(948 / 2025, 408 / 900, materials[1].spec.panel_label, ha="left", va="bottom")
 
     legend_ax.axis("off")
@@ -843,18 +1251,16 @@ def render_figure(materials: Sequence[MaterialData], use_tex: bool):
     add_gap_label(bottom_axes[0], 0.0, direct_minus_indirect[1, 0], 0.0, 0.3, 0.0, -0.2)
     add_gap_label(top_axes[1], 0.0, direct_minus_indirect[0, 1], 0.0, 0.3, 0.0, -0.25)
     add_gap_label(bottom_axes[1], 0.0, direct_minus_indirect[1, 1], 0.0, 0.3, 0.0, 0.0)
-    add_gap_label(top_axes[2], -direct_minus_indirect[0, 2], 0.0, 0.0, 0.27, 0.0, 0.5)
+    add_gap_label(
+        top_axes[2], -direct_minus_indirect[0, 2], 0.0, 0.0, 0.27, 0.0, 0.25,
+        text_at_axis_right=True,
+    )
     add_gap_label(bottom_axes[2], 0.0, direct_minus_indirect[1, 2], 0.0, 0.3, 0.0, 0.0)
-    add_gap_label(top_axes[3], -direct_minus_indirect[0, 3], 0.0, 0.0, 0.27, 0.0, 0.79)
+    add_gap_label(
+        top_axes[3], -direct_minus_indirect[0, 3], 0.0, 0.0, 0.27, 0.0, 0.25,
+        text_at_axis_right=True,
+    )
     add_gap_label(bottom_axes[3], 0.0, direct_minus_indirect[1, 3], 0.0, 0.3, 0.0, 0.65)
-
-    bar_values = np.concatenate((SOC_CORRECTIONS, staged_contributions), axis=1)
-    plot_stacked_gap_bars(gap_ax, bar_values, GAP_COMPONENT_COLORS)
-    gap_ax.set_ylabel("Band Gap (eV)", labelpad=0)
-    gap_ax.set_xticklabels(GAP_BAR_LABELS)
-    gap_ax.yaxis.set_major_locator(MultipleLocator(3))
-    gap_ax.yaxis.set_minor_locator(MultipleLocator(1))
-    gap_ax.set_ylim(-4.25, 3.5)
 
     selected_band_handles = [band_handles[index] for index in SELECTED_FRAGMENT_HANDLE_ORDER]
     component_handles = [
@@ -867,7 +1273,7 @@ def render_figure(materials: Sequence[MaterialData], use_tex: bool):
         + list(GAP_COMPONENT_LABELS[1:])
         + [GAP_COMPONENT_LABELS[0]]
     )
-    legend_ax.legend(
+    legend = legend_ax.legend(
         legend_handles,
         legend_labels,
         loc="center right",
@@ -876,8 +1282,32 @@ def render_figure(materials: Sequence[MaterialData], use_tex: bool):
         columnspacing=0.35,
         alignment="right",
         handletextpad=0.3,
-        bbox_to_anchor=(1.05, 0.5),
+        labelspacing=LEGEND_LABEL_SPACING,
+        bbox_to_anchor=LEGEND_ANCHOR,
     )
+
+    # Panel (b) takes the space the legend gives up: its top goes just under the
+    # legend's bottom edge, so tightening the legend's rows makes the panel taller. It
+    # is resized before its bars are drawn, since they decide what fits inside a
+    # section by measuring a label against the axis, and so need the final scale.
+    raise_legend_to_baseline(fig, legend, legend_ax, top_panel_label)
+    fig.canvas.draw()
+    position = gap_ax.get_position()
+    label_offset = gap_panel_label.get_position()[1] - position.y1
+    legend_bottom = (
+        legend.get_window_extent(renderer=fig.canvas.get_renderer()).y0 / fig.bbox.height
+    )
+    top = legend_bottom + GAP_PANEL_TOP_OVERLAP
+    gap_ax.set_position((position.x0, position.y0, position.width, top - position.y0))
+    gap_panel_label.set_y(top + label_offset)
+
+    bar_values = np.concatenate((SOC_CORRECTIONS, staged_contributions), axis=1)
+    gap_ax.set_ylim(GAP_YLIM)
+    plot_stacked_gap_bars(gap_ax, bar_values, GAP_COMPONENT_COLORS)
+    gap_ax.set_ylabel("Band Gap (eV)", labelpad=0)
+    gap_ax.set_xticklabels(GAP_BAR_LABELS)
+    gap_ax.yaxis.set_major_locator(MultipleLocator(3))
+    gap_ax.yaxis.set_minor_locator(MultipleLocator(1))
 
     return fig, bar_values
 
@@ -892,10 +1322,16 @@ def summarize_dry_run(materials: Sequence[MaterialData]) -> None:
             f"from {material.kpoints.shape[0]} full-mesh points"
         )
         print(f"  k-path indices: {material.kpath.indices.tolist()}")
+        pairs = material.charge_transfer_band_pairs
         print(
             "  CT band pairs for first two fragments: "
-            f"{material.charge_transfer_band_pairs[:2].tolist()}"
+            + ("none (no Mulliken populations)" if pairs is None
+               else f"{pairs[:2].tolist()}")
         )
+        missing = [stage.title for stage in PLOT_STAGES
+                   if not stage_is_available(material, stage)]
+        if missing:
+            print(f"  stages left blank: {', '.join(missing)}")
 
     _, staged_contributions = compute_gap_decomposition(gaps_by_material)
     bar_values = np.concatenate((SOC_CORRECTIONS, staged_contributions), axis=1)
@@ -909,6 +1345,10 @@ def compute_gap_data_without_plotting(material: MaterialData) -> tuple[np.ndarra
 
     gaps: list[float] = []
     for stage in PLOT_STAGES:
+        if not stage_is_available(material, stage):
+            gaps.extend([np.nan] * (2 * len(material.spec.homo_indices)))
+            continue
+
         vbms: list[float] = []
         cbms: list[float] = []
         stage_vbm_indices = vbm_search_indices(material, stage)

@@ -1,0 +1,1170 @@
+Current time Mon Oct 19 06:45:42 EDT 2026
+Global Scratch directory (will move after job completion): /n/netscratch/joonholee_lab/Lab/pjrobinson/MoS2_sp_53814501
+Local Scratch directory (for working): /scratch/MoS2_sp_53814501
+job will start with empty scratch folder
+Files in the local scratch directory:
+                  Welcome to Q-Chem
+           with Periodic Boundary Conditions
+     A Quantum Leap Into The Future Of Chemistry
+
+ A. Rettig, Xintian Feng, Meng-Fu Chen, Hieu Q. Dinh, N. M. Neal, A. Z. Ni,
+ S. Quiton, P. J. Robinson, Jinghong Zhang, Joonho Lee
+
+Contributors to earlier versions of Q-Chem not listed above:
+ Evgeny Epifanovsky, Leo Cunha, Jerome F. Gonthier, Kuan-Yu Liu
+ Input file: MoS2_sp.in
+ Scratch folder: /scratch/MoS2_sp_53814501
+ Auxillary files located at: /n/home07/pjrobinson/work/qcpbc/qcaux
+ Q-Chem begins on Mon Oct 19 06:46:05 2026
+
+ -------------------------------------------------------------
+ User input:
+ -------------------------------------------------------------
+ $lattice
+ 3 ! dimension
+         3.1660964489         0.0000000000         0.0000000000
+        -1.5830482244         2.7419199556         0.0000000000
+         0.0000000000         0.0000000000        60.0000000000
+ $end
+ 
+ $unitcell
+ absolute
+ 0 1
+ Mo     0.000000000         1.827946692        11.265377998
+ S     1.583048272         0.913973346        12.832882404
+ S     1.583048272         0.913973346         9.697920978
+ $end
+ 
+ $rem
+     jobtype sp
+     method hsehjs
+     symmetry = false
+ 
+     dft_d 11
+     dft_d4_s6 100000000
+     dft_d4_s8 119528249
+     dft_d4_s9 100000000
+     dft_d4_a1 38663183
+     dft_d4_a2 519133469
+     dft_d4_alp 16
+     
+     basis gen
+     pseudo true
+     kecut            2500
+     aux_basis autoaux
+     thc_basis autoaux
+ 
+     k_alg thc_aok
+     do_k_df true
+     do_rij_bigmem true
+     ftc_omega 0.5
+     grid_type_xc 1
+ 
+     scf_convergence = 5
+     scf_algorithm = gdm
+     scf_print_frgm = true
+     max_scf_cycles = 300
+     unrestricted = false
+     mem_total = 400000
+ 
+     dos = true
+     dos_nbands = 10
+ 
+     mulliken_bands = true
+     mulliken_bands_range = [-5,5]
+ 
+     mp_mesh = [7,7,1]
+     kpts_shift = [2.33333333, 2.33333333, 0.00000000]
+     
+     solvation        1
+     solvent          vacuum
+     pcm_model        local_lpcm
+     epsilon          1
+     c_ion            0.05
+     cavity_tension   0.0
+     solv_kecut       2500
+ $end
+ 
+ $basis
+ ! SOURCE: https://github.com/cp2k/cp2k/raw/ac0226eb549c7ef1ea50d0597d545f29d4c8fc87/data/BASIS_MOLOPT_UZH#L5316
+ ! TZVP-MOLOPT-PBE0-GTH-q6 TZVP-MOLOPT-HYB-GTH-q6
+ S  0 
+ SSS 4 1.0
+   1.836590959470  0.372803746004 -0.131812637811  0.256559878277 
+   1.392081973201 -0.114279794637 -0.143288136484 -0.936393612456 
+   0.386204560726 -0.733165669970  0.564751972581  0.118110304523 
+   0.123740682369 -0.557158501578 -0.801965802215  0.208312235301 
+ PPP 4 1.0
+   1.836590959470  0.322135672378  0.214331044549 -0.628996181589 
+   1.392081973201 -0.414974000535 -0.238907656855  0.488223890340 
+   0.386204560726 -0.740576228885 -0.284085486629 -0.598215801766 
+   0.123740682369 -0.419013170046  0.903482579315  0.090216910643 
+ D 4 1.0
+   1.836590959470 -0.065635911151
+   1.392081973201  0.463441350718
+   0.386204560726  0.851719381752
+   0.123740682369  0.235559199270
+ ****
+ Mo 0 
+ SSSS 6 1.0
+   2.347083769149 -0.165513224485 -0.399640258801  0.247193622556 -0.212819446130 
+   2.204407471541 -0.095209616948  0.080705989717  0.357403242726  0.570316966387 
+   1.514335661301  0.518631206536  0.353465933611 -0.367590243035 -0.388398516173 
+   0.603014147410  0.127373586158  0.401826258501 -0.279143711978  0.611152930237 
+   0.203366984098 -0.652681379146 -0.113791238914 -0.705405830650  0.029853107897 
+   0.065366546475  0.502339685705 -0.731042579110 -0.317044240494  0.322790832655 
+ PPP 6 1.0
+   2.347083769149  0.354170152256  0.598244150614 -0.005002859058 
+   2.204407471541 -0.211249164497 -0.649753423833  0.090139051604 
+   1.514335661301 -0.194613166026 -0.040701839632 -0.021148603161 
+   0.603014147410 -0.206170299745 -0.139065618632 -0.200641879739 
+   0.203366984098 -0.744377425860  0.372536454624 -0.473311999321 
+   0.065366546475 -0.442107526212  0.245245037493  0.852714047472 
+ DDD 6 1.0
+   2.347083769149  -0.801706573085  0.020655966057  0.017822596233 
+   2.204407471541   0.395789518389  0.618018609832 -0.070289843510 
+   1.514335661301   0.436673407920 -0.460394668780 -0.028621311455 
+   0.603014147410  -0.078214730491  0.566411987601 -0.306707144563 
+   0.203366984098   0.061772043500  0.280648803239  0.501947565654 
+   0.065366546475  -0.000482905552  0.077953752112  0.804923525747 
+ F 6 1.0
+   2.347083769149   0.196878443025
+   2.204407471541  -0.193050235866
+   1.514335661301  -0.108213573925
+   0.603014147410  -0.647268341614
+   0.203366984098  -0.686685129416
+   0.065366546475  -0.147538247602
+ ****
+ Se 0
+ SSS 4 1.0
+   1.297479802072  0.694163266099  0.151594051764 -0.290795684096 
+   1.208417388363 -0.618602554947  0.085591169952 -0.708688069196 
+   0.298765663515 -0.285709369702 -0.504026706748  0.490166767681 
+   0.097819742942 -0.232031021797  0.845961272152  0.415855300016 
+ PPP 4 1.0
+   1.297479802072   0.669936412297 -0.050533217049 -0.320084355129 
+   1.208417388363  -0.684828815076  0.076860466417  0.061304959420 
+   0.298765663515  -0.259776012100  0.128114603017 -0.940013934807 
+   0.097819742942   0.121289410326  0.987484435913  0.100804314987 
+ D 4 1.0
+   1.297479802072   0.583429060209
+   1.208417388363  -0.669046822991
+   0.298765663515  -0.448902440598
+   0.097819742942  -0.102340017470
+ ****
+ ! W [24s18p18d6f|4s3p3d1f]
+ ! SOURCE: https://github.com/cp2k/cp2k/raw/ac0226eb549c7ef1ea50d0597d545f29d4c8fc87/data/BASIS_MOLOPT_UZH#L6712
+ ! TZVP-MOLOPT-PBE0-GTH-q14 TZVP-MOLOPT-HYB-GTH-q14
+ W 0
+ SSSS 6 1.0
+   3.228387742082  0.224342657913 -0.327641336777  0.310236989620  0.589025824460 
+   2.988674220900  0.277195480321  0.390519314199 -0.226789722268 -0.426196605674 
+   1.071275120813 -0.833347219538 -0.200648422833  0.008548811755 -0.254185910355 
+   0.455456618691 -0.253702391053 -0.220962719473  0.057337914706  0.162050650181 
+   0.175276764950 -0.237923453900  0.354686953808 -0.684180541937  0.587742424192 
+   0.059283883568 -0.239568311923  0.724747315614  0.617135073978  0.187331214667 
+ PPP 6 1.0
+   3.228387742082  0.638266459230 -0.078095553108  0.064169359794 
+   2.988674220900 -0.558480882636  0.106636186305 -0.072111448388 
+   1.071275120813 -0.440784081616 -0.363223950971  0.276979334037 
+   0.455456618691 -0.286786913541 -0.029364065698 -0.142817876276 
+   0.175276764950 -0.060631015177  0.818601459812 -0.326082780668 
+   0.059283883568 -0.022395766738  0.423824930172  0.887264196933 
+ DDD 6 1.0
+   3.228387742082 -0.134899701927  0.085035654841 -0.019047976381 
+   2.988674220900  0.170841608233 -0.111253506736  0.021319346890 
+   1.071275120813  0.424147249639 -0.264039557507  0.050204305750 
+   0.455456618691  0.590594515883 -0.544104901536  0.219678562766 
+   0.175276764950  0.625861458826  0.594542652666 -0.492215666456 
+   0.059283883568  0.179471106601  0.511022110091  0.840313783348 
+ F 6 1.0
+   3.228387742082 -0.008662098772
+   2.988674220900  0.027737350271
+   1.071275120813 -0.185286332753
+   0.455456618691 -0.852781298434
+   0.175276764950 -0.487229199334
+   0.059283883568 -0.014012376573
+ ****
+ $end
+ 
+ 
+ $pseudo
+ S  
+ 2 4 0 0
+       0.42421877   1    -5.91750834
+      2
+       0.36493252   2    13.02519944    -4.24183913
+                                         5.47952677
+       0.40952136   1     3.69910260
+ ****
+ Mo 
+ 3 6 5 0
+       0.43064119   2    29.32102651    -4.80483288
+      3
+       0.31965034   2     0.12150211     2.76200116
+                                        -3.55902388
+       0.42319493   2    -0.18480919    -0.72874245
+                                         0.86334928
+       0.42087609   2     1.21667267    -2.68646756
+                                         3.04396694
+ ****
+ Se 
+ 2 4 0 0
+       0.50369908   2    -0.11852125    -0.00166851
+      3
+       0.43262099   3     6.53133018    -0.22263082    -1.19620681
+                                        -1.65689336     3.08844703
+                                                       -2.44973000
+       0.47031719   2     2.27132731     0.36533913
+                                        -0.43388652
+       0.63224388   1     0.37508086
+ ****
+ W 
+ 4 6 4 0
+       0.54002731   2    13.34774011    -2.19682079
+      3
+       0.39797497   3    -4.05609275     3.83543755     2.23316493
+                                        -1.31912871    -5.76603430
+                                                        4.57671939
+       0.35354496   2    -7.38257873     8.11232848
+                                        -9.59870667
+       0.41215610   2    -0.95438475    -1.06744668
+                                         1.21063278
+ $end
+  
+ $comment
+ Se  GTH-PBE0-q6 GTH-HYB-q6
+ W  GTH-PBE0-q14 GTH-HYB-q14
+ $end
+ 
+ -------------------------------------------------------------
+ Running PBC job
+ Element se is not needed, skip parsing
+ Element **** is not needed, skip parsing
+ Element w is not needed, skip parsing
+
+ Requested Exchange Correlation Functionals: 
+  DFT Exchange: -0.25000 wpbe_x, omega: 0.11000
+  DFT Exchange:  1.00000 pbe_x
+  DFT Correlation:  1.00000 pbe_c
+  Range-Separated HF Exchange:
+   Short-Range omega:  0.11000, weight:  0.25000
+   Long-Range omega:  0.11000, weight:  0.00000
+   Use THC-ao-K algorithm for HF exchange in kpoints calculation
+       Products of atomic orbitals will be fit using ISDF.
+       THC sn-potential omega (thc_omega): 0.50000
+   Madelung correction is applied to the G=0 component of HF exchange.
+ using 32 threads for computing.
+ ---------------------------------------------------------------
+      Coordinates of Atoms in Central Unit Cell (Angstroms)
+    I     Atom         X            Y            Z
+ ---------------------------------------------------------------
+    1      Mo      0.000000     1.827947    11.265378
+    2       S      1.583048     0.913973    12.832882
+    3       S      1.583048     0.913973     9.697921
+ ---------------------------------------------------------------
+ --------------------------------------------------
+              Lattice Vectors (Angstroms)
+              X            Y            Z
+ --------------------------------------------------
+   a1       3.166096     0.000000     0.000000
+   a2      -1.583048     2.741920     0.000000
+   a3       0.000000     0.000000    60.000000
+ --------------------------------------------------
+ --------------------------------------------------
+       Reciprocal Lattice Vectors (Angstroms^-1)
+              X            Y            Z
+ --------------------------------------------------
+   b1       1.984521     1.145764     0.000000
+   b2       0.000000     2.291528     0.000000
+   b3       0.000000     0.000000     0.104720
+ --------------------------------------------------
+
+ Single point calculation requested
+
+
+ K-Points calculation started.
+
+ There are 69 basis functions in the central unit cell.
+ There are 363 image cells after screening.
+ There are 200 image cells for CGTO evaluation after screening.
+ Real-Space grid for FFT initialized based on kinetic energy cutoff (eV) = 2500.0
+ Real-Space grid for FFT: (19,19,346)
+ There are 1054053 real-space grid points.
+
+ There are 9814 atom-centered grid points.
+
+print_d4_params is not available for dftd4 3.6.0
+ Nuclear charge densities are resolved on a Gaussian with width 0.18541 au.
+ The correction to the MO energies (already added in the energy printout) is -0.00160 Ha.
+ Monkhorst-Pack mesh is [7,7,1]
+Applying absolute kpoint shift:
+   0.0500   0.0866        0
+ There are 49 k points.
+
+Initialize compute kernels for all-electron RI-J FTC
+ ========================================================== 
+ Range separation parameter (omega)     = 0.500000000000000000
+ Threshold for shellpair screening      = 0.000000000000010000
+ Threshold for 2e2c SR integral         = 0.000000000000000001
+ Threshold for 2e3c SR integral         = 0.000000000100000000
+ Threshold for AFT G-space screening    = 0.000000000001000000
+ The exponent cutoff for C/D classification (omega2 / 2) is  = 0.000010000000000000
+ ========================================================== 
+ Process the basis set (exp_cutoff = 0.000010000000000000 ) 
+
+ ns_b1 before uncontraction = 3
+ ns_b1 after uncontraction = 3
+ ns_baux before uncontraction = 86
+ ns_baux after uncontraction = 86
+
+ nbsf total   = 69
+ nbsf compact = 69
+ nbsf diffuse = 0
+ naux total   = 394
+ naux compact = 394
+ naux diffuse = 0
+ ========================================================== 
+ Update reciprocal space grid for AFT 
+ PWs along each axis = (5, 5, 107)
+ Total number of PWs = 26015
+ Start initializing all-electron THC-K kernels 
+Number of basis function for THC auxiliary basis: 394
+Number of basis function for auxiliary basis: 394
+ Update reciprocal space grid for the THC sn potential
+   LR sphere Gcut = 5.5415 bohr^-1 (tau 1.00e-12, omega 0.5), |q|max = 0.9001, box ng = (7, 7, 117), inscribed radius = 6.4836 bohr^-1
+ PW for AFT (THC sn potential): (7,7,117)
+ Update reciprocal space grid for the THC DF driver
+   2e2c Gcut = 1.3300 bohr^-1 (tau 1.00e-14, omega 0.11), |q|max = 0.9001, box ng = (3, 3, 41), inscribed radius = 2.2720 bohr^-1
+ THC omega: RSH -- sn potential at the functional's omega_sr = 0.11000000000000, omega_lr = 0.11000000000000 on the dedicated sn box (sized at omega = 0.50000000000000 on the THC aux basis); metric (P|Q) and k-space 2e3c on the THC DF driver box at omega = 0.11000000000000
+ Initialize DF integral for THC-K
+ Static memory requirement for 2e2c integral (P-q|Qq):        1.37798505600000 GB
+ Static memory requirement for 2e3c integral (Pq|mu0 nu n):   70.99078761600001 GB (max over ranks)
+ Static memory requirement for 2e3c integral can be reduced by changing thresh_sp!
+ Initialize atom-centered grid for THC-K
+
+ There are 46508 atom-centered grid points for THC-K.
+
+ Power of the THC grid weight is 0.50000000000000
+ Ratio of ISDF points is 15
+ ISDF Cholesky point selection is global
+ THC-metric pseudo-inverse SVD cutoff (rcond) is 1.00000000000000e-10
+ THC-AO-K M-kernel is semi-numerical (sn)
+ sn SR screening threshold = 1.00000000000000e-12
+ sn LR screening threshold = 1.00000000000000e-12
+ Aufbau occupation scheme, occupation determined by eigenvalue
+ k-points (Bohr^-1):
+ == 0-th k-point nmo = 69, nocc = (13, 13), (-0.40006,-0.69293,0.00000) ==
+ == 1-st k-point nmo = 69, nocc = (13, 13), (-0.40006,-0.51970,0.00000) ==
+ == 2-nd k-point nmo = 69, nocc = (13, 13), (-0.40006,-0.34646,0.00000) ==
+ == 3-rd k-point nmo = 69, nocc = (13, 13), (-0.40006,-0.17323,0.00000) ==
+ == 4-th k-point nmo = 69, nocc = (13, 13), (-0.40006,-0.00000,0.00000) ==
+ == 5-th k-point nmo = 69, nocc = (13, 13), (-0.40006,0.17323,0.00000) ==
+ == 6-th k-point nmo = 69, nocc = (13, 13), (-0.40006,0.34646,0.00000) ==
+ == 7-th k-point nmo = 69, nocc = (13, 13), (-0.25004,-0.60631,0.00000) ==
+ == 8-th k-point nmo = 69, nocc = (13, 13), (-0.25004,-0.43308,0.00000) ==
+ == 9-th k-point nmo = 69, nocc = (13, 13), (-0.25004,-0.25985,0.00000) ==
+ == 10-th k-point nmo = 69, nocc = (13, 13), (-0.25004,-0.08662,0.00000) ==
+ == 11-th k-point nmo = 69, nocc = (13, 13), (-0.25004,0.08662,0.00000) ==
+ == 12-th k-point nmo = 69, nocc = (13, 13), (-0.25004,0.25985,0.00000) ==
+ == 13-th k-point nmo = 69, nocc = (13, 13), (-0.25004,0.43308,0.00000) ==
+ == 14-th k-point nmo = 69, nocc = (13, 13), (-0.10002,-0.51970,0.00000) ==
+ == 15-th k-point nmo = 69, nocc = (13, 13), (-0.10002,-0.34646,0.00000) ==
+ == 16-th k-point nmo = 69, nocc = (13, 13), (-0.10002,-0.17323,0.00000) ==
+ == 17-th k-point nmo = 69, nocc = (13, 13), (-0.10002,-0.00000,0.00000) ==
+ == 18-th k-point nmo = 69, nocc = (13, 13), (-0.10002,0.17323,0.00000) ==
+ == 19-th k-point nmo = 69, nocc = (13, 13), (-0.10002,0.34646,0.00000) ==
+ == 20-th k-point nmo = 69, nocc = (13, 13), (-0.10002,0.51970,0.00000) ==
+ == 21-st k-point nmo = 69, nocc = (13, 13), (0.05001,-0.43308,0.00000) ==
+ == 22-nd k-point nmo = 69, nocc = (13, 13), (0.05001,-0.25985,0.00000) ==
+ == 23-rd k-point nmo = 69, nocc = (13, 13), (0.05001,-0.08662,0.00000) ==
+ == 24-th k-point nmo = 69, nocc = (13, 13), (0.05001,0.08662,0.00000) ==
+ == 25-th k-point nmo = 69, nocc = (13, 13), (0.05001,0.25985,0.00000) ==
+ == 26-th k-point nmo = 69, nocc = (13, 13), (0.05001,0.43308,0.00000) ==
+ == 27-th k-point nmo = 69, nocc = (13, 13), (0.05001,0.60631,0.00000) ==
+ == 28-th k-point nmo = 69, nocc = (13, 13), (0.20003,-0.34646,0.00000) ==
+ == 29-th k-point nmo = 69, nocc = (13, 13), (0.20003,-0.17323,0.00000) ==
+ == 30-th k-point nmo = 69, nocc = (13, 13), (0.20003,-0.00000,0.00000) ==
+ == 31-st k-point nmo = 69, nocc = (13, 13), (0.20003,0.17323,0.00000) ==
+ == 32-nd k-point nmo = 69, nocc = (13, 13), (0.20003,0.34646,0.00000) ==
+ == 33-rd k-point nmo = 69, nocc = (13, 13), (0.20003,0.51970,0.00000) ==
+ == 34-th k-point nmo = 69, nocc = (13, 13), (0.20003,0.69293,0.00000) ==
+ == 35-th k-point nmo = 69, nocc = (13, 13), (0.35005,-0.25985,0.00000) ==
+ == 36-th k-point nmo = 69, nocc = (13, 13), (0.35005,-0.08662,0.00000) ==
+ == 37-th k-point nmo = 69, nocc = (13, 13), (0.35005,0.08662,0.00000) ==
+ == 38-th k-point nmo = 69, nocc = (13, 13), (0.35005,0.25985,0.00000) ==
+ == 39-th k-point nmo = 69, nocc = (13, 13), (0.35005,0.43308,0.00000) ==
+ == 40-th k-point nmo = 69, nocc = (13, 13), (0.35005,0.60631,0.00000) ==
+ == 41-st k-point nmo = 69, nocc = (13, 13), (0.35005,0.77954,0.00000) ==
+ == 42-nd k-point nmo = 69, nocc = (13, 13), (0.50008,-0.17323,0.00000) ==
+ == 43-rd k-point nmo = 69, nocc = (13, 13), (0.50008,-0.00000,0.00000) ==
+ == 44-th k-point nmo = 69, nocc = (13, 13), (0.50008,0.17323,0.00000) ==
+ == 45-th k-point nmo = 69, nocc = (13, 13), (0.50008,0.34646,0.00000) ==
+ == 46-th k-point nmo = 69, nocc = (13, 13), (0.50008,0.51970,0.00000) ==
+ == 47-th k-point nmo = 69, nocc = (13, 13), (0.50008,0.69293,0.00000) ==
+ == 48-th k-point nmo = 69, nocc = (13, 13), (0.50008,0.86616,0.00000) ==
+
+ There are 13.000000 alpha and 13.000000 beta electrons per k-point
+ Generate autoSAD guess
+Atom # 0: mo, charge: 0, multiplicity: 7.000000
+Atom # 1: s, charge: 0, multiplicity: 3.000000
+    Running SCF for isolated atom #0
+    Fragment Input file: /scratch/MoS2_sp_53814501/autosad_frgmt_0/frgmt_input.in
+    Fragment Output file: /scratch/MoS2_sp_53814501/autosad_frgmt_0/frgmt_job.out
+    Fragment job begins at Mon Oct 19 06:46:18 2026
+
+   Total fragment job time:  0.89 s.
+    Running SCF for isolated atom #1
+    Fragment Input file: /scratch/MoS2_sp_53814501/autosad_frgmt_1/frgmt_input.in
+    Fragment Output file: /scratch/MoS2_sp_53814501/autosad_frgmt_1/frgmt_job.out
+    Fragment job begins at Mon Oct 19 06:46:19 2026
+
+   Total fragment job time:  0.54 s.
+
+CGTO on atmcen grid is precomputed and saved into memory -- (kpts form)!
+ Time for computing CGTO on atom-centered grid is 1.29 s
+Precomputing CGTOs on atom-centered grids for THC-AO-K...
+  [THC-AO-K timing] CGTO-on-grid evaluation: wall 0.959 s  cpu 26.837 s  cores 27.986  par_eff 0.875
+  [THC-AO-K timing] 2e2c integral construction: wall 0.000 s  cpu 0.000 s  cores 2.000  par_eff 0.062
+  [THC-AO-K timing] 2e3c integral construction: wall 0.000 s  cpu 0.000 s  cores 0.000  par_eff 0.000
+Using global Cholesky decomposition for ISDF point selection.
+  [THC-AO-K timing] ISDF point selection: wall 46.025 s  cpu 1004.593 s  cores 21.827  par_eff 0.682
+  [THC-AO-K timing] THCvec interp-point collocation: wall 0.625 s  cpu 0.848 s  cores 1.356  par_eff 0.042
+  [AOK M] S0 Gram build     wall 1.220 s  cpu 11.467 s  cores 9.397  par_eff 0.294
+  [AOK M] S1 metric pinv    wall 4.930 s  cpu 108.046 s  cores 21.914  par_eff 0.685
+ (P|Q) cut 1.00e-06 abs | kept 386/394 | cond 1.76e+08 | ILL-CONDITIONED: raise ftc_omega or set ri_j_metric_cut
+  [SN kernel] SR screening tau = 1.00e-12
+  [AOK M] blocks 11, nisdf 1038, naux 394, n_q 49
+  [AOK M] E1 grid gather    wall 0.001 s  cpu 0.001 s  cores 0.978  par_eff 0.031
+  [AOK M] E2 potential      wall 21.794 s  cpu 550.696 s  cores 25.268  par_eff 0.790
+  [AOK M] E2 weight fold    wall 1.712 s  cpu 1.702 s  cores 0.994  par_eff 0.031
+  [AOK M] E3 N^k build      wall 2.262 s  cpu 63.446 s  cores 28.046  par_eff 0.876
+  [AOK M] E4 FFT k-conv     wall 10.475 s  cpu 118.577 s  cores 11.320  par_eff 0.354
+  [AOK M] E5 contraction    wall 12.209 s  cpu 319.727 s  cores 26.188  par_eff 0.818
+  [AOK M] E6 metric + flip  wall 0.076 s  cpu 1.702 s  cores 22.303  par_eff 0.697
+  [AOK M] TOTAL accounted   wall 48.529 s  cpu 1055.850 s  cores 21.757  par_eff 0.680
+  [AOK M/pot] vq_zero 0.195  sr_bgrid 0.016  sr_pairbasis 0.275  sr_vbvk_alloc 0.109  sr_dig_setup 2.891
+  [AOK M/pot] sr_qints 15.338  sr_fold_fft 1.695  sr_g0 0.012  sr_accum 1.088
+  [AOK M/pot] lr_union 0.000  lr_phase 0.000  lr_gemm 0.000  (sr_calls 11, lr_calls 0, imgs 3321)
+  [SN kernel] (RSH erfc component), omega 0.11, nG 52875, Rcut 59.21 bohr (derived from tau), image reach 97.87 bohr, built 49 q
+  [AOK M] S2 M assembly   wall 0.523 s  cpu 16.510 s  cores 31.572  par_eff 0.987
+  [THC-AO-K timing] M-matrix build: wall 91.410 s  cpu 1992.717 s  cores 21.800  par_eff 0.681
+========== THC-AO-K memory requirement ==========
+  nk = 49, nbsf = 69, ninterp (nisdf) = 1038
+  THCvec_k [nisdf*nbsf, nk]   : 0.05 GB
+  M_PQ_q   [nisdf^2, nq]      : 0.79 GB
+  ------------------------------------------------
+  Persistent (this driver)    : 0.84 GB
+  Kept CGTOs on grid (shared) : 2.34 GB
+=================================================
+Initialization time for all-electron THC-AO-K takes 139.02 seconds (cpu 3025.00 s, 21.76 cores avg).
+The total number of electrons in this calculation is 1274.00000
+  [THC-AO-K timing] CGTO-on-grid evaluation: wall 0.000 s  cpu 0.000 s  cores 1.000  par_eff 0.031
+  [THC-AO-K timing] 2e2c integral construction: wall 0.000 s  cpu 0.000 s  cores 0.000  par_eff 0.000
+  [THC-AO-K timing] 2e3c integral construction: wall 0.000 s  cpu 0.000 s  cores 0.000  par_eff 0.000
+Using global Cholesky decomposition for ISDF point selection.
+  [THC-AO-K timing] ISDF point selection: wall 40.586 s  cpu 852.769 s  cores 21.012  par_eff 0.657
+  [THC-AO-K timing] THCvec interp-point collocation: wall 0.595 s  cpu 0.836 s  cores 1.404  par_eff 0.044
+  [AOK M] S0 Gram build     wall 1.172 s  cpu 9.756 s  cores 8.325  par_eff 0.260
+  [AOK M] S1 metric pinv    wall 4.829 s  cpu 105.636 s  cores 21.875  par_eff 0.684
+ (P|Q) cut 1.00e-06 abs | kept 386/394 | cond 1.76e+08 | ILL-CONDITIONED: raise ftc_omega or set ri_j_metric_cut
+  [SN kernel] SR screening tau = 1.00e-12
+  [AOK M] blocks 11, nisdf 1038, naux 394, n_q 49
+  [AOK M] E1 grid gather    wall 0.001 s  cpu 0.001 s  cores 0.969  par_eff 0.030
+  [AOK M] E2 potential      wall 22.392 s  cpu 573.284 s  cores 25.602  par_eff 0.800
+  [AOK M] E2 weight fold    wall 1.591 s  cpu 1.581 s  cores 0.994  par_eff 0.031
+  [AOK M] E3 N^k build      wall 2.114 s  cpu 61.782 s  cores 29.231  par_eff 0.913
+  [AOK M] E4 FFT k-conv     wall 10.306 s  cpu 118.466 s  cores 11.495  par_eff 0.359
+  [AOK M] E5 contraction    wall 11.258 s  cpu 313.693 s  cores 27.865  par_eff 0.871
+  [AOK M] E6 metric + flip  wall 0.110 s  cpu 1.836 s  cores 16.647  par_eff 0.520
+  [AOK M] TOTAL accounted   wall 47.772 s  cpu 1070.643 s  cores 22.412  par_eff 0.700
+  [AOK M/pot] vq_zero 0.177  sr_bgrid 0.015  sr_pairbasis 0.186  sr_vbvk_alloc 0.104  sr_dig_setup 3.044
+  [AOK M/pot] sr_qints 15.958  sr_fold_fft 1.796  sr_g0 0.012  sr_accum 0.938
+  [AOK M/pot] lr_union 0.000  lr_phase 0.000  lr_gemm 0.000  (sr_calls 11, lr_calls 0, imgs 3321)
+  [SN kernel] (RSH erfc component), omega 0.11000, nG 52875, Rcut 59.21075 bohr (derived from tau), image reach 97.87401 bohr, built 49 q
+  [AOK M] S2 M assembly   wall 0.517 s  cpu 16.251 s  cores 31.440  par_eff 0.983
+  [THC-AO-K timing] M-matrix build: wall 89.460 s  cpu 1963.974 s  cores 21.954  par_eff 0.686
+========== THC-AO-K memory requirement ==========
+  nk = 49, nbsf = 69, ninterp (nisdf) = 1038
+  THCvec_k [nisdf*nbsf, nk]   : 0.05230 GB
+  M_PQ_q   [nisdf^2, nq]      : 0.78670 GB
+  ------------------------------------------------
+  Persistent (this driver)    : 0.83900 GB
+  Kept CGTOs on grid (shared) : 2.34319 GB
+=================================================
+Initialization time for all-electron THC-AO-K takes 130.64000 seconds (cpu 2817.57949 s, 21.56751 cores avg).
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+ (P|Q) cut 1.00e-06 abs | kept 382/394 | cond 3.36e+07
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+ ----------------------------------------------
+ Guess energy: -88.1426861670
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    1     -88.2702154803      1.08e+00   Descent step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    2     -88.3443510655      5.67e-01   Descent step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    3     -88.3813667342      3.35e-01   Descent step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    4     -88.3928874529      1.30e-01   Descent step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    5     -88.3966309553      4.15e-02   Descent step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    6     -88.3984558212      4.72e-02   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    7     -88.3986093307      7.07e-03   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    8     -88.3986305266      4.56e-03   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    9     -88.3986279625      5.46e-04   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   10     -88.3986303633      2.91e-03  Line search: overstep
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   11     -88.3986307582      1.12e-03   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   12     -88.3986309060      3.60e-04   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   13     -88.3986309094      6.36e-05   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   14     -88.3986309114      1.37e-05   Normal BFGS step
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+   15     -88.3986309090      1.53e-06   Normal BFGS step
+   15     -88.3986309090      1.53e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ D4 correction     Energy =  -0.03323768692141
+ DFT Correlation   Energy =  -1.07688853843213
+ DFT Exchange      Energy =  -8.87617260461120
+ HF Exchange       Energy =  -2.39070574938940
+ Kinetic           Energy =  29.81407979634228
+ Nuclear Repulsion Energy = 1058.85795481638706
+ Pseudo Potential  Energy = -2295.82784261348297
+ Total Coulomb     Energy = 1131.13418167115015
+ ----------------------------------------------
+Starting solvation calculation
+  [THC-AO-K timing] CGTO-on-grid evaluation: wall 0.000 s  cpu 0.000 s  cores 1.000  par_eff 0.031
+  [THC-AO-K timing] 2e2c integral construction: wall 0.000 s  cpu 0.000 s  cores 0.000  par_eff 0.000
+  [THC-AO-K timing] 2e3c integral construction: wall 0.000 s  cpu 0.000 s  cores 0.000  par_eff 0.000
+Using global Cholesky decomposition for ISDF point selection.
+  [THC-AO-K timing] ISDF point selection: wall 42.316 s  cpu 904.023 s  cores 21.364  par_eff 0.668
+  [THC-AO-K timing] THCvec interp-point collocation: wall 0.605 s  cpu 0.968 s  cores 1.599  par_eff 0.050
+  [AOK M] S0 Gram build     wall 2.547 s  cpu 51.149 s  cores 20.078  par_eff 0.627
+  [AOK M] S1 metric pinv    wall 4.790 s  cpu 111.650 s  cores 23.309  par_eff 0.728
+ (P|Q) cut 1.00e-06 abs | kept 386/394 | cond 1.76e+08 | ILL-CONDITIONED: raise ftc_omega or set ri_j_metric_cut
+  [SN kernel] SR screening tau = 1.00e-12
+  [AOK M] blocks 11, nisdf 1038, naux 394, n_q 49
+  [AOK M] E1 grid gather    wall 0.001 s  cpu 0.001 s  cores 0.975  par_eff 0.030
+  [AOK M] E2 potential      wall 20.789 s  cpu 522.925 s  cores 25.154  par_eff 0.786
+  [AOK M] E2 weight fold    wall 1.655 s  cpu 1.645 s  cores 0.994  par_eff 0.031
+  [AOK M] E3 N^k build      wall 2.136 s  cpu 62.665 s  cores 29.333  par_eff 0.917
+  [AOK M] E4 FFT k-conv     wall 10.161 s  cpu 116.115 s  cores 11.427  par_eff 0.357
+  [AOK M] E5 contraction    wall 11.463 s  cpu 316.973 s  cores 27.651  par_eff 0.864
+  [AOK M] E6 metric + flip  wall 0.083 s  cpu 1.760 s  cores 21.286  par_eff 0.665
+  [AOK M] TOTAL accounted   wall 46.288 s  cpu 1022.083 s  cores 22.081  par_eff 0.690
+  [AOK M/pot] vq_zero 0.164  sr_bgrid 0.015  sr_pairbasis 0.193  sr_vbvk_alloc 0.093  sr_dig_setup 2.862
+  [AOK M/pot] sr_qints 14.533  sr_fold_fft 1.755  sr_g0 0.011  sr_accum 0.991
+  [AOK M/pot] lr_union 0.000  lr_phase 0.000  lr_gemm 0.000  (sr_calls 11, lr_calls 0, imgs 3321)
+  [SN kernel] (RSH erfc component), omega 0.11000000000000, nG 52875, Rcut 59.21075229543942 bohr (derived from tau), image reach 97.87401134657340 bohr, built 49 q
+  [AOK M] S2 M assembly   wall 0.568 s  cpu 17.920 s  cores 31.529  par_eff 0.985
+  [THC-AO-K timing] M-matrix build: wall 88.874 s  cpu 1976.125 s  cores 22.235  par_eff 0.695
+========== THC-AO-K memory requirement ==========
+  nk = 49, nbsf = 69, ninterp (nisdf) = 1038
+  THCvec_k [nisdf*nbsf, nk]   : 0.05229529738426 GB
+  M_PQ_q   [nisdf^2, nq]      : 0.78670316934586 GB
+  ------------------------------------------------
+  Persistent (this driver)    : 0.83899846673012 GB
+  Kept CGTOs on grid (shared) : 2.34319062530994 GB
+=================================================
+Initialization time for all-electron THC-AO-K takes 131.79500000000002 seconds (cpu 2881.11607300000105 s, 21.86058707082970 cores avg).
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+ ----------------------------------------------
+ Guess energy: -88.3986314858
+ ----------------------------------------------
+  Cycle       Energy        RMS Gradient
+ ----------------------------------------------
+ Compute J on a shifted k-mesh with RI-J bigmem (CC path)!
+    1     -88.3986314839      7.51e-06   Normal BFGS step
+    1     -88.3986314839      7.51e-06  Convergence criterion met
+ ----------------------------------------------
+ Final energy components:
+ D4 correction     Energy =  -0.03323768692141
+ DFT Correlation   Energy =  -1.07688886678210
+ DFT Exchange      Energy =  -8.87617819119684
+ DFT Solvation     Energy =  -0.00000057433757
+ HF Exchange       Energy =  -2.39070718951340
+ Kinetic           Energy =  29.81412802007555
+ Nuclear Repulsion Energy = 1058.85795481638706
+ Pseudo Potential  Energy = -2295.82819592229544
+ Total Coulomb     Energy = 1131.13449411069610
+ ----------------------------------------------
+The calculated single-point solvation energy is -0.0000005749
+ Final energy is -88.3986314839
+
+ SCF time:   CPU 13444.38s  wall 585.00s 
+ ---------------------------------------------------------------------------
+                        Orbital Energies (a.u.)
+ ---------------------------------------------------------------------------
+ == 0-th k-point (-0.40006,-0.69293,0.00000) occupation: 13==
+ -2.61714 -1.62464 -1.61894 -1.61593 -0.72906 -0.72716 -0.45699 -0.44668 -0.40058 -0.36734
+ -0.36396 -0.32490 -0.24294 -0.14464 -0.08801 -0.08289 -0.02386 0.06484 0.12472 0.20304
+ 0.21549 0.24153 0.27436 0.34257 0.34511 0.35039 0.38481 0.48892 0.56517 0.57535
+ 0.58715 0.60073 0.69921 0.75112 0.81216 0.86693 0.90815 0.91557 0.97739 1.00206
+ 1.00704 1.05337 1.10218 1.15320 1.19011 1.23759 1.30142 1.35596 1.46464 1.48219
+ 1.53693 2.40689 2.54626 2.55608 3.05989 4.38193 4.43951 5.25769 5.26120 5.26609
+ 5.26746 5.27124 5.27564 12.54915 12.56547 12.58282 12.59398 12.59915 14.93242
+ == 1-th k-point (-0.40006,-0.51970,0.00000) occupation: 13==
+ -2.61714 -1.62464 -1.61894 -1.61593 -0.72906 -0.72716 -0.45699 -0.44668 -0.40058 -0.36734
+ -0.36396 -0.32490 -0.24294 -0.14464 -0.08801 -0.08289 -0.02386 0.06484 0.12472 0.20304
+ 0.21550 0.24153 0.27436 0.34257 0.34511 0.35039 0.38481 0.48892 0.56517 0.57535
+ 0.58715 0.60073 0.69921 0.75113 0.81216 0.86693 0.90815 0.91557 0.97739 1.00206
+ 1.00704 1.05337 1.10218 1.15320 1.19010 1.23759 1.30142 1.35596 1.46464 1.48220
+ 1.53693 2.40689 2.54626 2.55608 3.05989 4.38193 4.43951 5.25769 5.26120 5.26609
+ 5.26746 5.27124 5.27564 12.54915 12.56547 12.58282 12.59399 12.59915 14.93242
+ == 2-th k-point (-0.40006,-0.34646,0.00000) occupation: 13==
+ -2.61737 -1.62628 -1.61636 -1.61453 -0.74070 -0.73290 -0.46813 -0.43517 -0.40382 -0.36990
+ -0.31487 -0.30643 -0.26085 -0.12817 -0.10855 -0.06701 -0.04445 0.05801 0.13438 0.14010
+ 0.21914 0.22769 0.24999 0.32790 0.37392 0.40716 0.42882 0.44186 0.50752 0.57043
+ 0.64062 0.64419 0.66514 0.76192 0.84820 0.87775 0.92028 0.92384 0.98255 1.00229
+ 1.00646 1.07531 1.08290 1.12579 1.20827 1.22273 1.26628 1.34463 1.40804 1.53020
+ 1.56717 2.13216 2.14208 2.43227 3.30939 4.37422 4.40619 5.25593 5.26017 5.26733
+ 5.27242 5.27498 5.28053 12.55557 12.56545 12.58823 12.58999 12.59788 14.91223
+ == 3-th k-point (-0.40006,-0.17323,0.00000) occupation: 13==
+ -2.61766 -1.62423 -1.61692 -1.61321 -0.75509 -0.73845 -0.45986 -0.41809 -0.40091 -0.36194
+ -0.30921 -0.29740 -0.27444 -0.13118 -0.11945 -0.07637 -0.04673 0.09084 0.12269 0.13676
+ 0.22937 0.24684 0.26677 0.31162 0.34158 0.39030 0.41050 0.43321 0.44844 0.52186
+ 0.67226 0.67908 0.70830 0.75370 0.87389 0.90367 0.90821 0.93707 0.95364 1.00373
+ 1.01230 1.06200 1.08192 1.09766 1.17275 1.19459 1.27795 1.33872 1.39514 1.54145
+ 1.57544 2.00452 2.11371 2.54625 3.39938 4.32909 4.34837 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56201 12.57038 12.58839 12.59441 12.59816 14.88135
+ == 4-th k-point (-0.40006,-0.00000,0.00000) occupation: 13==
+ -2.61779 -1.62184 -1.61718 -1.61413 -0.76130 -0.74047 -0.44606 -0.40558 -0.39474 -0.37611
+ -0.32698 -0.28976 -0.27140 -0.14042 -0.11571 -0.10184 -0.03992 0.12767 0.15502 0.18549
+ 0.21751 0.23634 0.26363 0.29319 0.29634 0.32014 0.41311 0.41541 0.46790 0.53785
+ 0.65988 0.69224 0.70860 0.75574 0.83470 0.88304 0.89618 0.95036 0.98003 0.98350
+ 0.99434 1.04317 1.07182 1.10830 1.17577 1.17802 1.26013 1.38189 1.40913 1.48553
+ 1.55884 2.05785 2.32136 2.73489 3.32010 4.29457 4.30531 5.26245 5.26490 5.27185
+ 5.27454 5.27665 5.28122 12.56532 12.57484 12.58888 12.59320 12.60242 14.89010
+ == 5-th k-point (-0.40006,0.17323,0.00000) occupation: 13==
+ -2.61766 -1.62423 -1.61692 -1.61321 -0.75509 -0.73845 -0.45986 -0.41809 -0.40091 -0.36193
+ -0.30921 -0.29740 -0.27444 -0.13118 -0.11945 -0.07637 -0.04673 0.09084 0.12269 0.13676
+ 0.22936 0.24684 0.26676 0.31162 0.34158 0.39030 0.41050 0.43321 0.44844 0.52186
+ 0.67225 0.67908 0.70830 0.75370 0.87389 0.90367 0.90821 0.93707 0.95364 1.00373
+ 1.01230 1.06200 1.08192 1.09766 1.17275 1.19459 1.27795 1.33872 1.39514 1.54145
+ 1.57544 2.00452 2.11371 2.54625 3.39938 4.32909 4.34837 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56201 12.57038 12.58839 12.59441 12.59816 14.88135
+ == 6-th k-point (-0.40006,0.34646,0.00000) occupation: 13==
+ -2.61737 -1.62628 -1.61636 -1.61453 -0.74070 -0.73290 -0.46813 -0.43517 -0.40382 -0.36990
+ -0.31487 -0.30643 -0.26085 -0.12817 -0.10855 -0.06701 -0.04445 0.05801 0.13438 0.14010
+ 0.21914 0.22769 0.24999 0.32790 0.37392 0.40716 0.42882 0.44186 0.50752 0.57042
+ 0.64062 0.64419 0.66514 0.76192 0.84819 0.87775 0.92028 0.92384 0.98255 1.00229
+ 1.00646 1.07531 1.08290 1.12579 1.20827 1.22273 1.26628 1.34463 1.40804 1.53020
+ 1.56717 2.13216 2.14208 2.43227 3.30939 4.37422 4.40619 5.25593 5.26017 5.26733
+ 5.27242 5.27498 5.28053 12.55557 12.56545 12.58823 12.58999 12.59788 14.91223
+ == 7-th k-point (-0.25004,-0.60631,0.00000) occupation: 13==
+ -2.61714 -1.62462 -1.61896 -1.61593 -0.72907 -0.72717 -0.45696 -0.44665 -0.40065 -0.36730
+ -0.36394 -0.32490 -0.24290 -0.14468 -0.08803 -0.08294 -0.02387 0.06501 0.12470 0.20289
+ 0.21535 0.24164 0.27420 0.34276 0.34502 0.35037 0.38485 0.48879 0.56522 0.57539
+ 0.58704 0.60073 0.69934 0.75111 0.81215 0.86692 0.90810 0.91566 0.97745 1.00207
+ 1.00700 1.05328 1.10222 1.15316 1.19008 1.23759 1.30153 1.35581 1.46461 1.48200
+ 1.53703 2.40662 2.54630 2.55606 3.06020 4.38190 4.43949 5.25769 5.26120 5.26609
+ 5.26746 5.27124 5.27564 12.54917 12.56549 12.58279 12.59396 12.59914 14.93241
+ == 8-th k-point (-0.25004,-0.43308,0.00000) occupation: 13==
+ -2.61740 -1.62398 -1.61658 -1.61643 -0.74264 -0.73290 -0.45105 -0.43563 -0.38922 -0.37526
+ -0.35152 -0.30485 -0.26195 -0.13254 -0.10738 -0.09228 -0.03092 0.10036 0.13883 0.19463
+ 0.20849 0.24348 0.26984 0.30249 0.31767 0.33759 0.39914 0.45697 0.51355 0.59430
+ 0.63681 0.64954 0.66822 0.74377 0.82934 0.87147 0.90397 0.94974 0.96940 0.99828
+ 1.00100 1.03013 1.08184 1.15592 1.19565 1.20713 1.24298 1.37075 1.39843 1.47364
+ 1.54945 2.26018 2.47512 2.61318 3.18284 4.34146 4.36857 5.25870 5.26292 5.26974
+ 5.27081 5.27424 5.27521 12.55597 12.57006 12.58801 12.59054 12.60075 14.93036
+ == 9-th k-point (-0.25004,-0.25985,0.00000) occupation: 13==
+ -2.61798 -1.62090 -1.61754 -1.61284 -0.76956 -0.74385 -0.44626 -0.39846 -0.39767 -0.36222
+ -0.31314 -0.29232 -0.27306 -0.13835 -0.12001 -0.09885 -0.04899 0.12135 0.14737 0.16992
+ 0.22697 0.22939 0.27378 0.30348 0.31534 0.33076 0.38628 0.41420 0.44350 0.51218
+ 0.66248 0.68911 0.73434 0.76167 0.86107 0.89284 0.90910 0.94304 0.96495 0.98978
+ 1.01127 1.03002 1.06436 1.12880 1.16646 1.18088 1.27400 1.36327 1.42198 1.50516
+ 1.56869 1.95730 2.17930 2.73106 3.41522 4.28083 4.28911 5.26430 5.26528 5.27275
+ 5.27419 5.27996 5.28574 12.56897 12.57591 12.58865 12.59550 12.60151 14.85295
+ == 10-th k-point (-0.25004,-0.08662,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61687 -1.61136 -0.78849 -0.75126 -0.44710 -0.39141 -0.37490 -0.33755
+ -0.32038 -0.28694 -0.26155 -0.13224 -0.11995 -0.10836 -0.06762 0.10477 0.17695 0.17901
+ 0.20735 0.22207 0.28314 0.28545 0.31778 0.34003 0.37657 0.39192 0.43187 0.49039
+ 0.63525 0.66400 0.77053 0.79229 0.84915 0.91073 0.91549 0.93907 0.96251 0.98941
+ 1.01473 1.06476 1.08524 1.16502 1.18881 1.20966 1.28189 1.35420 1.46183 1.47421
+ 1.57713 1.82584 2.02294 2.89472 3.49347 4.23523 4.23874 5.26561 5.26863 5.27808
+ 5.28052 5.28734 5.29253 12.57698 12.57965 12.58826 12.59848 12.60230 14.77982
+ == 11-th k-point (-0.25004,0.08662,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61687 -1.61136 -0.78849 -0.75126 -0.44710 -0.39141 -0.37490 -0.33755
+ -0.32038 -0.28694 -0.26155 -0.13224 -0.11995 -0.10836 -0.06762 0.10477 0.17695 0.17901
+ 0.20735 0.22207 0.28314 0.28545 0.31778 0.34003 0.37657 0.39192 0.43187 0.49039
+ 0.63525 0.66400 0.77053 0.79229 0.84915 0.91072 0.91549 0.93907 0.96251 0.98941
+ 1.01473 1.06476 1.08524 1.16502 1.18881 1.20966 1.28189 1.35420 1.46183 1.47421
+ 1.57713 1.82584 2.02294 2.89472 3.49347 4.23523 4.23874 5.26561 5.26863 5.27808
+ 5.28052 5.28734 5.29253 12.57698 12.57965 12.58826 12.59848 12.60230 14.77982
+ == 12-th k-point (-0.25004,0.25985,0.00000) occupation: 13==
+ -2.61798 -1.62090 -1.61754 -1.61284 -0.76956 -0.74385 -0.44626 -0.39846 -0.39767 -0.36222
+ -0.31314 -0.29232 -0.27305 -0.13835 -0.12001 -0.09885 -0.04899 0.12135 0.14737 0.16992
+ 0.22697 0.22939 0.27378 0.30348 0.31534 0.33076 0.38628 0.41420 0.44350 0.51218
+ 0.66248 0.68910 0.73434 0.76167 0.86106 0.89284 0.90910 0.94304 0.96495 0.98978
+ 1.01127 1.03002 1.06436 1.12880 1.16646 1.18088 1.27401 1.36327 1.42198 1.50516
+ 1.56870 1.95730 2.17930 2.73106 3.41522 4.28083 4.28911 5.26430 5.26528 5.27275
+ 5.27419 5.27996 5.28574 12.56897 12.57591 12.58865 12.59550 12.60151 14.85295
+ == 13-th k-point (-0.25004,0.43308,0.00000) occupation: 13==
+ -2.61740 -1.62398 -1.61658 -1.61643 -0.74264 -0.73290 -0.45105 -0.43563 -0.38922 -0.37526
+ -0.35152 -0.30485 -0.26195 -0.13254 -0.10739 -0.09228 -0.03092 0.10036 0.13883 0.19463
+ 0.20849 0.24348 0.26984 0.30250 0.31767 0.33759 0.39914 0.45697 0.51355 0.59430
+ 0.63681 0.64954 0.66821 0.74377 0.82935 0.87147 0.90397 0.94974 0.96940 0.99828
+ 1.00101 1.03013 1.08184 1.15593 1.19565 1.20713 1.24298 1.37075 1.39843 1.47364
+ 1.54946 2.26018 2.47512 2.61319 3.18284 4.34146 4.36857 5.25870 5.26292 5.26974
+ 5.27081 5.27424 5.27521 12.55597 12.57006 12.58801 12.59054 12.60075 14.93036
+ == 14-th k-point (-0.10002,-0.51970,0.00000) occupation: 13==
+ -2.61737 -1.62627 -1.61636 -1.61454 -0.74072 -0.73292 -0.46812 -0.43513 -0.40385 -0.36986
+ -0.31488 -0.30635 -0.26084 -0.12813 -0.10863 -0.06705 -0.04444 0.05816 0.13408 0.13993
+ 0.21922 0.22779 0.24994 0.32762 0.37413 0.40735 0.42856 0.44187 0.50750 0.57047
+ 0.64042 0.64399 0.66535 0.76202 0.84844 0.87800 0.92016 0.92359 0.98268 1.00241
+ 1.00649 1.07537 1.08264 1.12589 1.20815 1.22269 1.26633 1.34457 1.40798 1.53025
+ 1.56724 2.13197 2.14194 2.43200 3.30983 4.37417 4.40617 5.25593 5.26017 5.26733
+ 5.27243 5.27498 5.28054 12.55564 12.56548 12.58817 12.58991 12.59789 14.91221
+ == 15-th k-point (-0.10002,-0.34646,0.00000) occupation: 13==
+ -2.61798 -1.62089 -1.61754 -1.61285 -0.76956 -0.74386 -0.44628 -0.39846 -0.39766 -0.36220
+ -0.31307 -0.29233 -0.27309 -0.13833 -0.11998 -0.09886 -0.04899 0.12118 0.14738 0.16981
+ 0.22683 0.22936 0.27387 0.30347 0.31549 0.33093 0.38622 0.41419 0.44340 0.51221
+ 0.66243 0.68899 0.73444 0.76170 0.86124 0.89283 0.90908 0.94307 0.96513 0.98975
+ 1.01115 1.03004 1.06436 1.12890 1.16640 1.18086 1.27405 1.36315 1.42199 1.50529
+ 1.56875 1.95720 2.17917 2.73084 3.41555 4.28081 4.28910 5.26430 5.26528 5.27275
+ 5.27419 5.27996 5.28575 12.56903 12.57593 12.58859 12.59549 12.60150 14.85294
+ == 16-th k-point (-0.10002,-0.17323,0.00000) occupation: 13==
+ -2.61872 -1.61899 -1.61400 -1.61074 -0.79940 -0.75554 -0.45480 -0.37790 -0.35633 -0.33105
+ -0.32809 -0.27950 -0.25063 -0.12589 -0.11623 -0.11361 -0.07848 0.08690 0.17203 0.18474
+ 0.20888 0.22015 0.27141 0.28172 0.31200 0.33094 0.39568 0.41088 0.44426 0.47812
+ 0.61473 0.64007 0.78786 0.82196 0.82771 0.90048 0.92367 0.95067 0.95215 1.00399
+ 1.01751 1.10608 1.11972 1.17474 1.23158 1.24236 1.28218 1.35430 1.43099 1.49100
+ 1.57950 1.76210 1.92918 3.08885 3.48264 4.20106 4.21045 5.26550 5.26900 5.28567
+ 5.28811 5.29274 5.29775 12.58115 12.58115 12.58676 12.60010 12.60348 14.73614
+ == 17-th k-point (-0.10002,-0.00000,0.00000) occupation: 13==
+ -2.61905 -1.61962 -1.61081 -1.60986 -0.81128 -0.76022 -0.46739 -0.35657 -0.34295 -0.33256
+ -0.30562 -0.28691 -0.24097 -0.11080 -0.10803 -0.10254 -0.09805 0.04665 0.15123 0.17836
+ 0.19516 0.22916 0.24921 0.31408 0.31518 0.33397 0.43636 0.44263 0.44818 0.46758
+ 0.59942 0.60053 0.80699 0.82542 0.85291 0.87972 0.94480 0.98500 0.99543 1.00375
+ 1.00831 1.16965 1.17472 1.18902 1.29284 1.29915 1.30203 1.34508 1.37686 1.54129
+ 1.59128 1.68325 1.76004 3.33535 3.48002 4.14749 4.18009 5.26508 5.26860 5.29884
+ 5.30164 5.30181 5.30561 12.58130 12.58290 12.58437 12.60353 12.60430 14.67623
+ == 18-th k-point (-0.10002,0.17323,0.00000) occupation: 13==
+ -2.61872 -1.61899 -1.61400 -1.61074 -0.79940 -0.75554 -0.45480 -0.37790 -0.35633 -0.33105
+ -0.32809 -0.27950 -0.25062 -0.12589 -0.11623 -0.11361 -0.07848 0.08690 0.17203 0.18474
+ 0.20888 0.22015 0.27141 0.28172 0.31200 0.33094 0.39569 0.41088 0.44426 0.47812
+ 0.61473 0.64007 0.78786 0.82196 0.82771 0.90048 0.92367 0.95067 0.95215 1.00399
+ 1.01751 1.10608 1.11972 1.17474 1.23158 1.24236 1.28219 1.35430 1.43099 1.49100
+ 1.57950 1.76210 1.92918 3.08885 3.48264 4.20106 4.21045 5.26550 5.26900 5.28567
+ 5.28811 5.29274 5.29775 12.58115 12.58115 12.58676 12.60010 12.60348 14.73614
+ == 19-th k-point (-0.10002,0.34646,0.00000) occupation: 13==
+ -2.61798 -1.62088 -1.61754 -1.61285 -0.76956 -0.74386 -0.44628 -0.39846 -0.39766 -0.36220
+ -0.31307 -0.29233 -0.27309 -0.13833 -0.11999 -0.09886 -0.04899 0.12118 0.14738 0.16981
+ 0.22683 0.22936 0.27387 0.30347 0.31549 0.33093 0.38622 0.41419 0.44340 0.51221
+ 0.66243 0.68899 0.73444 0.76170 0.86124 0.89283 0.90908 0.94307 0.96512 0.98975
+ 1.01115 1.03004 1.06436 1.12890 1.16640 1.18086 1.27405 1.36315 1.42198 1.50529
+ 1.56875 1.95720 2.17917 2.73085 3.41555 4.28081 4.28910 5.26430 5.26528 5.27275
+ 5.27419 5.27996 5.28575 12.56903 12.57593 12.58859 12.59549 12.60150 14.85294
+ == 20-th k-point (-0.10002,0.51970,0.00000) occupation: 13==
+ -2.61737 -1.62626 -1.61636 -1.61455 -0.74072 -0.73292 -0.46812 -0.43513 -0.40385 -0.36986
+ -0.31488 -0.30635 -0.26084 -0.12813 -0.10863 -0.06705 -0.04444 0.05816 0.13408 0.13993
+ 0.21922 0.22779 0.24994 0.32762 0.37413 0.40735 0.42856 0.44187 0.50750 0.57047
+ 0.64042 0.64399 0.66535 0.76202 0.84844 0.87800 0.92016 0.92359 0.98268 1.00241
+ 1.00649 1.07537 1.08264 1.12589 1.20815 1.22269 1.26633 1.34457 1.40798 1.53025
+ 1.56724 2.13197 2.14194 2.43200 3.30983 4.37417 4.40617 5.25593 5.26017 5.26733
+ 5.27243 5.27498 5.28054 12.55564 12.56548 12.58817 12.58991 12.59789 14.91221
+ == 21-th k-point (0.05001,-0.43308,0.00000) occupation: 13==
+ -2.61766 -1.62420 -1.61692 -1.61323 -0.75510 -0.73847 -0.45988 -0.41805 -0.40092 -0.36187
+ -0.30924 -0.29735 -0.27441 -0.13111 -0.11952 -0.07640 -0.04670 0.09091 0.12245 0.13657
+ 0.22937 0.24680 0.26686 0.31145 0.34165 0.39031 0.41032 0.43334 0.44846 0.52186
+ 0.67209 0.67895 0.70854 0.75382 0.87403 0.90364 0.90838 0.93680 0.95373 1.00365
+ 1.01222 1.06200 1.08199 1.09784 1.17262 1.19451 1.27807 1.33858 1.39513 1.54152
+ 1.57557 2.00428 2.11358 2.54599 3.39990 4.32904 4.34836 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56210 12.57040 12.58831 12.59436 12.59816 14.88132
+ == 22-th k-point (0.05001,-0.25985,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61684 -1.61138 -0.78850 -0.75127 -0.44712 -0.39146 -0.37489 -0.33750
+ -0.32028 -0.28697 -0.26158 -0.13226 -0.11987 -0.10839 -0.06758 0.10457 0.17679 0.17902
+ 0.20732 0.22193 0.28313 0.28549 0.31795 0.34009 0.37668 0.39200 0.43166 0.49042
+ 0.63528 0.66391 0.77040 0.79263 0.84923 0.91041 0.91551 0.93903 0.96271 0.98938
+ 1.01448 1.06479 1.08548 1.16489 1.18901 1.20963 1.28199 1.35406 1.46180 1.47436
+ 1.57727 1.82576 2.02278 2.89437 3.49402 4.23520 4.23874 5.26561 5.26863 5.27808
+ 5.28051 5.28734 5.29254 12.57706 12.57964 12.58817 12.59855 12.60222 14.77981
+ == 23-th k-point (0.05001,-0.08662,0.00000) occupation: 13==
+ -2.61905 -1.61962 -1.61079 -1.60988 -0.81128 -0.76022 -0.46739 -0.35667 -0.34285 -0.33256
+ -0.30558 -0.28694 -0.24097 -0.11084 -0.10810 -0.10244 -0.09800 0.04663 0.15120 0.17833
+ 0.19515 0.22900 0.24940 0.31409 0.31509 0.33405 0.43645 0.44262 0.44807 0.46761
+ 0.59943 0.60051 0.80700 0.82522 0.85342 0.87941 0.94477 0.98517 0.99545 1.00353
+ 1.00828 1.16963 1.17492 1.18887 1.29292 1.29898 1.30226 1.34492 1.37702 1.54123
+ 1.59139 1.68324 1.75996 3.33489 3.48052 4.14748 4.18009 5.26508 5.26860 5.29884
+ 5.30165 5.30180 5.30562 12.58130 12.58297 12.58429 12.60359 12.60424 14.67623
+ == 24-th k-point (0.05001,0.08662,0.00000) occupation: 13==
+ -2.61905 -1.61962 -1.61079 -1.60988 -0.81128 -0.76022 -0.46739 -0.35667 -0.34285 -0.33256
+ -0.30558 -0.28694 -0.24097 -0.11084 -0.10810 -0.10244 -0.09800 0.04662 0.15120 0.17833
+ 0.19515 0.22900 0.24940 0.31409 0.31509 0.33405 0.43645 0.44262 0.44807 0.46761
+ 0.59943 0.60052 0.80700 0.82522 0.85342 0.87941 0.94477 0.98517 0.99545 1.00353
+ 1.00828 1.16963 1.17492 1.18887 1.29292 1.29898 1.30226 1.34492 1.37702 1.54123
+ 1.59139 1.68324 1.75996 3.33489 3.48052 4.14748 4.18009 5.26508 5.26860 5.29884
+ 5.30165 5.30180 5.30562 12.58130 12.58297 12.58429 12.60359 12.60424 14.67623
+ == 25-th k-point (0.05001,0.25985,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61684 -1.61138 -0.78850 -0.75127 -0.44712 -0.39146 -0.37489 -0.33749
+ -0.32028 -0.28698 -0.26158 -0.13226 -0.11987 -0.10839 -0.06758 0.10457 0.17679 0.17902
+ 0.20732 0.22193 0.28313 0.28549 0.31795 0.34009 0.37668 0.39200 0.43166 0.49042
+ 0.63528 0.66391 0.77040 0.79263 0.84923 0.91041 0.91551 0.93903 0.96271 0.98938
+ 1.01448 1.06479 1.08548 1.16489 1.18901 1.20963 1.28199 1.35406 1.46180 1.47436
+ 1.57727 1.82576 2.02278 2.89437 3.49402 4.23520 4.23874 5.26561 5.26863 5.27808
+ 5.28051 5.28734 5.29254 12.57706 12.57964 12.58817 12.59855 12.60222 14.77981
+ == 26-th k-point (0.05001,0.43308,0.00000) occupation: 13==
+ -2.61766 -1.62420 -1.61692 -1.61323 -0.75510 -0.73847 -0.45988 -0.41805 -0.40092 -0.36187
+ -0.30924 -0.29735 -0.27441 -0.13112 -0.11952 -0.07640 -0.04670 0.09091 0.12245 0.13657
+ 0.22937 0.24680 0.26686 0.31145 0.34165 0.39031 0.41032 0.43334 0.44846 0.52186
+ 0.67209 0.67895 0.70854 0.75382 0.87403 0.90364 0.90838 0.93680 0.95373 1.00365
+ 1.01222 1.06199 1.08199 1.09784 1.17262 1.19451 1.27807 1.33858 1.39513 1.54152
+ 1.57557 2.00428 2.11358 2.54599 3.39990 4.32904 4.34836 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56210 12.57040 12.58831 12.59436 12.59816 14.88132
+ == 27-th k-point (0.05001,0.60631,0.00000) occupation: 13==
+ -2.61732 -1.62742 -1.61624 -1.61405 -0.73729 -0.73198 -0.47629 -0.43740 -0.40832 -0.36945
+ -0.31922 -0.28725 -0.26062 -0.12650 -0.10549 -0.05679 -0.04594 0.03754 0.11899 0.12495
+ 0.22337 0.22878 0.24302 0.33242 0.38759 0.43492 0.44507 0.48200 0.50498 0.55726
+ 0.61954 0.63949 0.66582 0.76490 0.84685 0.85382 0.92577 0.93336 0.98963 1.02047
+ 1.02281 1.07140 1.10369 1.11241 1.21363 1.23242 1.27179 1.34727 1.43115 1.54996
+ 1.57670 1.98892 2.08577 2.35149 3.32918 4.39773 4.43198 5.25440 5.25824 5.26673
+ 5.27270 5.27459 5.28221 12.55435 12.56198 12.58741 12.58989 12.59761 14.90781
+ == 28-th k-point (0.20003,-0.34646,0.00000) occupation: 13==
+ -2.61779 -1.62182 -1.61718 -1.61415 -0.76131 -0.74048 -0.44609 -0.40553 -0.39473 -0.37611
+ -0.32698 -0.28978 -0.27134 -0.14043 -0.11575 -0.10188 -0.03988 0.12777 0.15503 0.18535
+ 0.21742 0.23634 0.26359 0.29304 0.29622 0.32018 0.41325 0.41541 0.46786 0.53785
+ 0.65991 0.69231 0.70873 0.75581 0.83452 0.88279 0.89622 0.95040 0.97990 0.98345
+ 0.99421 1.04312 1.07189 1.10847 1.17571 1.17805 1.26017 1.38182 1.40910 1.48551
+ 1.55897 2.05772 2.32143 2.73478 3.32045 4.29454 4.30530 5.26245 5.26490 5.27185
+ 5.27454 5.27665 5.28122 12.56536 12.57483 12.58884 12.59323 12.60238 14.89008
+ == 29-th k-point (0.20003,-0.17323,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61686 -1.61136 -0.78850 -0.75126 -0.44710 -0.39142 -0.37489 -0.33753
+ -0.32036 -0.28696 -0.26155 -0.13222 -0.11996 -0.10839 -0.06759 0.10475 0.17690 0.17902
+ 0.20732 0.22207 0.28310 0.28537 0.31790 0.33998 0.37660 0.39200 0.43183 0.49039
+ 0.63528 0.66399 0.77049 0.79238 0.84917 0.91068 0.91551 0.93896 0.96237 0.98942
+ 1.01469 1.06478 1.08532 1.16498 1.18883 1.20967 1.28190 1.35422 1.46181 1.47420
+ 1.57718 1.82584 2.02294 2.89465 3.49361 4.23522 4.23874 5.26561 5.26863 5.27808
+ 5.28052 5.28734 5.29253 12.57699 12.57964 12.58824 12.59852 12.60226 14.77982
+ == 30-th k-point (0.20003,-0.00000,0.00000) occupation: 13==
+ -2.61872 -1.61899 -1.61402 -1.61072 -0.79940 -0.75553 -0.45479 -0.37783 -0.35634 -0.33114
+ -0.32813 -0.27948 -0.25061 -0.12588 -0.11619 -0.11366 -0.07853 0.08697 0.17213 0.18483
+ 0.20890 0.22017 0.27133 0.28182 0.31188 0.33087 0.39564 0.41083 0.44437 0.47809
+ 0.61469 0.64011 0.78798 0.82166 0.82765 0.90063 0.92365 0.95075 0.95225 1.00399
+ 1.01762 1.10603 1.11956 1.17485 1.23146 1.24239 1.28213 1.35434 1.43091 1.49104
+ 1.57940 1.76213 1.92926 3.08919 3.48217 4.20107 4.21045 5.26550 5.26900 5.28568
+ 5.28811 5.29273 5.29774 12.58109 12.58116 12.58682 12.60004 12.60354 14.73615
+ == 31-th k-point (0.20003,0.17323,0.00000) occupation: 13==
+ -2.61843 -1.61843 -1.61686 -1.61136 -0.78850 -0.75126 -0.44710 -0.39142 -0.37490 -0.33753
+ -0.32036 -0.28696 -0.26155 -0.13222 -0.11996 -0.10839 -0.06759 0.10475 0.17690 0.17902
+ 0.20732 0.22207 0.28310 0.28537 0.31790 0.33998 0.37660 0.39200 0.43183 0.49039
+ 0.63528 0.66399 0.77049 0.79238 0.84917 0.91068 0.91551 0.93896 0.96237 0.98942
+ 1.01469 1.06478 1.08532 1.16498 1.18883 1.20967 1.28190 1.35422 1.46181 1.47420
+ 1.57718 1.82583 2.02294 2.89465 3.49362 4.23522 4.23874 5.26561 5.26863 5.27808
+ 5.28052 5.28734 5.29253 12.57699 12.57964 12.58824 12.59852 12.60226 14.77982
+ == 32-th k-point (0.20003,0.34646,0.00000) occupation: 13==
+ -2.61779 -1.62182 -1.61718 -1.61415 -0.76130 -0.74048 -0.44609 -0.40553 -0.39473 -0.37611
+ -0.32698 -0.28978 -0.27134 -0.14043 -0.11575 -0.10188 -0.03988 0.12776 0.15503 0.18535
+ 0.21742 0.23634 0.26359 0.29304 0.29622 0.32018 0.41325 0.41541 0.46786 0.53785
+ 0.65991 0.69232 0.70873 0.75581 0.83452 0.88279 0.89622 0.95040 0.97990 0.98345
+ 0.99421 1.04312 1.07189 1.10847 1.17571 1.17805 1.26017 1.38182 1.40910 1.48551
+ 1.55897 2.05772 2.32143 2.73478 3.32046 4.29454 4.30530 5.26245 5.26490 5.27185
+ 5.27454 5.27665 5.28122 12.56536 12.57483 12.58884 12.59323 12.60238 14.89008
+ == 33-th k-point (0.20003,0.51970,0.00000) occupation: 13==
+ -2.61727 -1.62516 -1.61694 -1.61617 -0.73562 -0.73020 -0.45593 -0.44557 -0.39774 -0.37081
+ -0.34607 -0.31492 -0.25406 -0.13351 -0.09864 -0.08351 -0.03217 0.07086 0.14312 0.18795
+ 0.19716 0.23609 0.26151 0.33617 0.34284 0.36104 0.40244 0.46211 0.53912 0.60180
+ 0.61014 0.63185 0.65945 0.75227 0.82966 0.87756 0.91014 0.91809 0.98205 0.99827
+ 1.00396 1.04966 1.08261 1.17189 1.20511 1.20779 1.27186 1.35688 1.42711 1.48283
+ 1.54877 2.31919 2.42276 2.50281 3.17288 4.36904 4.40940 5.25703 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55268 12.56696 12.58607 12.59086 12.59910 14.93128
+ == 34-th k-point (0.20003,0.69293,0.00000) occupation: 13==
+ -2.61727 -1.62516 -1.61694 -1.61617 -0.73562 -0.73020 -0.45592 -0.44557 -0.39774 -0.37081
+ -0.34607 -0.31492 -0.25406 -0.13351 -0.09864 -0.08351 -0.03217 0.07086 0.14312 0.18795
+ 0.19716 0.23609 0.26151 0.33617 0.34284 0.36104 0.40244 0.46211 0.53912 0.60180
+ 0.61014 0.63185 0.65945 0.75227 0.82966 0.87756 0.91014 0.91809 0.98205 0.99827
+ 1.00396 1.04966 1.08261 1.17189 1.20512 1.20779 1.27186 1.35688 1.42711 1.48283
+ 1.54877 2.31919 2.42276 2.50281 3.17288 4.36904 4.40940 5.25703 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55268 12.56696 12.58607 12.59086 12.59910 14.93128
+ == 35-th k-point (0.35005,-0.25985,0.00000) occupation: 13==
+ -2.61766 -1.62422 -1.61692 -1.61321 -0.75509 -0.73845 -0.45986 -0.41808 -0.40091 -0.36193
+ -0.30922 -0.29745 -0.27437 -0.13118 -0.11947 -0.07638 -0.04671 0.09087 0.12270 0.13674
+ 0.22939 0.24690 0.26668 0.31161 0.34149 0.39012 0.41050 0.43334 0.44851 0.52184
+ 0.67227 0.67913 0.70832 0.75375 0.87378 0.90370 0.90808 0.93704 0.95363 1.00370
+ 1.01223 1.06205 1.08192 1.09772 1.17275 1.19456 1.27799 1.33870 1.39512 1.54141
+ 1.57547 2.00450 2.11377 2.54625 3.39944 4.32908 4.34837 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56202 12.57037 12.58839 12.59443 12.59814 14.88134
+ == 36-th k-point (0.35005,-0.08662,0.00000) occupation: 13==
+ -2.61798 -1.62091 -1.61754 -1.61283 -0.76955 -0.74384 -0.44625 -0.39846 -0.39770 -0.36223
+ -0.31312 -0.29230 -0.27310 -0.13835 -0.11997 -0.09882 -0.04903 0.12133 0.14733 0.16999
+ 0.22695 0.22941 0.27382 0.30350 0.31550 0.33088 0.38610 0.41412 0.44353 0.51218
+ 0.66243 0.68906 0.73432 0.76159 0.86124 0.89277 0.90934 0.94304 0.96506 0.98985
+ 1.01130 1.03005 1.06427 1.12871 1.16645 1.18091 1.27398 1.36326 1.42200 1.50521
+ 1.56862 1.95734 2.17923 2.73111 3.41503 4.28084 4.28911 5.26429 5.26528 5.27275
+ 5.27419 5.27996 5.28574 12.56896 12.57593 12.58866 12.59546 12.60155 14.85296
+ == 37-th k-point (0.35005,0.08662,0.00000) occupation: 13==
+ -2.61798 -1.62091 -1.61754 -1.61283 -0.76955 -0.74384 -0.44625 -0.39846 -0.39770 -0.36224
+ -0.31312 -0.29230 -0.27310 -0.13835 -0.11997 -0.09882 -0.04903 0.12133 0.14733 0.16999
+ 0.22695 0.22941 0.27382 0.30350 0.31550 0.33088 0.38610 0.41412 0.44353 0.51218
+ 0.66243 0.68906 0.73431 0.76159 0.86124 0.89277 0.90934 0.94304 0.96506 0.98985
+ 1.01130 1.03006 1.06427 1.12871 1.16645 1.18091 1.27398 1.36326 1.42200 1.50521
+ 1.56862 1.95734 2.17923 2.73111 3.41503 4.28084 4.28911 5.26430 5.26528 5.27275
+ 5.27419 5.27996 5.28574 12.56896 12.57593 12.58866 12.59546 12.60155 14.85296
+ == 38-th k-point (0.35005,0.25985,0.00000) occupation: 13==
+ -2.61766 -1.62422 -1.61692 -1.61321 -0.75509 -0.73845 -0.45986 -0.41808 -0.40091 -0.36193
+ -0.30922 -0.29745 -0.27437 -0.13118 -0.11947 -0.07638 -0.04671 0.09087 0.12270 0.13674
+ 0.22939 0.24690 0.26668 0.31161 0.34149 0.39013 0.41051 0.43334 0.44851 0.52184
+ 0.67227 0.67913 0.70832 0.75375 0.87379 0.90370 0.90809 0.93704 0.95363 1.00370
+ 1.01223 1.06205 1.08193 1.09772 1.17275 1.19456 1.27799 1.33870 1.39512 1.54141
+ 1.57547 2.00449 2.11377 2.54625 3.39944 4.32908 4.34837 5.25931 5.26332 5.26841
+ 5.27382 5.27665 5.28421 12.56202 12.57037 12.58839 12.59443 12.59814 14.88134
+ == 39-th k-point (0.35005,0.43308,0.00000) occupation: 13==
+ -2.61727 -1.62518 -1.61693 -1.61617 -0.73561 -0.73018 -0.45594 -0.44559 -0.39769 -0.37083
+ -0.34612 -0.31492 -0.25408 -0.13350 -0.09860 -0.08349 -0.03216 0.07072 0.14320 0.18806
+ 0.19727 0.23605 0.26161 0.33632 0.34262 0.36092 0.40242 0.46226 0.53914 0.60186
+ 0.61020 0.63175 0.65948 0.75225 0.82954 0.87755 0.91018 0.91802 0.98197 0.99828
+ 1.00390 1.04984 1.08258 1.17199 1.20505 1.20781 1.27188 1.35690 1.42718 1.48282
+ 1.54874 2.31925 2.42280 2.50306 3.17257 4.36907 4.40942 5.25703 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55264 12.56694 12.58610 12.59089 12.59910 14.93129
+ == 40-th k-point (0.35005,0.60631,0.00000) occupation: 13==
+ -2.61709 -1.62281 -1.62139 -1.61584 -0.72649 -0.72576 -0.46242 -0.43060 -0.40457 -0.38714
+ -0.35767 -0.33175 -0.23603 -0.15419 -0.09355 -0.07441 -0.01671 0.07698 0.09911 0.21288
+ 0.23154 0.26587 0.30587 0.31420 0.31716 0.35729 0.36557 0.50758 0.55786 0.57660
+ 0.57666 0.58031 0.74118 0.74810 0.78781 0.85667 0.90515 0.92897 0.97245 0.99332
+ 1.00346 1.07440 1.11926 1.12477 1.16635 1.27470 1.32001 1.33663 1.45323 1.51220
+ 1.52417 2.40723 2.66520 2.74631 2.90682 4.38214 4.44992 5.26082 5.26197 5.26281
+ 5.26587 5.26967 5.27574 12.54758 12.56522 12.58108 12.59689 12.59973 14.93022
+ == 41-th k-point (0.35005,0.77954,0.00000) occupation: 13==
+ -2.61727 -1.62517 -1.61693 -1.61617 -0.73561 -0.73019 -0.45594 -0.44559 -0.39769 -0.37083
+ -0.34612 -0.31492 -0.25408 -0.13350 -0.09860 -0.08349 -0.03216 0.07072 0.14321 0.18806
+ 0.19727 0.23605 0.26161 0.33632 0.34262 0.36092 0.40242 0.46226 0.53914 0.60186
+ 0.61020 0.63175 0.65948 0.75225 0.82954 0.87754 0.91018 0.91802 0.98197 0.99828
+ 1.00390 1.04984 1.08258 1.17199 1.20505 1.20781 1.27188 1.35690 1.42718 1.48282
+ 1.54874 2.31925 2.42280 2.50306 3.17257 4.36907 4.40942 5.25703 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55264 12.56694 12.58610 12.59089 12.59910 14.93129
+ == 42-th k-point (0.50008,-0.17323,0.00000) occupation: 13==
+ -2.61737 -1.62629 -1.61636 -1.61452 -0.74070 -0.73289 -0.46813 -0.43518 -0.40382 -0.36991
+ -0.31486 -0.30640 -0.26090 -0.12815 -0.10853 -0.06701 -0.04445 0.05797 0.13435 0.14012
+ 0.21912 0.22765 0.25005 0.32791 0.37403 0.40734 0.42882 0.44174 0.50743 0.57051
+ 0.64056 0.64404 0.66516 0.76187 0.84829 0.87786 0.92029 0.92386 0.98264 1.00237
+ 1.00641 1.07524 1.08290 1.12572 1.20829 1.22275 1.26620 1.34472 1.40810 1.53025
+ 1.56712 2.13224 2.14200 2.43220 3.30933 4.37423 4.40619 5.25592 5.26017 5.26733
+ 5.27242 5.27498 5.28053 12.55556 12.56545 12.58824 12.58998 12.59789 14.91224
+ == 43-th k-point (0.50008,-0.00000,0.00000) occupation: 13==
+ -2.61740 -1.62400 -1.61656 -1.61643 -0.74263 -0.73288 -0.45105 -0.43567 -0.38921 -0.37527
+ -0.35151 -0.30484 -0.26201 -0.13250 -0.10732 -0.09225 -0.03093 0.10016 0.13878 0.19476
+ 0.20866 0.24341 0.27003 0.30249 0.31763 0.33774 0.39918 0.45700 0.51344 0.59448
+ 0.63685 0.64941 0.66790 0.74377 0.82955 0.87158 0.90399 0.94973 0.96944 0.99845
+ 1.00097 1.03020 1.08171 1.15581 1.19574 1.20720 1.24287 1.37095 1.39853 1.47366
+ 1.54932 2.26052 2.47498 2.61301 3.18257 4.34150 4.36858 5.25869 5.26292 5.26973
+ 5.27081 5.27424 5.27521 12.55594 12.57006 12.58800 12.59057 12.60077 14.93038
+ == 44-th k-point (0.50008,0.17323,0.00000) occupation: 13==
+ -2.61737 -1.62629 -1.61636 -1.61452 -0.74070 -0.73289 -0.46813 -0.43518 -0.40382 -0.36991
+ -0.31486 -0.30640 -0.26090 -0.12814 -0.10853 -0.06701 -0.04445 0.05797 0.13436 0.14012
+ 0.21912 0.22766 0.25005 0.32791 0.37403 0.40734 0.42882 0.44174 0.50743 0.57051
+ 0.64056 0.64405 0.66516 0.76187 0.84829 0.87787 0.92029 0.92386 0.98264 1.00237
+ 1.00641 1.07524 1.08290 1.12572 1.20829 1.22275 1.26620 1.34472 1.40810 1.53025
+ 1.56712 2.13224 2.14200 2.43220 3.30933 4.37423 4.40619 5.25592 5.26017 5.26733
+ 5.27242 5.27498 5.28053 12.55556 12.56545 12.58824 12.58998 12.59789 14.91224
+ == 45-th k-point (0.50008,0.34646,0.00000) occupation: 13==
+ -2.61731 -1.62744 -1.61624 -1.61403 -0.73727 -0.73195 -0.47631 -0.43745 -0.40827 -0.36952
+ -0.31920 -0.28734 -0.26064 -0.12655 -0.10536 -0.05673 -0.04597 0.03737 0.11918 0.12528
+ 0.22321 0.22863 0.24306 0.33276 0.38768 0.43484 0.44516 0.48187 0.50496 0.55715
+ 0.61984 0.63977 0.66555 0.76475 0.84657 0.85360 0.92604 0.93357 0.98955 1.02034
+ 1.02288 1.07129 1.10397 1.11210 1.21378 1.23244 1.27168 1.34741 1.43131 1.54995
+ 1.57658 1.98908 2.08601 2.35177 3.32867 4.39779 4.43201 5.25440 5.25824 5.26673
+ 5.27269 5.27459 5.28220 12.55427 12.56194 12.58749 12.59000 12.59758 14.90784
+ == 46-th k-point (0.50008,0.51970,0.00000) occupation: 13==
+ -2.61727 -1.62518 -1.61692 -1.61617 -0.73560 -0.73018 -0.45594 -0.44561 -0.39769 -0.37084
+ -0.34610 -0.31491 -0.25413 -0.13346 -0.09857 -0.08348 -0.03216 0.07064 0.14311 0.18813
+ 0.19737 0.23596 0.26167 0.33632 0.34273 0.36107 0.40242 0.46227 0.53901 0.60205
+ 0.61016 0.63178 0.65915 0.75225 0.82971 0.87762 0.91021 0.91807 0.98206 0.99818
+ 1.00394 1.04989 1.08251 1.17189 1.20506 1.20785 1.27181 1.35709 1.42730 1.48285
+ 1.54863 2.31964 2.42267 2.50269 3.17248 4.36909 4.40942 5.25702 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55263 12.56695 12.58610 12.59090 12.59911 14.93130
+ == 47-th k-point (0.50008,0.69293,0.00000) occupation: 13==
+ -2.61727 -1.62518 -1.61692 -1.61617 -0.73560 -0.73018 -0.45594 -0.44561 -0.39769 -0.37084
+ -0.34610 -0.31491 -0.25413 -0.13346 -0.09857 -0.08348 -0.03216 0.07064 0.14311 0.18813
+ 0.19737 0.23596 0.26167 0.33632 0.34273 0.36107 0.40242 0.46227 0.53901 0.60205
+ 0.61016 0.63178 0.65915 0.75225 0.82971 0.87762 0.91021 0.91807 0.98206 0.99818
+ 1.00394 1.04989 1.08251 1.17189 1.20506 1.20785 1.27181 1.35709 1.42730 1.48285
+ 1.54864 2.31964 2.42267 2.50269 3.17248 4.36909 4.40942 5.25702 5.26117 5.26812
+ 5.26935 5.27435 5.27541 12.55263 12.56695 12.58610 12.59090 12.59911 14.93130
+ == 48-th k-point (0.50008,0.86616,0.00000) occupation: 13==
+ -2.61731 -1.62744 -1.61624 -1.61403 -0.73727 -0.73195 -0.47630 -0.43744 -0.40827 -0.36952
+ -0.31920 -0.28734 -0.26064 -0.12656 -0.10536 -0.05673 -0.04597 0.03737 0.11918 0.12528
+ 0.22321 0.22863 0.24306 0.33276 0.38768 0.43484 0.44516 0.48187 0.50496 0.55715
+ 0.61984 0.63977 0.66555 0.76475 0.84657 0.85360 0.92604 0.93357 0.98955 1.02034
+ 1.02288 1.07129 1.10397 1.11210 1.21378 1.23244 1.27168 1.34741 1.43130 1.54995
+ 1.57659 1.98909 2.08602 2.35177 3.32867 4.39779 4.43201 5.25440 5.25824 5.26673
+ 5.27269 5.27459 5.28220 12.55427 12.56194 12.58749 12.59000 12.59758 14.90784
+ ---------------------------------------------------------------------------
+ VBM is at 40-th k-point with -6.42263 eV
+ CBM is at 40-th k-point with -4.19576 eV
+ Band gap is 2.22687 eV
+
+
+           Ground-State Mulliken Net Atomic Charges
+
+      Atom                 Charge (a.u.)          Spin (a.u.)
+   --------------------------------------------------------
+      1 Mo               (-0.090596,0.000000)    (0.000000,0.000000)
+      2  S                (0.045305,0.000000)    (0.000000,0.000000)
+      3  S               (0.045291,-0.000000)    (0.000000,0.000000)
+   --------------------------------------------------------
+  Sum of atomic charges =      (0.000000,-0.000000)
+  Sum of spin   charges =       (0.000000,0.000000)
+
+
+           Band-Resolved Mulliken Populations
+
+
+           Mulliken Population of Band 7 (HOMO-5)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      0.807575
+      2  S                       0.596254
+      3  S                       0.596171
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 8 (HOMO-4)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      0.755522
+      2  S                       0.622215
+      3  S                       0.622262
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 9 (HOMO-3)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      0.815059
+      2  S                       0.592403
+      3  S                       0.592537
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 10 (HOMO-2)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      0.638991
+      2  S                       0.680618
+      3  S                       0.680391
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 11 (HOMO-1)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      0.392409
+      2  S                       0.803788
+      3  S                       0.803803
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 12 (HOMO)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.403905
+      2  S                       0.297960
+      3  S                       0.298135
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 13 (LUMO)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.327969
+      2  S                       0.336178
+      3  S                       0.335853
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 14 (LUMO+1)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.349992
+      2  S                       0.324924
+      3  S                       0.325084
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 15 (LUMO+2)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.144284
+      2  S                       0.427862
+      3  S                       0.427855
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 16 (LUMO+3)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.024338
+      2  S                       0.487738
+      3  S                       0.487924
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+           Mulliken Population of Band 17 (LUMO+4)
+
+      Atom                 Population
+   --------------------------------------------------------
+      1  Mo                      1.730536
+      2  S                       0.134733
+      3  S                       0.134731
+   --------------------------------------------------------
+  Sum of band populations =             2.000000
+
+
+Computing Density of States via tetrahedron method
+DOS saving to /scratch/MoS2_sp_53814501/DOS.dat
+E_fermi = (CMB + VBM) /2
+E_fermi, -5.31 eV
+DOS window (eV): [ E_fermi - 30.00 eV, E_fermi + 30.00 eV]
+too many bands specified -- reducing to maximum allowable
+DOS nbands, 10
+
+ Total job time:  586.62 s.
+ Mon Oct 19 06:55:51 2026
+
+
+        *************************************************************
+        *                                                           *
+        *  Thank you very much for using QCPBC. Have a nice day.    *
+        *                                                           *
+        *************************************************************
+
+CLEAN UP
+Copying the scratch files from /scratch/MoS2_sp_53814501 to /n/netscratch/joonholee_lab/Lab/pjrobinson/MoS2_sp_53814501
+symbolically linking the persistant scratch to latest_scratch
+Mon Oct 19 06:55:52 EDT 2026
+SCRATCH STORAGE
+########
+/n/netscratch/joonholee_lab/Lab/pjrobinson/MoS2_sp_53814501
+Finished copying the scratch files - Mon Oct 19 06:55:52 EDT 2026
+Current time Mon Oct 19 06:55:52 EDT 2026

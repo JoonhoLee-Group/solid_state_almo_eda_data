@@ -1,0 +1,52 @@
+{
+    "CCDC_1101021": {
+        "CLS_ELEC"       :-539.9522,
+        "MOD_PAULI"      :696.2698,
+        "CLS_DISP"       :-337.6497,
+        "ORTHO_ELEC"     :-1095.4074,
+        "ORTHO_PAULI"    :1426.8325,
+        "DISP"           :-512.7572,
+        "FROZEN"         :-182.3597,
+        "POLARIZATION"   :-148.5579,
+        "CHARGE TRANSFER":-220.5164,
+        "TOTAL"          :-551.4341
+    },
+    "CCDC_1541529": {
+        "CLS_ELEC"       :-1049.8635,
+        "MOD_PAULI"      :1374.0452,
+        "CLS_DISP"       :-580.7222,
+        "ORTHO_ELEC"     :-2117.3628,
+        "ORTHO_PAULI"    :2764.1835,
+        "DISP"           :-903.3613,
+        "FROZEN"         :null,
+        "POLARIZATION"   :-297.9775,
+        "CHARGE TRANSFER":-502.6570,
+        "TOTAL"          :-1057.1752,
+        "BSSE"           : 48.5023,
+        "ABSSE"          : 1.9090
+    },
+    "CCDC_1821703": {
+        "CLS_ELEC"       :-477.7288,
+        "MOD_PAULI"      :622.8614,
+        "CLS_DISP"       :-408.8815,
+        "ORTHO_ELEC"     :-977.2248,
+        "ORTHO_PAULI"    :1246.6043,
+        "DISP"           :-533.1284,
+        "FROZEN"         :-264.7302,
+        "POLARIZATION"   :-112.0292,
+        "CHARGE TRANSFER":-169.2310,
+        "TOTAL"          :-545.9904
+    },
+    "CCDC_1877787": {
+        "CLS_ELEC"       :-513.6771,
+        "MOD_PAULI"      :671.5710,
+        "CLS_DISP"       :-387.2535,
+        "ORTHO_ELEC"     :-1045.7412,
+        "ORTHO_PAULI"    :1393.9822,
+        "DISP"           :-577.6006,
+        "FROZEN"         :-230.4825,
+        "POLARIZATION"   :-145.5991,
+        "CHARGE TRANSFER":-212.1054,
+        "TOTAL"          :-588.1869
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "CCDC_1101021": {
+        "ELEC"           :-302.0332,
+        "PAULI"          :361.6000,
+        "DISP"           :-26.0174,
+        "CLS_ELEC"       :-174.4289,
+        "MOD_PAULI"      :236.9602,
+        "CLS_DISP"       :-28.9820,
+        "POLARIZATION"   :-57.9310,
+        "CHARGE TRANSFER":-81.6399,
+        "TOTAL"          :-106.0215,
+        "BSSE_CP_OFF"    :-104.6208589994,
+        "BSSE_CP_ON"     :-101.7901129840
+    },
+    "CCDC_1541529": {
+        "ELEC"           :-309.0341,
+        "PAULI"          : 380.5652,
+        "DISP"           : -26.8343,
+        "CLS_ELEC"       :-178.0918,
+        "MOD_PAULI"      : 252.5904,
+        "CLS_DISP"       :-29.8018,
+        "POLARIZATION"   :-60.9286,
+        "CHARGE TRANSFER":-86.7317,
+        "TOTAL"          :-102.9634,
+        "BSSE_CP_OFF"    :-101.6093513629,
+        "BSSE_CP_ON"     :-98.5354939554
+    },
+    "CCDC_1821703": {
+        "ELEC"           :-229.3973,
+        "PAULI"          : 258.1081,
+        "DISP"           : -27.8557,
+        "CLS_ELEC"       :-136.1797,
+        "MOD_PAULI"      :167.8748,
+        "CLS_DISP"       :-30.8400,
+        "POLARIZATION"   :-40.9443,
+        "CHARGE TRANSFER":-55.5356,
+        "TOTAL"          :-95.6248,
+        "BSSE_CP_OFF"    :-93.9516412467,
+        "BSSE_CP_ON"     :-91.0839775099
+    },
+    "CCDC_1877787": {
+        "ELEC"           :-253.2167,
+        "PAULI"          : 292.8092,
+        "DISP"           : -24.8353,
+        "CLS_ELEC"       :-151.0962,
+        "MOD_PAULI"      :193.2537,
+        "CLS_DISP"       :-27.4004,
+        "POLARIZATION"   :-47.3386,
+        "CHARGE TRANSFER":-65.5482,
+        "TOTAL"          :-98.1297,
+        "BSSE_CP_OFF"    :-96.9760659253,
+        "BSSE_CP_ON"     :-94.0287766643
+    }
+}

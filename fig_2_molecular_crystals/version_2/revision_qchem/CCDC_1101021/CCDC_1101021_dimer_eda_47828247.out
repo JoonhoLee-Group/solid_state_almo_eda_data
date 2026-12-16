@@ -1,0 +1,2076 @@
+                  Welcome to Q-Chem
+     A Quantum Leap Into The Future Of Chemistry
+
+
+ Q-Chem 6.4 (devel), Q-Chem, Inc., Pleasanton, CA (2025)
+
+ E. Epifanovsky,  A. T. B. Gilbert,  Xintian Feng,  Joonho Lee,  Yuezhi Mao,  
+ N. Mardirossian,  P. Pokhilko,  A. White,  M. Wormit,  M. P. Coons,  
+ A. L. Dempwolff,  Zhengting Gan,  D. Hait,  P. R. Horn,  L. D. Jacobson,  
+ I. Kaliman,  J. Kussmann,  A. W. Lange,  Ka Un Lao,  D. S. Levine,  Jie Liu,  
+ S. C. McKenzie,  A. F. Morrison,  K. D. Nanda,  F. Plasser,  D. R. Rehn,  
+ M. L. Vidal,  Zhi-Qiang You,  Ying Zhu,  Huseyin Aksu,  B. Alam,  
+ B. Albrecht,  A. Aldossary,  E. Alguire,  J. H. Andersen,  
+ J. E. Arias-Martinez,  V. Athavale,  F. Ballesteros,  D. Barton,  K. Begam,  
+ A. Behn,  N. Bellonzi,  Y. A. Bernard,  E. J. Berquist,  H. Burton,  
+ S. Camps,  A. Carreras,  K. Carter-Fenk,  Mathew Chow,  Jeng-Da Chai,  
+ Arnab Chakraborty,  Romit Chakraborty,  Chandrima Chakravarty,  Junhan Chen,  
+ A. D. Chien,  K. D. Closser,  V. Cofer-Shabica,  L. Cunha,  S. Dasgupta,  
+ Jia Deng,  Joseph Dickinson,  M. de Wergifosse,  M. Diedenhofen,  
+ L. B. Dittmer,  Hainam Do,  Wenjie Dou,  S. Ehlert,  Po-Tung Fang,  
+ Anthuan Ferino-Pérez,  S. Fatehi,  Qingguo Feng,  Jonathan Fetherolf,  
+ T. Friedhoff,  Thomas Froitzheim,  Sarai Folkestad,  B. Ganoe,  J. Gayvert,  
+ Qinghui Ge,  G. Gidofalvi,  M. Gimferrer,  G. Giudetti,  M. Goldey,  
+ Montgomery Gray,  J. Gomes,  C. Gonzalez-Espinoza,  S. Gulania,  A. Gunina,  
+ J. A. Gyamfi,  M. W. D. Hanson-Heine,  P. H. P. Harbach,  A. W. Hauser,  
+ M. F. Herbst,  M. Hernandez Vera,  M. Hodecker,  Z. C. Holden,  S. Houck,  
+ Xunkun Huang,  Kerwin Hui,  B. C. Huynh,  K. Ikeda,  M. Ivanov,  
+ Nayanthara K. Jayadev,  Hyunjun Ji,  Zuxin Jin,  Hanjie Jiang,  
+ Subrata Jana,  B. Kaduk,  S. Kaehler,  Richard Kang,  K. Khistyaev,  
+ Jaehoon Kim,  Yongbin Kim,  P. Klunzinger,  Z. Koczor-Benda,  
+ Joong Hoon Koh,  Elena Kolodzeiski,  D. Kosenkov,  Saikiran Kotaru,  
+ L. Koulias,  T. Kowalczyk,  C. M. Krauter,  K. Kue,  A. Kunitsa,  T. Kus,  
+ A. Landau,  C. W. Lander,  K. V. Lawler,  D. Lefrancois,  S. Lehtola,  
+ Rain Li,  Shaozhi Li,  Tao E. Li,  Yi-Pei Li,  Jiashu Liang,  M. Liebenthal,  
+ Hung-Hsuan Lin,  You-Sheng Lin,  Fenglai Liu,  Kuan-Yu Liu,  Xiao Liu,  
+ M. Loipersberger,  A. Luenser,  C. Malbon,  Aniket Mandal,  Manisha,  
+ A. Manjanath,  P. Manohar,  E. Mansoor,  S. F. Manzer,  Shan-Ping Mao,  
+ A. V. Marenich,  T. Markovich,  S. Mason,  F. Matz,  S. A. Maurer,  
+ Samuel May,  Alexandra McIsaac,  P. F. McLaughlin,  M. F. S. J. Menger,  
+ J.-M. Mewes,  S. A. Mewes,  R. E. Moorby,  P. Morgante,  
+ Mohammad Mostafanejad,  Madhubani Mukherjee,  J. W. Mullinax,  Quyen Nguyen,  
+ Avik Kumar Ojha,  K. J. Oosterbaan,  Eno Paenurk,  Xiaoliang Pan,  G. Paran,  
+ V. Parravicini,  R. L. Patterson,  Alexander C. Paul,  Suranjan K. Paul,  
+ F. Pavosevic,  Zheng Pei,  P. Pokhilko,  S. Prager,  E. I. Proynov,  
+ E. Ramos,  B. Rana,  A. E. Rask,  A. Rettig,  R. M. Richard,  F. Rob,  
+ E. Rossomme,  S. Roy,  T. Scheele,  M. Scheurer,  M. Schneider,  
+ P. E. Schneider,  Tim K. Schramm,  N. Sergueev,  S. M. Sharada,  
+ Hengyuan Shen,  W. Skomorowski,  D. W. Small,  C. J. Stein,  
+ Alistair J. Sterling,  Yingli Su,  Yu-Chuan Su,  E. J. Sundstrom,  
+ J. Talbot,  J. A. Tan,  Zhen Tao,  Hung-Hsuan Teh,  J. Thirman,  C. Titeca,  
+ N. Tkachenko,  Hung-Yi Tsai,  T. Tsuchimochi,  N. M. Tubman,  C. Utku,  
+ S. P. Veccham,  O. Vydrov,  Z. Wang,  Markus G. S. Weiss,  Rahel Weiss,  
+ J. Wenzel,  Jonathan Wong,  J. Witte,  H. Wu,  Yanze Wu,  A. Yamada,  
+ Chou-Hsun Yang,  Kun Yao,  S. Yeganeh,  S. R. Yost,  Qi Yu,  A. Zech,  
+ F. Zeller,  Chongxiao Zhao,  T. Zhao,  Igor Ying Zhang,  Xing Zhang,  
+ Yu Zhang,  Zeyi Zhang,  D. Zuev,  A. Aspuru-Guzik,  A. T. Bell,  
+ N. A. Besley,  K. B. Bravaya,  B. R. Brooks,  D. Casanova,  Jeng-Da Chai,  
+ Hsing-Ta Chen,  S. Coriani,  C. J. Cramer,  A. E. DePrince, III,  
+ R. A. DiStasio Jr.,  A. Dreuw,  B. D. Dunietz,  T. R. Furlani,  
+ W. A. Goddard III,  S. Grimme,  S. Hammes-Schiffer,  T. Head-Gordon,  
+ W. J. Hehre,  Chao-Ping Hsu,  T.-C. Jagau,  Yousung Jung,  A. Klamt,  
+ Jing Kong,  D. S. Lambrecht,  Xiangyuan Li,  WanZhen Liang,  N. J. Mayhall,  
+ C. W. McCurdy,  J. B. Neaton,  T. Neudecker,  C. Ochsenfeld,  
+ J. A. Parkhill,  R. Peverati,  V. A. Rassolov,  Haisheng Ren,  Yihan Shao,  
+ L. V. Slipchenko,  R. P. Steele,  J. E. Subotnik,  A. J. W. Thom,  
+ A. Tkatchenko,  D. G. Truhlar,  T. Van Voorhis,  Fan Wang,  
+ T. A. Wesolowski,  K. B. Whaley,  H. L. Woodcock III,  P. M. Zimmerman,  
+ S. Faraji,  P. M. W. Gill,  M. Head-Gordon,  J. M. Herbert,  A. I. Krylov
+
+ Contributors to earlier versions of Q-Chem not listed above: 
+ R. D. Adamson,  B. Austin,  R. Baer,  J. Baker,  G. J. O. Beran,  
+ K. Brandhorst,  S. T. Brown,  E. F. C. Byrd,  Arup K. Chakraborty,  
+ G. K. L. Chan,  Chun-Min Chang,  Yunqing Chen,  C.-L. Cheng,  
+ Siu Hung Chien,  D. M. Chipman,  D. L. Crittenden,  H. Dachsel,  
+ R. J. Doerksen,  A. D. Dutoi,  R. G. Edgar,  J. Fosso-Tande,  
+ L. Fusti-Molnar,  D. Ghosh,  A. Ghysels,  A. Golubeva-Zadorozhnaya,  
+ J. Gonthier,  M. S. Gordon,  S. R. Gwaltney,  G. Hawkins,  J. E. Herr,  
+ A. Heyden,  S. Hirata,  E. G. Hohenstein,  G. Kedziora,  F. J. Keil,  
+ C. Kelley,  Jihan Kim,  R. A. King,  R. Z. Khaliullin,  P. P. Korambath,  
+ W. Kurlancheek,  A. Laurent,  A. M. Lee,  M. S. Lee,  S. V. Levchenko,  
+ Ching Yeh Lin,  D. Liotard,  E. Livshits,  R. C. Lochan,  I. Lotan,  
+ L. A. Martinez-Martinez,  P. E. Maslen,  N. Nair,  D. P. O'Neill,  
+ D. Neuhauser,  E. Neuscamman,  C. M. Oana,  R. Olivares-Amaya,  R. Olson,  
+ T. M. Perrine,  B. Peters,  P. A. Pieniazek,  A. Prociuk,  Y. M. Rhee,  
+ J. Ritchie,  M. A. Rohrdanz,  E. Rosta,  N. J. Russ,  H. F. Schaefer III,  
+ M. W. Schmidt,  N. E. Schultz,  S. Sharma,  N. Shenvi,  C. D. Sherrill,  
+ A. C. Simmonett,  A. Sodt,  T. Stein,  D. Stuck,  K. S. Thanthiriwatte,  
+ V. Vanovschi,  L. Vogt,  Tao Wang,  A. Warshel,  M. A. Watson,  
+ C. F. Williams,  Q. Wu,  X. Xu,  Jun Yang,  W. Zhang,  Yan Zhao
+
+   Please cite Q-Chem as follows:
+  "Software for the frontiers of quantum chemistry:
+   An overview of developments in the Q-Chem 5 package"
+   J. Chem. Phys. 155, 084801 (2021)
+   https://doi.org/10.1063/5.0055522 (open access)
+
+ Q-Chem 6.4.0 for Intel X86 EM64T Linux
+
+ Parts of Q-Chem use Armadillo 12.8.2 (Cortisol Injector).
+ http://arma.sourceforge.net/
+
+ Q-Chem begins on Tue Sep 22 18:59:27 2026  
+
+ Host: holy8a24308.rc.fas.harvard.edu
+0
+
+ Scratch files written to /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//
+ Executable: /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/exe/qcprog.exe
+ Number of threads = 32
+ Processing $rem in /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/config/preferences:
+ Processing $rem in /n/home07/pjrobinson/.qchemrc:
+
+ Checking the input file for inconsistencies... 	...done.
+
+--------------------------------------------------------------
+User input:
+--------------------------------------------------------------
+$molecule
+0 1
+--
+0 1
+ C    1.631663   -2.873045    0.771416
+ C    0.946373   -1.594623    0.443732
+ O   -0.046940   -1.216827    1.097883
+ O    4.551921   -1.421361    0.462029
+ H    0.202341   -3.263672    2.322721
+ C    1.083050   -3.645024    1.811609
+ C    2.767945   -3.385586    0.111498
+ O    1.439446   -0.905458   -0.569260
+ C    4.243699   -1.709563   -0.680574
+ C    1.636120   -4.863022    2.187881
+ C    3.316928   -4.612336    0.471340
+ O    3.363223   -2.730471   -0.970518
+ H    0.868559   -0.063236   -0.731919
+ C    4.729159   -1.055228   -1.930779
+ H    1.189108   -5.423702    3.006140
+ C    2.755874   -5.350499    1.512054
+ H    4.186630   -4.975504   -0.075976
+ H    3.873879   -0.617734   -2.462272
+ H    5.183392   -1.785287   -2.611864
+ H    5.447231   -0.272470   -1.673170
+ H    3.190832   -6.311969    1.781684
+--
+0 1
+ C   -4.243699    1.709563    0.680575
+ C   -4.729159    1.055228    1.930779
+ O   -1.439446    0.905458    0.569261
+ O   -3.363223    2.730471    0.970518
+ H   -5.447231    0.272470    1.673170
+ H   -3.873878    0.617734    2.462272
+ H   -5.183392    1.785288    2.611864
+ H   -0.868559    0.063236    0.731919
+ O   -4.551921    1.421361   -0.462029
+ C   -0.946373    1.594623   -0.443732
+ C   -2.767945    3.385586   -0.111499
+ O    0.046940    1.216827   -1.097883
+ C   -1.631663    2.873045   -0.771416
+ C   -3.316928    4.612336   -0.471340
+ C   -1.083049    3.645024   -1.811609
+ C   -2.755874    5.350499   -1.512055
+ H   -4.186630    4.975504    0.075976
+ H   -0.202341    3.263672   -2.322721
+ C   -1.636120    4.863022   -2.187881
+ H   -3.190832    6.311969   -1.781685
+ H   -1.189109    5.423701   -3.006140
+$end
+
+$rem
+   JOBTYPE          EDA
+   EDA_BSSE         FALSE ! D4 breaks with ghost atoms
+   EDA_CLS_DISP     TRUE 
+   DISP_FREE_X      REVPBE
+   DISP_FREE_C      PBE
+   SCFMI_MODE       0
+   CHILD_MP         FALSE
+   SCF_GUESS        FRAGMO
+   INPUT_BOHR       FALSE
+   METHOD           B97MV-D4
+   BASIS            def2-TZVP
+   FRGM_METHOD      STOLL
+   MEM_TOTAL        10000
+! source: doi:10.1002/jcc.26411
+! B97MV-D4: s6 = 1.0000, s8 = 0.6633, a1 = 0.4288,  a2 = 3.9935
+   DFT_D4_S6 100000000
+   DFT_D4_S8  66330000
+   DFT_D4_S9 100000000
+   DFT_D4_A1  42880000
+   DFT_D4_A2 399350000
+$end
+
+--------------------------------------------------------------
+ ATTENTION: Requested functional is not supported in DFT-D4.
+ Make sure to provide the necessary damping parameters
+ ----------------------------------------------------------------
+ s6  =   1.00000
+ s8  =   0.66330
+ s9  =   1.00000
+ a1  =   0.42880
+ a2  =   3.99350
+ alp =   16.00000
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D4(BJ) with  parameters:
+ -D4 energy including 3-body term = -0.0757533937 hartrees
+ Atom  34: (  3.2685549179,  0.9087342320, -0.0504511149)
+         ->(  3.2685548736,  0.9087342657, -0.0504511481)
+ Atom  31: (  1.8431303594,  0.4880706326,  0.0002338081)
+         ->(  1.8431303152,  0.4880706662,  0.0002337749)
+ Atom  33: (  0.9487572699,  1.2997434932,  0.3142370055)
+         ->(  0.9487572257,  1.2997435268,  0.3142369724)
+ Atom  30: (  4.1660622831, -1.8431254501,  1.4834205725)
+         ->(  4.1660622388, -1.8431254165,  1.4834205393)
+ Atom  39: (  2.7147411131,  2.9150508290,  0.4692430415)
+         ->(  2.7147410689,  2.9150508627,  0.4692430083)
+ Atom  36: (  3.5473994260,  2.2597224248,  0.2252425868)
+         ->(  3.5474000606,  2.2597218336,  0.2252429391)
+ Atom  32: (  4.3577711218,  0.0734830502, -0.3749338273)
+         ->(  4.3577709928,  0.0734824955, -0.3749346646)
+ Atom  24: (  1.5892865437, -0.7697072138, -0.3124679736)
+         ->(  1.5892865843, -0.7697065918, -0.3124672026)
+ Atom  22: (  4.0700556592, -2.1748470915,  0.3153672453)
+         ->(  4.0700556998, -2.1748464695,  0.3153680163)
+ Atom  40: (  4.8431167741,  2.7605829067,  0.1899919471)
+         ->(  4.8431167299,  2.7605829404,  0.1899919139)
+ Atom  35: (  5.6557020466,  0.5717227646, -0.4289332980)
+         ->(  5.6557020024,  0.5717227982, -0.4289333311)
+ Atom  25: (  4.1922891945, -1.2712951169, -0.7191427187)
+         ->(  4.1922891503, -1.2712950833, -0.7191427519)
+ Atom  29: (  0.5736637358, -0.9409058177, -0.2823210200)
+         ->(  0.5736636916, -0.9409057840, -0.2823210532)
+ Atom  23: (  3.8163178621, -3.5495517990, -0.2067820072)
+         ->(  3.8163178178, -3.5495517654, -0.2067820404)
+ Atom  42: (  5.0179991356,  3.8090683386,  0.4219876897)
+         ->(  5.0179991418,  3.8090695103,  0.4219868186)
+ Atom  37: (  5.9014826171,  1.9134368274, -0.1423164793)
+         ->(  5.9014824880,  1.9134362727, -0.1423173166)
+ Atom  38: (  6.4645544641, -0.1073604713, -0.6980635522)
+         ->(  6.4645544199, -0.1073604377, -0.6980635854)
+ Atom  27: (  2.8715072219, -3.5523247566, -0.7659926675)
+         ->(  2.8715078565, -3.5523253479, -0.7659923151)
+ Atom  28: (  4.5993491806, -3.8594236335, -0.9096571021)
+         ->(  4.5993484071, -3.8594241131, -0.9096566828)
+ Atom  26: (  3.7547767075, -4.2484223086,  0.6313662955)
+         ->(  3.7547766633, -4.2484222749,  0.6313662623)
+ Atom  41: (  6.9208733170,  2.2937096828, -0.1927993038)
+         ->(  6.9208731879,  2.2937091281, -0.1928001411)
+ ----------------------------------------------------------------
+             Standard Nuclear Orientation (Angstroms)
+    I     Atom           X                Y                Z
+ ----------------------------------------------------------------
+    1      C      -3.2685548743    -0.9087342658     0.0504511481
+    2      C      -1.8431303155    -0.4880706663    -0.0002337749
+    3      O      -0.9487572258    -1.2997435270    -0.3142369724
+    4      O      -4.1660622396     1.8431254168    -1.4834205396
+    5      H      -2.7147410694    -2.9150508632    -0.4692430084
+    6      C      -3.5474000613    -2.2597218340    -0.2252429392
+    7      C      -4.3577709936    -0.0734824955     0.3749346647
+    8      O      -1.5892865846     0.7697065920     0.3124672026
+    9      C      -4.0700557006     2.1748464699    -0.3153680163
+   10      C      -4.8431167308    -2.7605829409    -0.1899919140
+   11      C      -5.6557020035    -0.5717227983     0.4289333312
+   12      O      -4.1922891511     1.2712950835     0.7191427520
+   13      H      -0.5736636917     0.9409057842     0.2823210533
+   14      C      -3.8163178186     3.5495517661     0.2067820405
+   15      H      -5.0179991428    -3.8090695111    -0.4219868187
+   16      C      -5.9014824892    -1.9134362731     0.1423173167
+   17      H      -6.4645544212     0.1073604377     0.6980635855
+   18      H      -2.8715078571     3.5523253485     0.7659923152
+   19      H      -4.5993484080     3.8594241139     0.9096566830
+   20      H      -3.7547766640     4.2484222758    -0.6313662624
+   21      H      -6.9208731892    -2.2937091286     0.1928001412
+   22      C       4.0700557006    -2.1748464699     0.3153680163
+   23      C       3.8163178186    -3.5495517661    -0.2067820405
+   24      O       1.5892865846    -0.7697065920    -0.3124672026
+   25      O       4.1922891511    -1.2712950835    -0.7191427520
+   26      H       3.7547766640    -4.2484222758     0.6313662624
+   27      H       2.8715078571    -3.5523253485    -0.7659923152
+   28      H       4.5993484080    -3.8594241139    -0.9096566830
+   29      H       0.5736636917    -0.9409057842    -0.2823210533
+   30      O       4.1660622396    -1.8431254168     1.4834205396
+   31      C       1.8431303155     0.4880706663     0.0002337749
+   32      C       4.3577709936     0.0734824955    -0.3749346647
+   33      O       0.9487572258     1.2997435270     0.3142369724
+   34      C       3.2685548743     0.9087342658    -0.0504511481
+   35      C       5.6557020035     0.5717227983    -0.4289333312
+   36      C       3.5474000613     2.2597218340     0.2252429392
+   37      C       5.9014824892     1.9134362731    -0.1423173167
+   38      H       6.4645544212    -0.1073604377    -0.6980635855
+   39      H       2.7147410694     2.9150508632     0.4692430084
+   40      C       4.8431167308     2.7605829409     0.1899919140
+   41      H       6.9208731892     2.2937091286    -0.1928001412
+   42      H       5.0179991428     3.8090695111     0.4219868187
+ ----------------------------------------------------------------
+ Molecular Point Group                 Ci    NOp =  2
+ Largest Abelian Subgroup              Ci    NOp =  2
+ Nuclear Repulsion Energy =        2228.78976642 hartrees
+ There are       94 alpha and       94 beta electrons
+ Requested basis set is def2-TZVP
+ There are 350 shells and 902 basis functions
+
+ Total QAlloc Memory Limit  10000 MB
+ Mega-Array Size       188 MB
+ MEM_STATIC part       192 MB
+
+ A cutoff of  1.0D-12 yielded  33397 shell pairs
+ There are    212629 function pairs (    272697 Cartesian)
+ Smallest overlap matrix eigenvalue = 7.85E-06
+
+ Scale SEOQF with 1.000000e-02/1.000000e-01/1.000000e-01
+
+ Standard Electronic Orientation quadrupole field applied
+ Nucleus-field energy     =     0.0000000533 hartrees
+
+ -----------------------------------------------------------------------
+  General SCF calculation program by
+  Eric Jon Sundstrom, Paul Horn, Yuezhi Mao, Dmitri Zuev, Alec White,
+  David Stuck, Shaama M.S., Shane Yost, Joonho Lee, David Small,
+  Daniel Levine, Susi Lehtola, Hugh Burton, Evgeny Epifanovsky,
+  Bang C. Huynh
+ -----------------------------------------------------------------------
+================================================================
+                 ALMO-EDA with the EDA2 driver                  
+================================================================
+ The second-generation ALMO-EDA (for DFT):                      
+ P. R. Horn, Y. Mao and M. Head-Gordon, PCCP, 18, 23067 (2016)  
+ Y. Mao et al. Annu. Rev. Phys. Chem. 72, 641 (2021)            
+ Decomposition of the frozen energy:                            
+ P. R. Horn, Y. Mao and M. Head-Gordon, JCP, 144, 114107 (2016) 
+================================================================
+ Using eda2 option set 2
+ Option set summary: Frozen orbital wavefunction, initial wavefunction decomposition, and traditional AO-based POL.
+--------------------------------
+Printing EDA Options
+--------------------------------
+eda_child_super_basis      0
+fragmo_guess_mode          0
+eda_uferf                  0
+child_mp                   0
+child_mp_orders            0
+cls_elec                   1
+cls_disp                   1
+scfmi_mode                 1
+scfmi_occs                 0
+scfmi_virts                0
+frz_relax                  0
+frz_relax_method           0
+dc_pen_start               0
+dc_pen_conv                0
+dc_pen_increment           0
+dc_pen_steps               0
+dc_pen_thresh_factor       0
+dc_pen_pre_newton_thresh   0
+frz_ortho_decomp           1
+frz_ortho_decomp_conv      6
+plot_mo_ortho_frz          0
+frgm_method                2
+scfmi_freeze_ss            0
+separate_rehyb             0
+plot_diff_den              0
+eda_nocv                   0
+eda_vct_relax              1
+disp_free_x                33
+disp_free_c                25
+eda_bsse                   0
+eda_pct_a                  1
+eda_covp                   0
+eda_pol_a                  0
+eda_vct_a                  0
+has_sol                    0
+print_level                1
+--------------------------------
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg1/
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg2/
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/Frg1.input
+ using default PutDataFrgm: nothing
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 0
+ Done Job For Fragment 0
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/Frg2.input
+ using default PutDataFrgm: nothing
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 1
+ Done Job For Fragment 1
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+Doing General SCFMI
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D4
+performing fock build before subrot guess so that all methods have access
+Printing subrot_rss_gen Method Specification:
+Occupied Subspace Method is 0
+Virtual Subspace Method is 0
+Energy of the unrelaxed supersystem initial determinant -1298.513216461517
+write pseudocanon occs and virts to disk
+write pseudocanon orbital energies to disk
+ ATTENTION: Requested functional is not supported in DFT-D4.
+ Make sure to provide the necessary damping parameters
+ ----------------------------------------------------------------
+ s6  =   1.00000
+ s8  =   0.66330
+ s9  =   1.00000
+ a1  =   0.42880
+ a2  =   3.99350
+ alp =   16.00000
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D4(BJ) with  parameters:
+ -D4 energy including 3-body term = -0.0353606650 hartrees
+ ATTENTION: Requested functional is not supported in DFT-D4.
+ Make sure to provide the necessary damping parameters
+ ----------------------------------------------------------------
+ s6  =   1.00000
+ s8  =   0.66330
+ s9  =   1.00000
+ a1  =   0.42880
+ a2  =   3.99350
+ alp =   16.00000
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D4(BJ) with  parameters:
+ -D4 energy including 3-body term = -0.0353606650 hartrees
+Tolerance of ortho_decomp_scf: 1.00e-06
+GDM subspace size: 20
+Beginning the Orthogonal Decomposition of the Initial Supersystem Wavefunction
+    1   -1298.3374872023      5.53e-02     ortho_decomp Preconditoned Steepest Descent
+    2   -1298.3622028263      1.11e-04     ortho_decomp BFGS Step
+    3   -1298.3622033054      1.35e-06     ortho_decomp BFGS Step
+    4   -1298.3622033055      1.39e-08     ortho_decomp 00000 Convergence criterion met
+ Exchange:  revPBE      Correlation:  PBE
+ Using SG-2 standard quadrature grid
+ Exchange:  revPBE      Correlation:  PBE
+ Using SG-2 standard quadrature grid
+ Exchange:  revPBE      Correlation:  PBE
+ Using SG-2 standard quadrature grid
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D4
+Doing General SCFMI
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D4
+performing fock build at end of subrot_r(subrot) constructor so that all methods have access
+<S^2> of initial wavefunction before polarization iterations 0.0000000000
+Beginning iterations for the determination of the polarized wavefunction
+Energy prior to optimization (guess energy) = -1298.513216461519
+Begin Timing: Total SCF Calculation
+begin iterations for algorithm: DIIS         
+the SCF tolerance is set to 1.00e-08
+    1   -1298.5132164615      2.24e-04     00000 
+    2   -1298.5274324292      2.11e-04     00000 
+    3   -1298.5295191057      1.92e-04     00000 
+    4   -1298.5351684757      2.28e-05     00000 
+    5   -1298.5351528560      2.49e-05     00000 
+    6   -1298.5352706807      6.64e-06     00000 
+    7   -1298.5352783494      3.70e-06     00000 
+    8   -1298.5352805150      1.36e-06     00000 
+    9   -1298.5352808390      6.73e-07     00000 
+   10   -1298.5352809251      2.89e-07     00000 
+   11   -1298.5352809419      7.07e-08     00000 
+   12   -1298.5352809427      3.33e-08     00000 
+   13   -1298.5352809429      2.10e-08     00000 
+   14   -1298.5352809429      5.97e-09     00000 Convergence criterion met
+write pseudocanon occs and virts to disk
+write pseudocanon orbital energies to disk
+Timing for Total SCF: 224.00s (wall), 4495.27s (cpu)
+<S^2> of polarized wavefunction after polarization iterations 0.0000000000
+relaxing scfmi constraint to allow all rotations in the entire AO span
+Doing General SCFMI
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D4
+performing fock build at end of subrot_r(subrot) constructor so that all methods have access
+<S^2> of polarized wavefunction before ct-allowed iterations 0.0000000000
+Beginning iterations for the determination of the CT-Allowed wavefunction
+Energy prior to optimization (guess energy) = -1298.535280943093
+Begin Timing: Total SCF Calculation
+begin iterations for algorithm: DIIS         
+the SCF tolerance is set to 1.00e-08
+    1   -1298.5352809431      2.35e-04     00000 
+    2   -1298.5654044147      5.33e-05     00000 
+    3   -1298.5630694448      1.02e-04     00000 
+    4   -1298.5662761532      1.72e-05     00000 
+    5   -1298.5663639509      5.41e-06     00000 
+    6   -1298.5663672546      4.51e-06     00000 
+    7   -1298.5663752475      9.00e-07     00000 
+    8   -1298.5663755073      3.59e-07     00000 
+    9   -1298.5663755452      1.39e-07     00000 
+   10   -1298.5663755519      3.98e-08     00000 
+   11   -1298.5663755525      8.43e-09     00000 Convergence criterion met
+write pseudocanon occs and virts to disk
+write pseudocanon orbital energies to disk
+Timing for Total SCF: 188.00s (wall), 3891.50s (cpu)
+<S^2> of ct_allowed wavefunction after ct-allowed iterations 0.0000000000
+Perturbative CTA
+Number of subspaces: 2
+Appending the orthogonal complement of the current SCFMI subspace
+Number of subspaces in CTA becomes 2
+Doing General SCFMI
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D4
+performing fock build at end of subrot_r(subrot) constructor so that all methods have access
+PCT method is RS
+RS amplitude (X) obtained in 4 iterations
+X in RS PT satisfies the quadratic equation
+ Integrated density by DFT XC:
+   Number of electrons = 188
+   Numerical integral  =   187.995565268848
+   Relative error      =     0.0023588995 %
+
+================================
+        Results of EDA2         
+================================
+Basic EDA Quantities
+--------------------
+Fragment Energies (Ha):
+1   -649.2629972939
+2   -649.2629972939
+--------------------
+  E_prp (kJ/mol) = 0.0000
+  E_frz (kJ/mol) = 33.5494
+  E_pol (kJ/mol) = -57.9310
+  E_vct (kJ/mol) = -81.6399
+  E_int (kJ/mol) = -106.0215
+--------------------
+
+
+Decomposition of frozen interaction energy
+--------------------
+  --------------------
+  Orthogonal Frozen Decomposition:
+  --------------------
+     E_elec   (ELEC)   (kJ/mol) = -302.0332
+     E_pauli  (PAULI)  (kJ/mol) = 361.6000
+     E_disp   (DISP)   (kJ/mol) = -26.0174
+  --------------------
+  Classical Frozen Decomposition:
+  --------------------
+     E_cls_elec  (CLS ELEC)  (kJ/mol) = -174.4289
+     E_mod_pauli (MOD PAULI) (kJ/mol) = 236.9602 (FRZ - CLS ELEC - CLS DISP)
+     E_cls_disp  (CLS DISP)  (kJ/mol) = -28.9820
+  --------------------
+--------------------
+
+--------------------
+Perturbative CT Analysis:
+--------------------
+  E_pct (kJ/mol) = -81.9038
+  E_HO  (kJ/mol) = 0.2640 (VCT - PCT) 
+  ---------------  
+  PCT Energy lowering  (row to column, kJ/mol)
+            1           2    
+    1    0.000087  -40.952001
+    2  -40.952001    0.000087
+  PCT Charge displacement (row to column, me-)
+            1           2    
+    1   -3.034489   20.538736
+    2   20.538736   -3.034489
+--------------------
+
+Simplified EDA Summary (kJ/mol)
+--------------------
+ PREPARATION      0.0000
+ FROZEN           33.5494 (ELEC + PAULI + DISP)
+[ELEC + PAULI = 62.5313, DISP = -28.9820]
+ POLARIZATION    -57.9310
+ CHARGE TRANSFER -81.6399
+ TOTAL           -106.0215     (PRP + FRZ + POL + CT)
+--------------------
+ Integrated density by DFT XC:
+   Number of electrons = 188
+   Numerical integral  =   187.995556931205
+   Relative error      =     0.0023633345 %
+ Integrated density by DFT XC:
+   Number of electrons = 188
+   Numerical integral  =   187.995565268848
+   Relative error      =     0.0023588995 %
+
+ --------------------------------------------------------------
+             Orbital Energies (a.u.) and Symmetries
+ --------------------------------------------------------------
+
+ Alpha MOs, Restricted
+ -- Occupied --                  
+-19.208 -19.208 -19.191 -19.191 -19.153 -19.153 -19.143 -19.143
+  1 Au    1 Ag    2 Ag    2 Au    3 Au    3 Ag    4 Au    4 Ag                 
+-10.331 -10.331 -10.320 -10.320 -10.270 -10.270 -10.218 -10.218
+  5 Au    5 Ag    6 Ag    6 Au    7 Au    7 Ag    8 Ag    8 Au                 
+-10.209 -10.209 -10.205 -10.205 -10.202 -10.202 -10.200 -10.200
+  9 Au    9 Ag   10 Au   10 Ag   11 Au   11 Ag   12 Au   12 Ag                 
+-10.195 -10.195  -1.107  -1.104  -1.100  -1.090  -1.018  -1.017
+ 13 Ag   13 Au   14 Ag   14 Au   15 Ag   15 Au   16 Au   16 Ag                 
+ -1.016  -1.004  -0.859  -0.858  -0.769  -0.767  -0.762  -0.761
+ 17 Au   17 Ag   18 Ag   18 Au   19 Ag   19 Au   20 Ag   20 Au                 
+ -0.728  -0.728  -0.661  -0.647  -0.621  -0.620  -0.590  -0.578
+ 21 Ag   21 Au   22 Ag   22 Au   23 Au   23 Ag   24 Ag   24 Au                 
+ -0.565  -0.559  -0.521  -0.499  -0.491  -0.481  -0.473  -0.472
+ 25 Au   25 Ag   26 Au   26 Ag   27 Au   27 Ag   28 Ag   28 Au                 
+ -0.464  -0.464  -0.461  -0.452  -0.448  -0.445  -0.433  -0.431
+ 29 Au   29 Ag   30 Au   30 Ag   31 Au   31 Ag   32 Ag   32 Au                 
+ -0.427  -0.423  -0.421  -0.420  -0.401  -0.391  -0.390  -0.385
+ 33 Au   33 Ag   34 Au   34 Ag   35 Ag   35 Au   36 Ag   36 Au                 
+ -0.384  -0.368  -0.367  -0.364  -0.356  -0.355  -0.344  -0.343
+ 37 Ag   37 Au   38 Ag   38 Au   39 Ag   39 Au   40 Ag   40 Au                 
+ -0.342  -0.336  -0.308  -0.298  -0.292  -0.290  -0.275  -0.270
+ 41 Ag   41 Au   42 Ag   42 Au   43 Ag   43 Au   44 Ag   44 Au                 
+ -0.259  -0.258  -0.257  -0.257  -0.247  -0.247
+ 45 Au   45 Ag   46 Au   46 Ag   47 Au   47 Ag                                 
+ -- Virtual --                   
+ -0.092  -0.088  -0.048  -0.048  -0.028  -0.028   0.010   0.015
+ 48 Au   48 Ag   49 Ag   49 Au   50 Au   50 Ag   51 Au   51 Ag                 
+  0.024   0.027   0.030   0.032   0.057   0.064   0.070   0.080
+ 52 Ag   52 Au   53 Au   53 Ag   54 Ag   54 Au   55 Ag   55 Au                 
+  0.084   0.086   0.089   0.096   0.098   0.098   0.104   0.113
+ 56 Ag   56 Au   57 Ag   57 Au   58 Au   58 Ag   59 Au   59 Ag                 
+  0.116   0.117   0.123   0.130   0.134   0.138   0.138   0.149
+ 60 Au   60 Ag   61 Ag   61 Au   62 Ag   62 Au   63 Ag   63 Au                 
+  0.150   0.153   0.157   0.170   0.174   0.184   0.188   0.188
+ 64 Au   64 Ag   65 Au   66 Au   65 Ag   66 Ag   67 Ag   67 Au                 
+  0.193   0.194   0.196   0.200   0.200   0.201   0.212   0.216
+ 68 Au   68 Ag   69 Au   69 Ag   70 Au   70 Ag   71 Au   71 Ag                 
+  0.219   0.219   0.234   0.237   0.238   0.240   0.242   0.248
+ 72 Au   72 Ag   73 Ag   73 Au   74 Ag   74 Au   75 Ag   76 Ag                 
+  0.253   0.258   0.268   0.270   0.272   0.272   0.285   0.291
+ 75 Au   76 Au   77 Ag   78 Ag   77 Au   78 Au   79 Ag   79 Au                 
+  0.294   0.296   0.299   0.303   0.307   0.308   0.317   0.321
+ 80 Au   80 Ag   81 Ag   81 Au   82 Au   82 Ag   83 Ag   83 Au                 
+  0.330   0.331   0.334   0.342   0.343   0.348   0.350   0.354
+ 84 Ag   84 Au   85 Ag   85 Au   86 Au   87 Au   86 Ag   87 Ag                 
+  0.358   0.358   0.362   0.368   0.372   0.374   0.382   0.386
+ 88 Au   88 Ag   89 Ag   89 Au   90 Ag   90 Au   91 Ag   91 Au                 
+  0.391   0.392   0.397   0.399   0.403   0.408   0.408   0.412
+ 92 Ag   92 Au   93 Ag   93 Au   94 Ag   95 Ag   94 Au   95 Au                 
+  0.413   0.417   0.422   0.424   0.425   0.430   0.433   0.440
+ 96 Ag   96 Au   97 Ag   98 Ag   97 Au   98 Au   99 Ag   99 Au                 
+  0.448   0.448   0.457   0.458   0.462   0.466   0.469   0.476
+100 Ag  100 Au  101 Ag  101 Au  102 Ag  102 Au  103 Ag  104 Ag                 
+  0.477   0.486   0.492   0.498   0.501   0.502   0.507   0.513
+103 Au  104 Au  105 Au  105 Ag  106 Au  106 Ag  107 Ag  108 Ag                 
+  0.515   0.521   0.536   0.540   0.548   0.551   0.556   0.564
+107 Au  109 Ag  108 Au  110 Ag  109 Au  110 Au  111 Ag  111 Au                 
+  0.571   0.587   0.590   0.590   0.594   0.606   0.611   0.614
+112 Ag  112 Au  113 Ag  113 Au  114 Ag  115 Ag  114 Au  116 Ag                 
+  0.616   0.630   0.631   0.636   0.645   0.649   0.659   0.666
+115 Au  116 Au  117 Au  117 Ag  118 Au  118 Ag  119 Au  119 Ag                 
+  0.668   0.674   0.674   0.684   0.687   0.702   0.705   0.712
+120 Au  120 Ag  121 Au  121 Ag  122 Au  122 Ag  123 Ag  123 Au                 
+  0.713   0.714   0.720   0.724   0.736   0.745   0.748   0.748
+124 Ag  124 Au  125 Au  125 Ag  126 Au  126 Ag  127 Au  127 Ag                 
+  0.755   0.758   0.768   0.768   0.772   0.779   0.783   0.789
+128 Au  128 Ag  129 Ag  129 Au  130 Au  130 Ag  131 Ag  131 Au                 
+  0.798   0.805   0.814   0.816   0.819   0.824   0.829   0.835
+132 Au  132 Ag  133 Ag  133 Au  134 Au  134 Ag  135 Au  135 Ag                 
+  0.846   0.860   0.861   0.869   0.872   0.883   0.885   0.895
+136 Ag  137 Ag  136 Au  137 Au  138 Ag  138 Au  139 Ag  140 Ag                 
+  0.899   0.911   0.915   0.918   0.933   0.933   0.944   0.950
+139 Au  140 Au  141 Au  141 Ag  142 Ag  142 Au  143 Au  143 Ag                 
+  0.960   0.962   0.977   0.986   0.991   0.995   1.002   1.004
+144 Ag  144 Au  145 Au  145 Ag  146 Ag  146 Au  147 Ag  147 Au                 
+  1.011   1.014   1.025   1.031   1.038   1.045   1.050   1.052
+148 Au  148 Ag  149 Ag  149 Au  150 Au  150 Ag  151 Au  151 Ag                 
+  1.069   1.078   1.080   1.093   1.097   1.102   1.110   1.125
+152 Ag  152 Au  153 Ag  153 Au  154 Au  154 Ag  155 Ag  155 Au                 
+  1.129   1.134   1.141   1.144   1.148   1.153   1.155   1.163
+156 Ag  156 Au  157 Au  157 Ag  158 Au  159 Au  158 Ag  159 Ag                 
+  1.182   1.185   1.219   1.225   1.230   1.237   1.238   1.252
+160 Au  160 Ag  161 Au  161 Ag  162 Au  162 Ag  163 Ag  163 Au                 
+  1.257   1.266   1.271   1.273   1.296   1.299   1.307   1.310
+164 Ag  164 Au  165 Ag  165 Au  166 Ag  167 Ag  166 Au  167 Au                 
+  1.323   1.324   1.328   1.345   1.349   1.354   1.377   1.386
+168 Au  168 Ag  169 Ag  169 Au  170 Ag  170 Au  171 Au  171 Ag                 
+  1.394   1.412   1.423   1.427   1.441   1.443   1.447   1.451
+172 Au  172 Ag  173 Au  173 Ag  174 Au  174 Ag  175 Ag  175 Au                 
+  1.468   1.473   1.483   1.483   1.491   1.498   1.503   1.508
+176 Ag  176 Au  177 Au  177 Ag  178 Au  178 Ag  179 Ag  179 Au                 
+  1.509   1.511   1.515   1.524   1.527   1.534   1.538   1.546
+180 Ag  180 Au  181 Ag  181 Au  182 Au  182 Ag  183 Au  183 Ag                 
+  1.548   1.551   1.558   1.558   1.575   1.575   1.598   1.602
+184 Au  184 Ag  185 Au  185 Ag  186 Au  186 Ag  187 Au  187 Ag                 
+  1.606   1.608   1.613   1.614   1.627   1.630   1.638   1.644
+188 Au  188 Ag  189 Ag  189 Au  190 Au  190 Ag  191 Au  191 Ag                 
+  1.646   1.651   1.659   1.663   1.663   1.671   1.687   1.696
+192 Au  192 Ag  193 Au  194 Au  193 Ag  195 Au  194 Ag  195 Ag                 
+  1.699   1.699   1.716   1.721   1.725   1.735   1.744   1.745
+196 Ag  196 Au  197 Au  197 Ag  198 Au  198 Ag  199 Au  199 Ag                 
+  1.760   1.777   1.785   1.789   1.791   1.796   1.799   1.820
+200 Au  200 Ag  201 Au  201 Ag  202 Au  202 Ag  203 Au  204 Au                 
+  1.841   1.866   1.867   1.874   1.892   1.896   1.907   1.917
+203 Ag  204 Ag  205 Au  205 Ag  206 Au  206 Ag  207 Au  207 Ag                 
+  1.918   1.933   1.938   1.947   1.959   1.964   1.967   1.975
+208 Ag  208 Au  209 Ag  209 Au  210 Ag  210 Au  211 Ag  211 Au                 
+  1.984   1.986   2.003   2.013   2.017   2.025   2.033   2.038
+212 Au  212 Ag  213 Au  214 Au  213 Ag  214 Ag  215 Ag  216 Ag                 
+  2.047   2.054   2.065   2.069   2.073   2.085   2.087   2.093
+215 Au  217 Ag  216 Au  217 Au  218 Ag  218 Au  219 Ag  219 Au                 
+  2.098   2.107   2.117   2.120   2.122   2.133   2.136   2.141
+220 Ag  220 Au  221 Ag  222 Ag  221 Au  223 Ag  222 Au  223 Au                 
+  2.169   2.174   2.177   2.177   2.188   2.193   2.194   2.202
+224 Ag  224 Au  225 Au  225 Ag  226 Ag  226 Au  227 Au  227 Ag                 
+  2.212   2.220   2.239   2.245   2.250   2.255   2.261   2.265
+228 Ag  228 Au  229 Ag  229 Au  230 Au  230 Ag  231 Au  231 Ag                 
+  2.265   2.281   2.286   2.298   2.299   2.318   2.321   2.324
+232 Au  232 Ag  233 Ag  234 Ag  233 Au  234 Au  235 Ag  236 Ag                 
+  2.343   2.350   2.366   2.378   2.385   2.398   2.401   2.405
+235 Au  236 Au  237 Ag  237 Au  238 Ag  238 Au  239 Ag  240 Ag                 
+  2.409   2.411   2.424   2.454   2.457   2.460   2.461   2.488
+239 Au  241 Ag  240 Au  242 Ag  241 Au  243 Ag  242 Au  244 Ag                 
+  2.496   2.504   2.530   2.545   2.545   2.567   2.568   2.569
+243 Au  244 Au  245 Ag  245 Au  246 Ag  246 Au  247 Au  247 Ag                 
+  2.582   2.595   2.597   2.604   2.609   2.617   2.617   2.634
+248 Ag  248 Au  249 Ag  250 Ag  249 Au  250 Au  251 Ag  251 Au                 
+  2.636   2.646   2.650   2.660   2.664   2.681   2.691   2.693
+252 Ag  252 Au  253 Ag  253 Au  254 Ag  254 Au  255 Au  255 Ag                 
+  2.699   2.705   2.717   2.718   2.723   2.728   2.728   2.745
+256 Ag  256 Au  257 Ag  257 Au  258 Ag  259 Ag  258 Au  259 Au                 
+  2.746   2.765   2.767   2.773   2.773   2.786   2.789   2.796
+260 Ag  260 Au  261 Ag  262 Ag  261 Au  263 Ag  262 Au  263 Au                 
+  2.803   2.806   2.811   2.811   2.825   2.826   2.842   2.847
+264 Ag  264 Au  265 Ag  265 Au  266 Ag  266 Au  267 Au  267 Ag                 
+  2.857   2.863   2.877   2.879   2.894   2.895   2.899   2.899
+268 Ag  268 Au  269 Au  269 Ag  270 Au  270 Ag  271 Ag  271 Au                 
+  2.907   2.915   2.918   2.925   2.936   2.940   2.945   2.951
+272 Au  272 Ag  273 Au  273 Ag  274 Ag  274 Au  275 Ag  275 Au                 
+  2.956   2.966   2.976   2.977   2.990   2.992   3.003   3.007
+276 Au  276 Ag  277 Ag  277 Au  278 Au  278 Ag  279 Ag  279 Au                 
+  3.017   3.019   3.034   3.037   3.048   3.050   3.054   3.058
+280 Au  280 Ag  281 Ag  281 Au  282 Au  282 Ag  283 Ag  283 Au                 
+  3.069   3.071   3.086   3.086   3.089   3.097   3.104   3.109
+284 Au  284 Ag  285 Au  285 Ag  286 Ag  286 Au  287 Au  287 Ag                 
+  3.134   3.134   3.135   3.146   3.149   3.149   3.156   3.162
+288 Ag  288 Au  289 Au  289 Ag  290 Ag  290 Au  291 Au  291 Ag                 
+  3.185   3.191   3.197   3.202   3.203   3.203   3.212   3.214
+292 Au  292 Ag  293 Au  294 Au  293 Ag  294 Ag  295 Ag  295 Au                 
+  3.222   3.231   3.232   3.243   3.244   3.249   3.259   3.262
+296 Au  296 Ag  297 Au  298 Au  297 Ag  298 Ag  299 Ag  299 Au                 
+  3.267   3.282   3.286   3.293   3.302   3.304   3.309   3.314
+300 Au  300 Ag  301 Au  301 Ag  302 Au  302 Ag  303 Ag  303 Au                 
+  3.318   3.321   3.324   3.329   3.343   3.345   3.350   3.357
+304 Au  304 Ag  305 Au  305 Ag  306 Ag  306 Au  307 Au  307 Ag                 
+  3.366   3.371   3.373   3.380   3.383   3.387   3.394   3.403
+308 Au  308 Ag  309 Au  309 Ag  310 Ag  310 Au  311 Au  311 Ag                 
+  3.405   3.413   3.418   3.427   3.441   3.443   3.448   3.448
+312 Au  312 Ag  313 Au  313 Ag  314 Au  314 Ag  315 Ag  315 Au                 
+  3.458   3.468   3.472   3.478   3.479   3.492   3.492   3.501
+316 Au  316 Ag  317 Au  317 Ag  318 Au  319 Au  318 Ag  320 Au                 
+  3.501   3.504   3.511   3.524   3.527   3.531   3.532   3.539
+319 Ag  320 Ag  321 Au  321 Ag  322 Au  322 Ag  323 Au  323 Ag                 
+  3.542   3.547   3.555   3.561   3.580   3.581   3.596   3.597
+324 Ag  324 Au  325 Ag  325 Au  326 Ag  326 Au  327 Au  327 Ag                 
+  3.606   3.615   3.632   3.634   3.638   3.639   3.655   3.657
+328 Ag  328 Au  329 Ag  329 Au  330 Au  330 Ag  331 Au  331 Ag                 
+  3.672   3.681   3.685   3.690   3.693   3.699   3.743   3.744
+332 Au  332 Ag  333 Au  333 Ag  334 Ag  334 Au  335 Au  335 Ag                 
+  3.749   3.750   3.796   3.798   3.838   3.838   3.859   3.860
+336 Ag  336 Au  337 Au  337 Ag  338 Ag  338 Au  339 Au  339 Ag                 
+  3.894   3.908   3.919   3.923   3.941   3.946   3.957   3.984
+340 Ag  340 Au  341 Au  341 Ag  342 Ag  342 Au  343 Ag  343 Au                 
+  4.000   4.000   4.001   4.004   4.016   4.018   4.029   4.031
+344 Au  344 Ag  345 Au  345 Ag  346 Ag  346 Au  347 Au  347 Ag                 
+  4.043   4.048   4.052   4.058   4.075   4.078   4.117   4.125
+348 Au  348 Ag  349 Ag  349 Au  350 Ag  350 Au  351 Au  351 Ag                 
+  4.175   4.181   4.216   4.217   4.232   4.239   4.261   4.277
+352 Au  352 Ag  353 Ag  353 Au  354 Ag  354 Au  355 Ag  355 Au                 
+  4.305   4.313   4.325   4.333   4.335   4.336   4.337   4.340
+356 Ag  356 Au  357 Ag  357 Au  358 Ag  358 Au  359 Au  359 Ag                 
+  4.367   4.370   4.372   4.374   4.385   4.385   4.409   4.425
+360 Au  360 Ag  361 Ag  361 Au  362 Au  362 Ag  363 Ag  363 Au                 
+  4.439   4.445   4.447   4.451   4.465   4.483   4.497   4.511
+364 Ag  364 Au  365 Au  365 Ag  366 Ag  366 Au  367 Ag  367 Au                 
+  4.523   4.529   4.563   4.570   4.590   4.614   4.671   4.671
+368 Au  368 Ag  369 Ag  369 Au  370 Au  370 Ag  371 Ag  371 Au                 
+  4.692   4.703   4.718   4.726   4.751   4.765   4.771   4.781
+372 Ag  372 Au  373 Ag  373 Au  374 Ag  374 Au  375 Ag  375 Au                 
+  4.807   4.807   4.840   4.840   4.873   4.874   4.902   4.906
+376 Au  376 Ag  377 Ag  377 Au  378 Ag  378 Au  379 Ag  379 Au                 
+  4.941   4.959   5.035   5.038   5.074   5.077   5.095   5.098
+380 Ag  380 Au  381 Ag  381 Au  382 Ag  382 Au  383 Ag  383 Au                 
+  5.230   5.235   5.243   5.246   5.273   5.275   5.341   5.348
+384 Ag  384 Au  385 Ag  385 Au  386 Ag  386 Au  387 Au  387 Ag                 
+  5.378   5.378   5.385   5.395   5.397   5.433   5.445   5.447
+388 Au  388 Ag  389 Ag  389 Au  390 Ag  390 Au  391 Ag  391 Au                 
+  5.465   5.470   5.488   5.512   5.538   5.538   5.556   5.585
+392 Au  392 Ag  393 Ag  393 Au  394 Ag  394 Au  395 Au  396 Au                 
+  5.589   5.619   5.639   5.685   5.697   5.707   5.707   5.712
+395 Ag  396 Ag  397 Ag  397 Au  398 Ag  399 Ag  398 Au  399 Au                 
+  5.723   5.730   5.740   5.758   5.843   5.844   5.846   5.916
+400 Ag  400 Au  401 Ag  401 Au  402 Ag  402 Au  403 Ag  403 Au                 
+  5.976   6.105   6.112   6.123   6.130   6.134   6.163   6.163
+404 Au  404 Ag  405 Ag  405 Au  406 Au  406 Ag  407 Ag  407 Au                 
+  6.173   6.241   6.290   6.294   6.305   6.321   6.363   6.364
+408 Au  408 Ag  409 Au  409 Ag  410 Au  410 Ag  411 Au  411 Ag                 
+  6.406   6.460   6.470   6.480   6.496   6.537   6.554   6.568
+412 Au  412 Ag  413 Au  413 Ag  414 Au  414 Ag  415 Au  415 Ag                 
+  6.588   6.598   6.615   6.625   6.643   6.644   6.655   6.720
+416 Ag  416 Au  417 Ag  417 Au  418 Ag  418 Au  419 Ag  419 Au                 
+  6.722   6.739   6.802   6.835   6.914   6.914   6.930   6.935
+420 Ag  420 Au  421 Au  421 Ag  422 Ag  422 Au  423 Ag  423 Au                 
+  6.967   6.980   7.025   7.041   7.045   7.051   7.077   7.081
+424 Au  424 Ag  425 Ag  425 Au  426 Ag  426 Au  427 Ag  427 Au                 
+  7.087   7.151   7.169   7.183   7.245   7.277   7.297   7.319
+428 Ag  428 Au  429 Ag  429 Au  430 Ag  430 Au  431 Ag  432 Ag                 
+  7.320   7.343   7.363   7.378   7.390   7.394   7.511   7.511
+431 Au  432 Au  433 Ag  433 Au  434 Ag  434 Au  435 Ag  435 Au                 
+  7.585   7.639   7.671   7.690   7.788   7.865  22.717  22.727
+436 Ag  436 Au  437 Ag  437 Au  438 Au  438 Ag  439 Ag  439 Au                 
+ 22.882  22.882  23.167  23.168  23.233  23.233  23.401  23.404
+440 Au  440 Ag  441 Ag  441 Au  442 Ag  442 Au  443 Ag  443 Au                 
+ 23.447  23.453  23.780  23.781  23.846  23.851  24.075  24.093
+444 Ag  444 Au  445 Ag  445 Au  446 Au  446 Ag  447 Ag  447 Au                 
+ 44.773  44.826  44.832  44.880  44.946  45.051  45.289  45.289
+448 Au  448 Ag  449 Au  449 Ag  450 Ag  450 Au  451 Ag  451 Au                 
+
+ Beta MOs, Restricted
+ -- Occupied --                  
+-19.208 -19.208 -19.191 -19.191 -19.153 -19.153 -19.143 -19.143
+  1 Au    1 Ag    2 Ag    2 Au    3 Au    3 Ag    4 Au    4 Ag                 
+-10.331 -10.331 -10.320 -10.320 -10.270 -10.270 -10.218 -10.218
+  5 Au    5 Ag    6 Ag    6 Au    7 Au    7 Ag    8 Ag    8 Au                 
+-10.209 -10.209 -10.205 -10.205 -10.202 -10.202 -10.200 -10.200
+  9 Au    9 Ag   10 Au   10 Ag   11 Au   11 Ag   12 Au   12 Ag                 
+-10.195 -10.195  -1.107  -1.104  -1.100  -1.090  -1.018  -1.017
+ 13 Ag   13 Au   14 Ag   14 Au   15 Ag   15 Au   16 Au   16 Ag                 
+ -1.016  -1.004  -0.859  -0.858  -0.769  -0.767  -0.762  -0.761
+ 17 Au   17 Ag   18 Ag   18 Au   19 Ag   19 Au   20 Ag   20 Au                 
+ -0.728  -0.728  -0.661  -0.647  -0.621  -0.620  -0.590  -0.578
+ 21 Ag   21 Au   22 Ag   22 Au   23 Au   23 Ag   24 Ag   24 Au                 
+ -0.565  -0.559  -0.521  -0.499  -0.491  -0.481  -0.473  -0.472
+ 25 Au   25 Ag   26 Au   26 Ag   27 Au   27 Ag   28 Ag   28 Au                 
+ -0.464  -0.464  -0.461  -0.452  -0.448  -0.445  -0.433  -0.431
+ 29 Au   29 Ag   30 Au   30 Ag   31 Au   31 Ag   32 Ag   32 Au                 
+ -0.427  -0.423  -0.421  -0.420  -0.401  -0.391  -0.390  -0.385
+ 33 Au   33 Ag   34 Au   34 Ag   35 Ag   35 Au   36 Ag   36 Au                 
+ -0.384  -0.368  -0.367  -0.364  -0.356  -0.355  -0.344  -0.343
+ 37 Ag   37 Au   38 Ag   38 Au   39 Ag   39 Au   40 Ag   40 Au                 
+ -0.342  -0.336  -0.308  -0.298  -0.292  -0.290  -0.275  -0.270
+ 41 Ag   41 Au   42 Ag   42 Au   43 Ag   43 Au   44 Ag   44 Au                 
+ -0.259  -0.258  -0.257  -0.257  -0.247  -0.247
+ 45 Au   45 Ag   46 Au   46 Ag   47 Au   47 Ag                                 
+ -- Virtual --                   
+ -0.092  -0.088  -0.048  -0.048  -0.028  -0.028   0.010   0.015
+ 48 Au   48 Ag   49 Ag   49 Au   50 Au   50 Ag   51 Au   51 Ag                 
+  0.024   0.027   0.030   0.032   0.057   0.064   0.070   0.080
+ 52 Ag   52 Au   53 Au   53 Ag   54 Ag   54 Au   55 Ag   55 Au                 
+  0.084   0.086   0.089   0.096   0.098   0.098   0.104   0.113
+ 56 Ag   56 Au   57 Ag   57 Au   58 Au   58 Ag   59 Au   59 Ag                 
+  0.116   0.117   0.123   0.130   0.134   0.138   0.138   0.149
+ 60 Au   60 Ag   61 Ag   61 Au   62 Ag   62 Au   63 Ag   63 Au                 
+  0.150   0.153   0.157   0.170   0.174   0.184   0.188   0.188
+ 64 Au   64 Ag   65 Au   66 Au   65 Ag   66 Ag   67 Ag   67 Au                 
+  0.193   0.194   0.196   0.200   0.200   0.201   0.212   0.216
+ 68 Au   68 Ag   69 Au   69 Ag   70 Au   70 Ag   71 Au   71 Ag                 
+  0.219   0.219   0.234   0.237   0.238   0.240   0.242   0.248
+ 72 Au   72 Ag   73 Ag   73 Au   74 Ag   74 Au   75 Ag   76 Ag                 
+  0.253   0.258   0.268   0.270   0.272   0.272   0.285   0.291
+ 75 Au   76 Au   77 Ag   78 Ag   77 Au   78 Au   79 Ag   79 Au                 
+  0.294   0.296   0.299   0.303   0.307   0.308   0.317   0.321
+ 80 Au   80 Ag   81 Ag   81 Au   82 Au   82 Ag   83 Ag   83 Au                 
+  0.330   0.331   0.334   0.342   0.343   0.348   0.350   0.354
+ 84 Ag   84 Au   85 Ag   85 Au   86 Au   87 Au   86 Ag   87 Ag                 
+  0.358   0.358   0.362   0.368   0.372   0.374   0.382   0.386
+ 88 Au   88 Ag   89 Ag   89 Au   90 Ag   90 Au   91 Ag   91 Au                 
+  0.391   0.392   0.397   0.399   0.403   0.408   0.408   0.412
+ 92 Ag   92 Au   93 Ag   93 Au   94 Ag   95 Ag   94 Au   95 Au                 
+  0.413   0.417   0.422   0.424   0.425   0.430   0.433   0.440
+ 96 Ag   96 Au   97 Ag   98 Ag   97 Au   98 Au   99 Ag   99 Au                 
+  0.448   0.448   0.457   0.458   0.462   0.466   0.469   0.476
+100 Ag  100 Au  101 Ag  101 Au  102 Ag  102 Au  103 Ag  104 Ag                 
+  0.477   0.486   0.492   0.498   0.501   0.502   0.507   0.513
+103 Au  104 Au  105 Au  105 Ag  106 Au  106 Ag  107 Ag  108 Ag                 
+  0.515   0.521   0.536   0.540   0.548   0.551   0.556   0.564
+107 Au  109 Ag  108 Au  110 Ag  109 Au  110 Au  111 Ag  111 Au                 
+  0.571   0.587   0.590   0.590   0.594   0.606   0.611   0.614
+112 Ag  112 Au  113 Ag  113 Au  114 Ag  115 Ag  114 Au  116 Ag                 
+  0.616   0.630   0.631   0.636   0.645   0.649   0.659   0.666
+115 Au  116 Au  117 Au  117 Ag  118 Au  118 Ag  119 Au  119 Ag                 
+  0.668   0.674   0.674   0.684   0.687   0.702   0.705   0.712
+120 Au  120 Ag  121 Au  121 Ag  122 Au  122 Ag  123 Ag  123 Au                 
+  0.713   0.714   0.720   0.724   0.736   0.745   0.748   0.748
+124 Ag  124 Au  125 Au  125 Ag  126 Au  126 Ag  127 Au  127 Ag                 
+  0.755   0.758   0.768   0.768   0.772   0.779   0.783   0.789
+128 Au  128 Ag  129 Ag  129 Au  130 Au  130 Ag  131 Ag  131 Au                 
+  0.798   0.805   0.814   0.816   0.819   0.824   0.829   0.835
+132 Au  132 Ag  133 Ag  133 Au  134 Au  134 Ag  135 Au  135 Ag                 
+  0.846   0.860   0.861   0.869   0.872   0.883   0.885   0.895
+136 Ag  137 Ag  136 Au  137 Au  138 Ag  138 Au  139 Ag  140 Ag                 
+  0.899   0.911   0.915   0.918   0.933   0.933   0.944   0.950
+139 Au  140 Au  141 Au  141 Ag  142 Ag  142 Au  143 Au  143 Ag                 
+  0.960   0.962   0.977   0.986   0.991   0.995   1.002   1.004
+144 Ag  144 Au  145 Au  145 Ag  146 Ag  146 Au  147 Ag  147 Au                 
+  1.011   1.014   1.025   1.031   1.038   1.045   1.050   1.052
+148 Au  148 Ag  149 Ag  149 Au  150 Au  150 Ag  151 Au  151 Ag                 
+  1.069   1.078   1.080   1.093   1.097   1.102   1.110   1.125
+152 Ag  152 Au  153 Ag  153 Au  154 Au  154 Ag  155 Ag  155 Au                 
+  1.129   1.134   1.141   1.144   1.148   1.153   1.155   1.163
+156 Ag  156 Au  157 Au  157 Ag  158 Au  159 Au  158 Ag  159 Ag                 
+  1.182   1.185   1.219   1.225   1.230   1.237   1.238   1.252
+160 Au  160 Ag  161 Au  161 Ag  162 Au  162 Ag  163 Ag  163 Au                 
+  1.257   1.266   1.271   1.273   1.296   1.299   1.307   1.310
+164 Ag  164 Au  165 Ag  165 Au  166 Ag  167 Ag  166 Au  167 Au                 
+  1.323   1.324   1.328   1.345   1.349   1.354   1.377   1.386
+168 Au  168 Ag  169 Ag  169 Au  170 Ag  170 Au  171 Au  171 Ag                 
+  1.394   1.412   1.423   1.427   1.441   1.443   1.447   1.451
+172 Au  172 Ag  173 Au  173 Ag  174 Au  174 Ag  175 Ag  175 Au                 
+  1.468   1.473   1.483   1.483   1.491   1.498   1.503   1.508
+176 Ag  176 Au  177 Au  177 Ag  178 Au  178 Ag  179 Ag  179 Au                 
+  1.509   1.511   1.515   1.524   1.527   1.534   1.538   1.546
+180 Ag  180 Au  181 Ag  181 Au  182 Au  182 Ag  183 Au  183 Ag                 
+  1.548   1.551   1.558   1.558   1.575   1.575   1.598   1.602
+184 Au  184 Ag  185 Au  185 Ag  186 Au  186 Ag  187 Au  187 Ag                 
+  1.606   1.608   1.613   1.614   1.627   1.630   1.638   1.644
+188 Au  188 Ag  189 Ag  189 Au  190 Au  190 Ag  191 Au  191 Ag                 
+  1.646   1.651   1.659   1.663   1.663   1.671   1.687   1.696
+192 Au  192 Ag  193 Au  194 Au  193 Ag  195 Au  194 Ag  195 Ag                 
+  1.699   1.699   1.716   1.721   1.725   1.735   1.744   1.745
+196 Ag  196 Au  197 Au  197 Ag  198 Au  198 Ag  199 Au  199 Ag                 
+  1.760   1.777   1.785   1.789   1.791   1.796   1.799   1.820
+200 Au  200 Ag  201 Au  201 Ag  202 Au  202 Ag  203 Au  204 Au                 
+  1.841   1.866   1.867   1.874   1.892   1.896   1.907   1.917
+203 Ag  204 Ag  205 Au  205 Ag  206 Au  206 Ag  207 Au  207 Ag                 
+  1.918   1.933   1.938   1.947   1.959   1.964   1.967   1.975
+208 Ag  208 Au  209 Ag  209 Au  210 Ag  210 Au  211 Ag  211 Au                 
+  1.984   1.986   2.003   2.013   2.017   2.025   2.033   2.038
+212 Au  212 Ag  213 Au  214 Au  213 Ag  214 Ag  215 Ag  216 Ag                 
+  2.047   2.054   2.065   2.069   2.073   2.085   2.087   2.093
+215 Au  217 Ag  216 Au  217 Au  218 Ag  218 Au  219 Ag  219 Au                 
+  2.098   2.107   2.117   2.120   2.122   2.133   2.136   2.141
+220 Ag  220 Au  221 Ag  222 Ag  221 Au  223 Ag  222 Au  223 Au                 
+  2.169   2.174   2.177   2.177   2.188   2.193   2.194   2.202
+224 Ag  224 Au  225 Au  225 Ag  226 Ag  226 Au  227 Au  227 Ag                 
+  2.212   2.220   2.239   2.245   2.250   2.255   2.261   2.265
+228 Ag  228 Au  229 Ag  229 Au  230 Au  230 Ag  231 Au  231 Ag                 
+  2.265   2.281   2.286   2.298   2.299   2.318   2.321   2.324
+232 Au  232 Ag  233 Ag  234 Ag  233 Au  234 Au  235 Ag  236 Ag                 
+  2.343   2.350   2.366   2.378   2.385   2.398   2.401   2.405
+235 Au  236 Au  237 Ag  237 Au  238 Ag  238 Au  239 Ag  240 Ag                 
+  2.409   2.411   2.424   2.454   2.457   2.460   2.461   2.488
+239 Au  241 Ag  240 Au  242 Ag  241 Au  243 Ag  242 Au  244 Ag                 
+  2.496   2.504   2.530   2.545   2.545   2.567   2.568   2.569
+243 Au  244 Au  245 Ag  245 Au  246 Ag  246 Au  247 Au  247 Ag                 
+  2.582   2.595   2.597   2.604   2.609   2.617   2.617   2.634
+248 Ag  248 Au  249 Ag  250 Ag  249 Au  250 Au  251 Ag  251 Au                 
+  2.636   2.646   2.650   2.660   2.664   2.681   2.691   2.693
+252 Ag  252 Au  253 Ag  253 Au  254 Ag  254 Au  255 Au  255 Ag                 
+  2.699   2.705   2.717   2.718   2.723   2.728   2.728   2.745
+256 Ag  256 Au  257 Ag  257 Au  258 Ag  259 Ag  258 Au  259 Au                 
+  2.746   2.765   2.767   2.773   2.773   2.786   2.789   2.796
+260 Ag  260 Au  261 Ag  262 Ag  261 Au  263 Ag  262 Au  263 Au                 
+  2.803   2.806   2.811   2.811   2.825   2.826   2.842   2.847
+264 Ag  264 Au  265 Ag  265 Au  266 Ag  266 Au  267 Au  267 Ag                 
+  2.857   2.863   2.877   2.879   2.894   2.895   2.899   2.899
+268 Ag  268 Au  269 Au  269 Ag  270 Au  270 Ag  271 Ag  271 Au                 
+  2.907   2.915   2.918   2.925   2.936   2.940   2.945   2.951
+272 Au  272 Ag  273 Au  273 Ag  274 Ag  274 Au  275 Ag  275 Au                 
+  2.956   2.966   2.976   2.977   2.990   2.992   3.003   3.007
+276 Au  276 Ag  277 Ag  277 Au  278 Au  278 Ag  279 Ag  279 Au                 
+  3.017   3.019   3.034   3.037   3.048   3.050   3.054   3.058
+280 Au  280 Ag  281 Ag  281 Au  282 Au  282 Ag  283 Ag  283 Au                 
+  3.069   3.071   3.086   3.086   3.089   3.097   3.104   3.109
+284 Au  284 Ag  285 Au  285 Ag  286 Ag  286 Au  287 Au  287 Ag                 
+  3.134   3.134   3.135   3.146   3.149   3.149   3.156   3.162
+288 Ag  288 Au  289 Au  289 Ag  290 Ag  290 Au  291 Au  291 Ag                 
+  3.185   3.191   3.197   3.202   3.203   3.203   3.212   3.214
+292 Au  292 Ag  293 Au  294 Au  293 Ag  294 Ag  295 Ag  295 Au                 
+  3.222   3.231   3.232   3.243   3.244   3.249   3.259   3.262
+296 Au  296 Ag  297 Au  298 Au  297 Ag  298 Ag  299 Ag  299 Au                 
+  3.267   3.282   3.286   3.293   3.302   3.304   3.309   3.314
+300 Au  300 Ag  301 Au  301 Ag  302 Au  302 Ag  303 Ag  303 Au                 
+  3.318   3.321   3.324   3.329   3.343   3.345   3.350   3.357
+304 Au  304 Ag  305 Au  305 Ag  306 Ag  306 Au  307 Au  307 Ag                 
+  3.366   3.371   3.373   3.380   3.383   3.387   3.394   3.403
+308 Au  308 Ag  309 Au  309 Ag  310 Ag  310 Au  311 Au  311 Ag                 
+  3.405   3.413   3.418   3.427   3.441   3.443   3.448   3.448
+312 Au  312 Ag  313 Au  313 Ag  314 Au  314 Ag  315 Ag  315 Au                 
+  3.458   3.468   3.472   3.478   3.479   3.492   3.492   3.501
+316 Au  316 Ag  317 Au  317 Ag  318 Au  319 Au  318 Ag  320 Au                 
+  3.501   3.504   3.511   3.524   3.527   3.531   3.532   3.539
+319 Ag  320 Ag  321 Au  321 Ag  322 Au  322 Ag  323 Au  323 Ag                 
+  3.542   3.547   3.555   3.561   3.580   3.581   3.596   3.597
+324 Ag  324 Au  325 Ag  325 Au  326 Ag  326 Au  327 Au  327 Ag                 
+  3.606   3.615   3.632   3.634   3.638   3.639   3.655   3.657
+328 Ag  328 Au  329 Ag  329 Au  330 Au  330 Ag  331 Au  331 Ag                 
+  3.672   3.681   3.685   3.690   3.693   3.699   3.743   3.744
+332 Au  332 Ag  333 Au  333 Ag  334 Ag  334 Au  335 Au  335 Ag                 
+  3.749   3.750   3.796   3.798   3.838   3.838   3.859   3.860
+336 Ag  336 Au  337 Au  337 Ag  338 Ag  338 Au  339 Au  339 Ag                 
+  3.894   3.908   3.919   3.923   3.941   3.946   3.957   3.984
+340 Ag  340 Au  341 Au  341 Ag  342 Ag  342 Au  343 Ag  343 Au                 
+  4.000   4.000   4.001   4.004   4.016   4.018   4.029   4.031
+344 Au  344 Ag  345 Au  345 Ag  346 Ag  346 Au  347 Au  347 Ag                 
+  4.043   4.048   4.052   4.058   4.075   4.078   4.117   4.125
+348 Au  348 Ag  349 Ag  349 Au  350 Ag  350 Au  351 Au  351 Ag                 
+  4.175   4.181   4.216   4.217   4.232   4.239   4.261   4.277
+352 Au  352 Ag  353 Ag  353 Au  354 Ag  354 Au  355 Ag  355 Au                 
+  4.305   4.313   4.325   4.333   4.335   4.336   4.337   4.340
+356 Ag  356 Au  357 Ag  357 Au  358 Ag  358 Au  359 Au  359 Ag                 
+  4.367   4.370   4.372   4.374   4.385   4.385   4.409   4.425
+360 Au  360 Ag  361 Ag  361 Au  362 Au  362 Ag  363 Ag  363 Au                 
+  4.439   4.445   4.447   4.451   4.465   4.483   4.497   4.511
+364 Ag  364 Au  365 Au  365 Ag  366 Ag  366 Au  367 Ag  367 Au                 
+  4.523   4.529   4.563   4.570   4.590   4.614   4.671   4.671
+368 Au  368 Ag  369 Ag  369 Au  370 Au  370 Ag  371 Ag  371 Au                 
+  4.692   4.703   4.718   4.726   4.751   4.765   4.771   4.781
+372 Ag  372 Au  373 Ag  373 Au  374 Ag  374 Au  375 Ag  375 Au                 
+  4.807   4.807   4.840   4.840   4.873   4.874   4.902   4.906
+376 Au  376 Ag  377 Ag  377 Au  378 Ag  378 Au  379 Ag  379 Au                 
+  4.941   4.959   5.035   5.038   5.074   5.077   5.095   5.098
+380 Ag  380 Au  381 Ag  381 Au  382 Ag  382 Au  383 Ag  383 Au                 
+  5.230   5.235   5.243   5.246   5.273   5.275   5.341   5.348
+384 Ag  384 Au  385 Ag  385 Au  386 Ag  386 Au  387 Au  387 Ag                 
+  5.378   5.378   5.385   5.395   5.397   5.433   5.445   5.447
+388 Au  388 Ag  389 Ag  389 Au  390 Ag  390 Au  391 Ag  391 Au                 
+  5.465   5.470   5.488   5.512   5.538   5.538   5.556   5.585
+392 Au  392 Ag  393 Ag  393 Au  394 Ag  394 Au  395 Au  396 Au                 
+  5.589   5.619   5.639   5.685   5.697   5.707   5.707   5.712
+395 Ag  396 Ag  397 Ag  397 Au  398 Ag  399 Ag  398 Au  399 Au                 
+  5.723   5.730   5.740   5.758   5.843   5.844   5.846   5.916
+400 Ag  400 Au  401 Ag  401 Au  402 Ag  402 Au  403 Ag  403 Au                 
+  5.976   6.105   6.112   6.123   6.130   6.134   6.163   6.163
+404 Au  404 Ag  405 Ag  405 Au  406 Au  406 Ag  407 Ag  407 Au                 
+  6.173   6.241   6.290   6.294   6.305   6.321   6.363   6.364
+408 Au  408 Ag  409 Au  409 Ag  410 Au  410 Ag  411 Au  411 Ag                 
+  6.406   6.460   6.470   6.480   6.496   6.537   6.554   6.568
+412 Au  412 Ag  413 Au  413 Ag  414 Au  414 Ag  415 Au  415 Ag                 
+  6.588   6.598   6.615   6.625   6.643   6.644   6.655   6.720
+416 Ag  416 Au  417 Ag  417 Au  418 Ag  418 Au  419 Ag  419 Au                 
+  6.722   6.739   6.802   6.835   6.914   6.914   6.930   6.935
+420 Ag  420 Au  421 Au  421 Ag  422 Ag  422 Au  423 Ag  423 Au                 
+  6.967   6.980   7.025   7.041   7.045   7.051   7.077   7.081
+424 Au  424 Ag  425 Ag  425 Au  426 Ag  426 Au  427 Ag  427 Au                 
+  7.087   7.151   7.169   7.183   7.245   7.277   7.297   7.319
+428 Ag  428 Au  429 Ag  429 Au  430 Ag  430 Au  431 Ag  432 Ag                 
+  7.320   7.343   7.363   7.378   7.390   7.394   7.511   7.511
+431 Au  432 Au  433 Ag  433 Au  434 Ag  434 Au  435 Ag  435 Au                 
+  7.585   7.639   7.671   7.690   7.788   7.865  22.717  22.727
+436 Ag  436 Au  437 Ag  437 Au  438 Au  438 Ag  439 Ag  439 Au                 
+ 22.882  22.882  23.167  23.168  23.233  23.233  23.401  23.404
+440 Au  440 Ag  441 Ag  441 Au  442 Ag  442 Au  443 Ag  443 Au                 
+ 23.447  23.453  23.780  23.781  23.846  23.851  24.075  24.093
+444 Ag  444 Au  445 Ag  445 Au  446 Au  446 Ag  447 Ag  447 Au                 
+ 44.773  44.826  44.832  44.880  44.946  45.051  45.289  45.289
+448 Au  448 Ag  449 Au  449 Ag  450 Ag  450 Au  451 Ag  451 Au                 
+ --------------------------------------------------------------
+
+          Ground-State Mulliken Net Atomic Charges
+
+     Atom                 Charge (a.u.)
+  ----------------------------------------
+      1 C                     0.139023
+      2 C                     0.443803
+      3 O                    -0.513236
+      4 O                    -0.386022
+      5 H                     0.129695
+      6 C                    -0.223616
+      7 C                     0.221587
+      8 O                    -0.388277
+      9 C                     0.370942
+     10 C                    -0.028570
+     11 C                    -0.142107
+     12 O                    -0.286693
+     13 H                     0.345688
+     14 C                    -0.251529
+     15 H                     0.096543
+     16 C                    -0.072906
+     17 H                     0.096766
+     18 H                     0.125388
+     19 H                     0.108104
+     20 H                     0.118659
+     21 H                     0.096756
+     22 C                     0.370942
+     23 C                    -0.251529
+     24 O                    -0.388277
+     25 O                    -0.286693
+     26 H                     0.118659
+     27 H                     0.125388
+     28 H                     0.108104
+     29 H                     0.345688
+     30 O                    -0.386022
+     31 C                     0.443803
+     32 C                     0.221587
+     33 O                    -0.513236
+     34 C                     0.139023
+     35 C                    -0.142107
+     36 C                    -0.223616
+     37 C                    -0.072906
+     38 H                     0.096766
+     39 H                     0.129695
+     40 C                    -0.028570
+     41 H                     0.096756
+     42 H                     0.096543
+  ----------------------------------------
+  Sum of atomic charges =     0.000000
+
+ -----------------------------------------------------------------
+                    Cartesian Multipole Moments
+ -----------------------------------------------------------------
+    Charge (ESU x 10^10)
+                -0.0000
+    Dipole Moment (Debye)
+         X       0.0000      Y      -0.0000      Z      -0.0000
+       Tot       0.0000
+    Quadrupole Moments (Debye-Ang)
+        XX    -115.9904     XY       7.6067     YY    -125.5901
+        XZ     -16.4092     YZ       8.0910     ZZ    -160.9924
+    Octopole Moments (Debye-Ang^2)
+       XXX       0.0000    XXY      -0.0000    XYY       0.0000
+       YYY      -0.0000    XXZ      -0.0000    XYZ       0.0000
+       YYZ      -0.0000    XZZ       0.0000    YZZ      -0.0000
+       ZZZ      -0.0000
+    Hexadecapole Moments (Debye-Ang^3)
+      XXXX  -12434.5534   XXXY     267.4543   XXYY   -2472.2046
+      XYYY    -193.0507   YYYY   -3014.8903   XXXZ    -410.1253
+      XXYZ     170.6632   XYYZ     -19.9925   YYYZ      59.2680
+      XXZZ   -2738.4271   XYZZ     -16.0902   YYZZ    -676.6805
+      XZZZ     -30.8151   YZZZ      19.6227   ZZZZ    -429.2936
+ -----------------------------------------------------------------
+ Total job time:  848.55s(wall), 11581.87s(cpu) 
+ Tue Sep 22 19:13:35 2026
+
+        *************************************************************
+        *                                                           *
+        *  Thank you very much for using Q-Chem.  Have a nice day.  *
+        *                                                           *
+        *************************************************************
+
+
+ 
+User input: 2 of 2 
+ 
+                  Welcome to Q-Chem
+     A Quantum Leap Into The Future Of Chemistry
+
+
+ Q-Chem 6.4 (devel), Q-Chem, Inc., Pleasanton, CA (2025)
+
+ E. Epifanovsky,  A. T. B. Gilbert,  Xintian Feng,  Joonho Lee,  Yuezhi Mao,  
+ N. Mardirossian,  P. Pokhilko,  A. White,  M. Wormit,  M. P. Coons,  
+ A. L. Dempwolff,  Zhengting Gan,  D. Hait,  P. R. Horn,  L. D. Jacobson,  
+ I. Kaliman,  J. Kussmann,  A. W. Lange,  Ka Un Lao,  D. S. Levine,  Jie Liu,  
+ S. C. McKenzie,  A. F. Morrison,  K. D. Nanda,  F. Plasser,  D. R. Rehn,  
+ M. L. Vidal,  Zhi-Qiang You,  Ying Zhu,  Huseyin Aksu,  B. Alam,  
+ B. Albrecht,  A. Aldossary,  E. Alguire,  J. H. Andersen,  
+ J. E. Arias-Martinez,  V. Athavale,  F. Ballesteros,  D. Barton,  K. Begam,  
+ A. Behn,  N. Bellonzi,  Y. A. Bernard,  E. J. Berquist,  H. Burton,  
+ S. Camps,  A. Carreras,  K. Carter-Fenk,  Mathew Chow,  Jeng-Da Chai,  
+ Arnab Chakraborty,  Romit Chakraborty,  Chandrima Chakravarty,  Junhan Chen,  
+ A. D. Chien,  K. D. Closser,  V. Cofer-Shabica,  L. Cunha,  S. Dasgupta,  
+ Jia Deng,  Joseph Dickinson,  M. de Wergifosse,  M. Diedenhofen,  
+ L. B. Dittmer,  Hainam Do,  Wenjie Dou,  S. Ehlert,  Po-Tung Fang,  
+ Anthuan Ferino-Pérez,  S. Fatehi,  Qingguo Feng,  Jonathan Fetherolf,  
+ T. Friedhoff,  Thomas Froitzheim,  Sarai Folkestad,  B. Ganoe,  J. Gayvert,  
+ Qinghui Ge,  G. Gidofalvi,  M. Gimferrer,  G. Giudetti,  M. Goldey,  
+ Montgomery Gray,  J. Gomes,  C. Gonzalez-Espinoza,  S. Gulania,  A. Gunina,  
+ J. A. Gyamfi,  M. W. D. Hanson-Heine,  P. H. P. Harbach,  A. W. Hauser,  
+ M. F. Herbst,  M. Hernandez Vera,  M. Hodecker,  Z. C. Holden,  S. Houck,  
+ Xunkun Huang,  Kerwin Hui,  B. C. Huynh,  K. Ikeda,  M. Ivanov,  
+ Nayanthara K. Jayadev,  Hyunjun Ji,  Zuxin Jin,  Hanjie Jiang,  
+ Subrata Jana,  B. Kaduk,  S. Kaehler,  Richard Kang,  K. Khistyaev,  
+ Jaehoon Kim,  Yongbin Kim,  P. Klunzinger,  Z. Koczor-Benda,  
+ Joong Hoon Koh,  Elena Kolodzeiski,  D. Kosenkov,  Saikiran Kotaru,  
+ L. Koulias,  T. Kowalczyk,  C. M. Krauter,  K. Kue,  A. Kunitsa,  T. Kus,  
+ A. Landau,  C. W. Lander,  K. V. Lawler,  D. Lefrancois,  S. Lehtola,  
+ Rain Li,  Shaozhi Li,  Tao E. Li,  Yi-Pei Li,  Jiashu Liang,  M. Liebenthal,  
+ Hung-Hsuan Lin,  You-Sheng Lin,  Fenglai Liu,  Kuan-Yu Liu,  Xiao Liu,  
+ M. Loipersberger,  A. Luenser,  C. Malbon,  Aniket Mandal,  Manisha,  
+ A. Manjanath,  P. Manohar,  E. Mansoor,  S. F. Manzer,  Shan-Ping Mao,  
+ A. V. Marenich,  T. Markovich,  S. Mason,  F. Matz,  S. A. Maurer,  
+ Samuel May,  Alexandra McIsaac,  P. F. McLaughlin,  M. F. S. J. Menger,  
+ J.-M. Mewes,  S. A. Mewes,  R. E. Moorby,  P. Morgante,  
+ Mohammad Mostafanejad,  Madhubani Mukherjee,  J. W. Mullinax,  Quyen Nguyen,  
+ Avik Kumar Ojha,  K. J. Oosterbaan,  Eno Paenurk,  Xiaoliang Pan,  G. Paran,  
+ V. Parravicini,  R. L. Patterson,  Alexander C. Paul,  Suranjan K. Paul,  
+ F. Pavosevic,  Zheng Pei,  P. Pokhilko,  S. Prager,  E. I. Proynov,  
+ E. Ramos,  B. Rana,  A. E. Rask,  A. Rettig,  R. M. Richard,  F. Rob,  
+ E. Rossomme,  S. Roy,  T. Scheele,  M. Scheurer,  M. Schneider,  
+ P. E. Schneider,  Tim K. Schramm,  N. Sergueev,  S. M. Sharada,  
+ Hengyuan Shen,  W. Skomorowski,  D. W. Small,  C. J. Stein,  
+ Alistair J. Sterling,  Yingli Su,  Yu-Chuan Su,  E. J. Sundstrom,  
+ J. Talbot,  J. A. Tan,  Zhen Tao,  Hung-Hsuan Teh,  J. Thirman,  C. Titeca,  
+ N. Tkachenko,  Hung-Yi Tsai,  T. Tsuchimochi,  N. M. Tubman,  C. Utku,  
+ S. P. Veccham,  O. Vydrov,  Z. Wang,  Markus G. S. Weiss,  Rahel Weiss,  
+ J. Wenzel,  Jonathan Wong,  J. Witte,  H. Wu,  Yanze Wu,  A. Yamada,  
+ Chou-Hsun Yang,  Kun Yao,  S. Yeganeh,  S. R. Yost,  Qi Yu,  A. Zech,  
+ F. Zeller,  Chongxiao Zhao,  T. Zhao,  Igor Ying Zhang,  Xing Zhang,  
+ Yu Zhang,  Zeyi Zhang,  D. Zuev,  A. Aspuru-Guzik,  A. T. Bell,  
+ N. A. Besley,  K. B. Bravaya,  B. R. Brooks,  D. Casanova,  Jeng-Da Chai,  
+ Hsing-Ta Chen,  S. Coriani,  C. J. Cramer,  A. E. DePrince, III,  
+ R. A. DiStasio Jr.,  A. Dreuw,  B. D. Dunietz,  T. R. Furlani,  
+ W. A. Goddard III,  S. Grimme,  S. Hammes-Schiffer,  T. Head-Gordon,  
+ W. J. Hehre,  Chao-Ping Hsu,  T.-C. Jagau,  Yousung Jung,  A. Klamt,  
+ Jing Kong,  D. S. Lambrecht,  Xiangyuan Li,  WanZhen Liang,  N. J. Mayhall,  
+ C. W. McCurdy,  J. B. Neaton,  T. Neudecker,  C. Ochsenfeld,  
+ J. A. Parkhill,  R. Peverati,  V. A. Rassolov,  Haisheng Ren,  Yihan Shao,  
+ L. V. Slipchenko,  R. P. Steele,  J. E. Subotnik,  A. J. W. Thom,  
+ A. Tkatchenko,  D. G. Truhlar,  T. Van Voorhis,  Fan Wang,  
+ T. A. Wesolowski,  K. B. Whaley,  H. L. Woodcock III,  P. M. Zimmerman,  
+ S. Faraji,  P. M. W. Gill,  M. Head-Gordon,  J. M. Herbert,  A. I. Krylov
+
+ Contributors to earlier versions of Q-Chem not listed above: 
+ R. D. Adamson,  B. Austin,  R. Baer,  J. Baker,  G. J. O. Beran,  
+ K. Brandhorst,  S. T. Brown,  E. F. C. Byrd,  Arup K. Chakraborty,  
+ G. K. L. Chan,  Chun-Min Chang,  Yunqing Chen,  C.-L. Cheng,  
+ Siu Hung Chien,  D. M. Chipman,  D. L. Crittenden,  H. Dachsel,  
+ R. J. Doerksen,  A. D. Dutoi,  R. G. Edgar,  J. Fosso-Tande,  
+ L. Fusti-Molnar,  D. Ghosh,  A. Ghysels,  A. Golubeva-Zadorozhnaya,  
+ J. Gonthier,  M. S. Gordon,  S. R. Gwaltney,  G. Hawkins,  J. E. Herr,  
+ A. Heyden,  S. Hirata,  E. G. Hohenstein,  G. Kedziora,  F. J. Keil,  
+ C. Kelley,  Jihan Kim,  R. A. King,  R. Z. Khaliullin,  P. P. Korambath,  
+ W. Kurlancheek,  A. Laurent,  A. M. Lee,  M. S. Lee,  S. V. Levchenko,  
+ Ching Yeh Lin,  D. Liotard,  E. Livshits,  R. C. Lochan,  I. Lotan,  
+ L. A. Martinez-Martinez,  P. E. Maslen,  N. Nair,  D. P. O'Neill,  
+ D. Neuhauser,  E. Neuscamman,  C. M. Oana,  R. Olivares-Amaya,  R. Olson,  
+ T. M. Perrine,  B. Peters,  P. A. Pieniazek,  A. Prociuk,  Y. M. Rhee,  
+ J. Ritchie,  M. A. Rohrdanz,  E. Rosta,  N. J. Russ,  H. F. Schaefer III,  
+ M. W. Schmidt,  N. E. Schultz,  S. Sharma,  N. Shenvi,  C. D. Sherrill,  
+ A. C. Simmonett,  A. Sodt,  T. Stein,  D. Stuck,  K. S. Thanthiriwatte,  
+ V. Vanovschi,  L. Vogt,  Tao Wang,  A. Warshel,  M. A. Watson,  
+ C. F. Williams,  Q. Wu,  X. Xu,  Jun Yang,  W. Zhang,  Yan Zhao
+
+   Please cite Q-Chem as follows:
+  "Software for the frontiers of quantum chemistry:
+   An overview of developments in the Q-Chem 5 package"
+   J. Chem. Phys. 155, 084801 (2021)
+   https://doi.org/10.1063/5.0055522 (open access)
+
+ Q-Chem 6.4.0 for Intel X86 EM64T Linux
+
+ Parts of Q-Chem use Armadillo 12.8.2 (Cortisol Injector).
+ http://arma.sourceforge.net/
+
+ Q-Chem begins on Tue Sep 22 19:13:36 2026  
+
+ Host: holy8a24308.rc.fas.harvard.edu
+0
+
+ Scratch files written to /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//
+ Executable: /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/exe/qcprog.exe
+ Number of threads = 32
+ Processing $rem in /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/config/preferences:
+ Processing $rem in /n/home07/pjrobinson/.qchemrc:
+
+ Checking the input file for inconsistencies... 	...done.
+
+--------------------------------------------------------------
+User input:
+--------------------------------------------------------------
+
+$molecule
+0 1
+--
+0 1
+ C    1.631663   -2.873045    0.771416
+ C    0.946373   -1.594623    0.443732
+ O   -0.046940   -1.216827    1.097883
+ O    4.551921   -1.421361    0.462029
+ H    0.202341   -3.263672    2.322721
+ C    1.083050   -3.645024    1.811609
+ C    2.767945   -3.385586    0.111498
+ O    1.439446   -0.905458   -0.569260
+ C    4.243699   -1.709563   -0.680574
+ C    1.636120   -4.863022    2.187881
+ C    3.316928   -4.612336    0.471340
+ O    3.363223   -2.730471   -0.970518
+ H    0.868559   -0.063236   -0.731919
+ C    4.729159   -1.055228   -1.930779
+ H    1.189108   -5.423702    3.006140
+ C    2.755874   -5.350499    1.512054
+ H    4.186630   -4.975504   -0.075976
+ H    3.873879   -0.617734   -2.462272
+ H    5.183392   -1.785287   -2.611864
+ H    5.447231   -0.272470   -1.673170
+ H    3.190832   -6.311969    1.781684
+--
+0 1
+ C   -4.243699    1.709563    0.680575
+ C   -4.729159    1.055228    1.930779
+ O   -1.439446    0.905458    0.569261
+ O   -3.363223    2.730471    0.970518
+ H   -5.447231    0.272470    1.673170
+ H   -3.873878    0.617734    2.462272
+ H   -5.183392    1.785288    2.611864
+ H   -0.868559    0.063236    0.731919
+ O   -4.551921    1.421361   -0.462029
+ C   -0.946373    1.594623   -0.443732
+ C   -2.767945    3.385586   -0.111499
+ O    0.046940    1.216827   -1.097883
+ C   -1.631663    2.873045   -0.771416
+ C   -3.316928    4.612336   -0.471340
+ C   -1.083049    3.645024   -1.811609
+ C   -2.755874    5.350499   -1.512055
+ H   -4.186630    4.975504    0.075976
+ H   -0.202341    3.263672   -2.322721
+ C   -1.636120    4.863022   -2.187881
+ H   -3.190832    6.311969   -1.781685
+ H   -1.189109    5.423701   -3.006140
+$end
+
+$rem
+   JOBTYPE          BSSE
+   SCF_GUESS        FRAGMO
+   INPUT_BOHR       FALSE
+   METHOD           B97MV-D3S(BJ)
+   BASIS            def2-TZVP
+   MEM_TOTAL        10000
+$end
+--------------------------------------------------------------
+ Adding empirical dispersion correction 
+ ----------------------------------------------------------------
+ Doing -D3S(BJ) with
+ s6  =   1.00000
+ s8  =   0.26410
+ a1  =   0.00000
+ a2  =   5.49590
+ ----------------------------------------------------------------
+ -D3 energy without 3-body term =     -0.0906575169 hartrees
+ Atom  34: (  3.2685549179,  0.9087342320, -0.0504511149)
+         ->(  3.2685548736,  0.9087342657, -0.0504511481)
+ Atom  31: (  1.8431303594,  0.4880706326,  0.0002338081)
+         ->(  1.8431303152,  0.4880706662,  0.0002337749)
+ Atom  33: (  0.9487572699,  1.2997434932,  0.3142370055)
+         ->(  0.9487572257,  1.2997435268,  0.3142369724)
+ Atom  30: (  4.1660622831, -1.8431254501,  1.4834205725)
+         ->(  4.1660622388, -1.8431254165,  1.4834205393)
+ Atom  39: (  2.7147411131,  2.9150508290,  0.4692430415)
+         ->(  2.7147410689,  2.9150508627,  0.4692430083)
+ Atom  36: (  3.5473994260,  2.2597224248,  0.2252425868)
+         ->(  3.5474000606,  2.2597218336,  0.2252429391)
+ Atom  32: (  4.3577711218,  0.0734830502, -0.3749338273)
+         ->(  4.3577709928,  0.0734824955, -0.3749346646)
+ Atom  24: (  1.5892865437, -0.7697072138, -0.3124679736)
+         ->(  1.5892865843, -0.7697065918, -0.3124672026)
+ Atom  22: (  4.0700556592, -2.1748470915,  0.3153672453)
+         ->(  4.0700556998, -2.1748464695,  0.3153680163)
+ Atom  40: (  4.8431167741,  2.7605829067,  0.1899919471)
+         ->(  4.8431167299,  2.7605829404,  0.1899919139)
+ Atom  35: (  5.6557020466,  0.5717227646, -0.4289332980)
+         ->(  5.6557020024,  0.5717227982, -0.4289333311)
+ Atom  25: (  4.1922891945, -1.2712951169, -0.7191427187)
+         ->(  4.1922891503, -1.2712950833, -0.7191427519)
+ Atom  29: (  0.5736637358, -0.9409058177, -0.2823210200)
+         ->(  0.5736636916, -0.9409057840, -0.2823210532)
+ Atom  23: (  3.8163178621, -3.5495517990, -0.2067820072)
+         ->(  3.8163178178, -3.5495517654, -0.2067820404)
+ Atom  42: (  5.0179991356,  3.8090683386,  0.4219876897)
+         ->(  5.0179991418,  3.8090695103,  0.4219868186)
+ Atom  37: (  5.9014826171,  1.9134368274, -0.1423164793)
+         ->(  5.9014824880,  1.9134362727, -0.1423173166)
+ Atom  38: (  6.4645544641, -0.1073604713, -0.6980635522)
+         ->(  6.4645544199, -0.1073604377, -0.6980635854)
+ Atom  27: (  2.8715072219, -3.5523247566, -0.7659926675)
+         ->(  2.8715078565, -3.5523253479, -0.7659923151)
+ Atom  28: (  4.5993491806, -3.8594236335, -0.9096571021)
+         ->(  4.5993484071, -3.8594241131, -0.9096566828)
+ Atom  26: (  3.7547767075, -4.2484223086,  0.6313662955)
+         ->(  3.7547766633, -4.2484222749,  0.6313662623)
+ Atom  41: (  6.9208733170,  2.2937096828, -0.1927993038)
+         ->(  6.9208731879,  2.2937091281, -0.1928001411)
+ ----------------------------------------------------------------
+             Standard Nuclear Orientation (Angstroms)
+    I     Atom           X                Y                Z
+ ----------------------------------------------------------------
+    1      C      -3.2685548743    -0.9087342658     0.0504511481
+    2      C      -1.8431303155    -0.4880706663    -0.0002337749
+    3      O      -0.9487572258    -1.2997435270    -0.3142369724
+    4      O      -4.1660622396     1.8431254168    -1.4834205396
+    5      H      -2.7147410694    -2.9150508632    -0.4692430084
+    6      C      -3.5474000613    -2.2597218340    -0.2252429392
+    7      C      -4.3577709936    -0.0734824955     0.3749346647
+    8      O      -1.5892865846     0.7697065920     0.3124672026
+    9      C      -4.0700557006     2.1748464699    -0.3153680163
+   10      C      -4.8431167308    -2.7605829409    -0.1899919140
+   11      C      -5.6557020035    -0.5717227983     0.4289333312
+   12      O      -4.1922891511     1.2712950835     0.7191427520
+   13      H      -0.5736636917     0.9409057842     0.2823210533
+   14      C      -3.8163178186     3.5495517661     0.2067820405
+   15      H      -5.0179991428    -3.8090695111    -0.4219868187
+   16      C      -5.9014824892    -1.9134362731     0.1423173167
+   17      H      -6.4645544212     0.1073604377     0.6980635855
+   18      H      -2.8715078571     3.5523253485     0.7659923152
+   19      H      -4.5993484080     3.8594241139     0.9096566830
+   20      H      -3.7547766640     4.2484222758    -0.6313662624
+   21      H      -6.9208731892    -2.2937091286     0.1928001412
+   22      C       4.0700557006    -2.1748464699     0.3153680163
+   23      C       3.8163178186    -3.5495517661    -0.2067820405
+   24      O       1.5892865846    -0.7697065920    -0.3124672026
+   25      O       4.1922891511    -1.2712950835    -0.7191427520
+   26      H       3.7547766640    -4.2484222758     0.6313662624
+   27      H       2.8715078571    -3.5523253485    -0.7659923152
+   28      H       4.5993484080    -3.8594241139    -0.9096566830
+   29      H       0.5736636917    -0.9409057842    -0.2823210533
+   30      O       4.1660622396    -1.8431254168     1.4834205396
+   31      C       1.8431303155     0.4880706663     0.0002337749
+   32      C       4.3577709936     0.0734824955    -0.3749346647
+   33      O       0.9487572258     1.2997435270     0.3142369724
+   34      C       3.2685548743     0.9087342658    -0.0504511481
+   35      C       5.6557020035     0.5717227983    -0.4289333312
+   36      C       3.5474000613     2.2597218340     0.2252429392
+   37      C       5.9014824892     1.9134362731    -0.1423173167
+   38      H       6.4645544212    -0.1073604377    -0.6980635855
+   39      H       2.7147410694     2.9150508632     0.4692430084
+   40      C       4.8431167308     2.7605829409     0.1899919140
+   41      H       6.9208731892     2.2937091286    -0.1928001412
+   42      H       5.0179991428     3.8090695111     0.4219868187
+ ----------------------------------------------------------------
+ Molecular Point Group                 Ci    NOp =  2
+ Largest Abelian Subgroup              Ci    NOp =  2
+ Nuclear Repulsion Energy =        2228.77486229 hartrees
+ There are       94 alpha and       94 beta electrons
+ Requested basis set is def2-TZVP
+ There are 350 shells and 902 basis functions
+
+ Total QAlloc Memory Limit  10000 MB
+ Mega-Array Size       188 MB
+ MEM_STATIC part       192 MB
+
+ A cutoff of  1.0D-09 yielded  28447 shell pairs
+ There are    181411 function pairs (    232751 Cartesian)
+ Smallest overlap matrix eigenvalue = 7.85E-06
+
+ Q-Chem warning in module stvman/mkSTV.C, line 305:
+
+ Overlap eigenvalue is smaller than square root of threshold
+ Use THRESH >= 12 to get rid of this warning
+
+
+ Scale SEOQF with 1.000000e-02/1.000000e-01/1.000000e-01
+
+ Standard Electronic Orientation quadrupole field applied
+ Nucleus-field energy     =     0.0000000533 hartrees
+
+ -----------------------------------------------------------------------
+  General SCF calculation program by
+  Eric Jon Sundstrom, Paul Horn, Yuezhi Mao, Dmitri Zuev, Alec White,
+  David Stuck, Shaama M.S., Shane Yost, Joonho Lee, David Small,
+  Daniel Levine, Susi Lehtola, Hugh Burton, Evgeny Epifanovsky,
+  Bang C. Huynh
+ -----------------------------------------------------------------------
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg1/
+ Failed to make child job directory:     /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg1/
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg2/
+ Failed to make child job directory:     /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//Frg2/
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/Frg1.input
+ using default PutDataFrgm: nothing
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 0
+ Done Job For Fragment 0
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/Frg2.input
+ using default PutDataFrgm: nothing
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 1
+ Done Job For Fragment 1
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//FrgBSSE1/
+ Attempting to make child job directory: /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300//FrgBSSE2/
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/FrgBSSE1.input
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 0
+ Done Job For Fragment 0
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+ Creating input file /n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/FrgBSSE2.input
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson/qchem1180300/ 
+ Spawning Job For Fragment 1
+ Done Job For Fragment 1
+ calling putenv with: QCSCRATCH=/n/netscratch/joonholee_lab/Lab/pjrobinson 
+ calling putenv with: QCTHREADS=32 
+ Exchange:  B97M-V      Correlation:  B97M-V
+ Using SG-2 standard quadrature grid
+ Dispersion:   Grimme D3 with Tkachenko Head-Gordon redefinition of C6 (D3S scheme)
+ using 32 threads for integral computing
+ -------------------------------------------------------
+ OpenMP Integral computing Module                
+ Release: version 1.0, May 2013, Q-Chem Inc. Pittsburgh 
+ -------------------------------------------------------
+ A restricted SCF calculation will be
+ performed using DIIS
+ SCF converges when DIIS error is below 1.0e-05
+ User-specified cutoff of 10e-9
+ used for neglect of 2-electron integrals.
+ A cutoff of 10e-9
+ used for neglect of overlap integrals.
+ Incremental Fock algorithm is on at the start.
+ ---------------------------------------
+  Cycle       Energy         DIIS error
+ ---------------------------------------
+    1   -1298.5280997175      5.13e-04  
+    2   -1298.5763502475      2.40e-04  
+    3   -1298.5665257822      4.30e-04  
+    4   -1298.5811698223      4.53e-05  
+    5   -1298.5812883492      2.28e-05  
+    6   -1298.5813183300      1.48e-05  
+    7   -1298.5813364628      3.61e-06  Convergence criterion met
+ ---------------------------------------
+ SCF time:   CPU 618.55s  wall 31.00s 
+ SCF   energy = -1298.58133646
+ Total energy = -1298.58133646
+
+ Q-Chem warning in module /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/libsym/oriorb.F, line  204:
+
+ Quadrupole field failed to resolve orbital degeneracies.
+
+
+ Q-Chem warning in module /n/holylabs/LABS/joonholee_lab/Lab/qchem_base/trunk/libsym/oriorb.F, line  204:
+
+ Quadrupole field failed to resolve orbital degeneracies.
+
+ Integrated density by DFT XC:
+   Number of electrons = 188
+   Numerical integral  =   187.995928439452
+   Relative error      =     0.0021657237 %
+
+ --------------------------------------------------------------
+             Orbital Energies (a.u.) and Symmetries
+ --------------------------------------------------------------
+
+ Alpha MOs, Restricted
+ -- Occupied --                  
+-19.208 -19.208 -19.191 -19.191 -19.153 -19.153 -19.143 -19.143
+  1 Au    1 Ag    2 Ag    2 Au    3 Au    3 Ag    4 Au    4 Ag                 
+-10.331 -10.331 -10.320 -10.320 -10.270 -10.270 -10.218 -10.218
+  5 Au    5 Ag    6 Ag    6 Au    7 Au    7 Ag    8 Ag    8 Au                 
+-10.209 -10.209 -10.205 -10.205 -10.202 -10.202 -10.200 -10.200
+  9 Au    9 Ag   10 Au   10 Ag   11 Au   11 Ag   12 Au   12 Ag                 
+-10.195 -10.195  -1.107  -1.104  -1.100  -1.090  -1.018  -1.017
+ 13 Ag   13 Au   14 Ag   14 Au   15 Ag   15 Au   16 Au   16 Ag                 
+ -1.016  -1.004  -0.859  -0.858  -0.769  -0.767  -0.762  -0.761
+ 17 Au   17 Ag   18 Ag   18 Au   19 Ag   19 Au   20 Ag   20 Au                 
+ -0.728  -0.728  -0.661  -0.647  -0.621  -0.620  -0.590  -0.578
+ 21 Ag   21 Au   22 Ag   22 Au   23 Au   23 Ag   24 Ag   24 Au                 
+ -0.565  -0.559  -0.521  -0.499  -0.491  -0.481  -0.473  -0.472
+ 25 Au   25 Ag   26 Au   26 Ag   27 Au   27 Ag   28 Ag   28 Au                 
+ -0.464  -0.464  -0.461  -0.452  -0.448  -0.445  -0.433  -0.431
+ 29 Au   29 Ag   30 Au   30 Ag   31 Au   31 Ag   32 Ag   32 Au                 
+ -0.427  -0.423  -0.421  -0.420  -0.401  -0.391  -0.390  -0.385
+ 33 Au   33 Ag   34 Au   34 Ag   35 Ag   35 Au   36 Ag   36 Au                 
+ -0.384  -0.368  -0.367  -0.364  -0.356  -0.355  -0.344  -0.343
+ 37 Ag   37 Au   38 Ag   38 Au   39 Ag   39 Au   40 Ag   40 Au                 
+ -0.342  -0.336  -0.308  -0.298  -0.292  -0.290  -0.275  -0.270
+ 41 Ag   41 Au   42 Ag   42 Au   43 Ag   43 Au   44 Ag   44 Au                 
+ -0.259  -0.258  -0.257  -0.257  -0.247  -0.247
+ 45 Au   45 Ag   46 Au   46 Ag   47 Au   47 Ag                                 
+ -- Virtual --                   
+ -0.092  -0.088  -0.048  -0.048  -0.028  -0.028   0.010   0.015
+ 48 Au   48 Ag   49 Ag   49 Au   50 Au   50 Ag   51 Au   51 Ag                 
+  0.024   0.027   0.030   0.032   0.057   0.064   0.070   0.080
+ 52 Ag   52 Au   53 Au   53 Ag   54 Ag   54 Au   55 Ag   55 Au                 
+  0.084   0.086   0.090   0.096   0.098   0.098   0.104   0.113
+ 56 Ag   56 Au   57 Ag   57 Au   58 Au   58 Ag   59 Au   59 Ag                 
+  0.116   0.117   0.123   0.130   0.134   0.138   0.138   0.149
+ 60 Au   60 Ag   61 Ag   61 Au   62 Ag   62 Au   63 Ag   63 Au                 
+  0.150   0.153   0.157   0.170   0.174   0.184   0.188   0.188
+ 64 Au   64 Ag   65 Au   66 Au   65 Ag   66 Ag   67 Ag   67 Au                 
+  0.193   0.194   0.196   0.200   0.200   0.201   0.212   0.216
+ 68 Au   68 Ag   69 Au   69 Ag   70 Au   70 Ag   71 Au   71 Ag                 
+  0.219   0.219   0.234   0.237   0.238   0.240   0.242   0.248
+ 72 Au   72 Ag   73 Ag   73 Au   74 Ag   74 Au   75 Ag   76 Ag                 
+  0.253   0.258   0.268   0.270   0.272   0.272   0.285   0.290
+ 75 Au   76 Au   77 Ag   78 Ag   77 Au   78 Au   79 Ag   79 Au                 
+  0.294   0.296   0.299   0.303   0.307   0.308   0.317   0.321
+ 80 Au   80 Ag   81 Ag   81 Au   82 Au   82 Ag   83 Ag   83 Au                 
+  0.330   0.331   0.334   0.342   0.343   0.348   0.350   0.354
+ 84 Ag   84 Au   85 Ag   85 Au   86 Au   87 Au   86 Ag   87 Ag                 
+  0.358   0.358   0.362   0.367   0.373   0.373   0.382   0.386
+ 88 Au   88 Ag   89 Ag   89 Au   90 Au   90 Ag   91 Ag   91 Au                 
+  0.391   0.392   0.397   0.400   0.403   0.408   0.408   0.412
+ 92 Ag   92 Au   93 Ag   93 Au   94 Ag   95 Ag   94 Au   95 Au                 
+  0.413   0.417   0.422   0.424   0.425   0.430   0.433   0.440
+ 96 Ag   96 Au   97 Ag   98 Ag   97 Au   98 Au   99 Ag   99 Au                 
+  0.448   0.448   0.457   0.458   0.462   0.466   0.469   0.476
+100 Ag  100 Au  101 Ag  101 Au  102 Ag  102 Au  103 Ag  104 Ag                 
+  0.477   0.486   0.492   0.498   0.501   0.502   0.507   0.513
+103 Au  104 Au  105 Au  105 Ag  106 Au  106 Ag  107 Ag  108 Ag                 
+  0.515   0.521   0.536   0.540   0.548   0.551   0.556   0.564
+107 Au  109 Ag  108 Au  110 Ag  109 Au  110 Au  111 Ag  111 Au                 
+  0.571   0.587   0.590   0.590   0.594   0.606   0.611   0.614
+112 Ag  112 Au  113 Ag  113 Au  114 Ag  115 Ag  114 Au  116 Ag                 
+  0.616   0.630   0.630   0.636   0.645   0.649   0.659   0.666
+115 Au  116 Au  117 Au  117 Ag  118 Au  118 Ag  119 Au  119 Ag                 
+  0.668   0.672   0.675   0.685   0.688   0.702   0.704   0.712
+120 Au  121 Au  120 Ag  121 Ag  122 Au  122 Ag  123 Ag  123 Au                 
+  0.713   0.714   0.720   0.724   0.736   0.745   0.747   0.748
+124 Ag  124 Au  125 Au  125 Ag  126 Au  126 Ag  127 Au  127 Ag                 
+  0.755   0.758   0.767   0.767   0.773   0.780   0.783   0.788
+128 Au  128 Ag  129 Ag  129 Au  130 Au  130 Ag  131 Ag  131 Au                 
+  0.799   0.804   0.814   0.815   0.819   0.824   0.825   0.836
+132 Au  132 Ag  133 Ag  133 Au  134 Au  134 Ag  135 Au  135 Ag                 
+  0.846   0.856   0.865   0.868   0.875   0.881   0.884   0.897
+136 Ag  136 Au  137 Ag  137 Au  138 Ag  138 Au  139 Ag  140 Ag                 
+  0.900   0.910   0.915   0.918   0.932   0.934   0.943   0.951
+139 Au  140 Au  141 Au  141 Ag  142 Au  142 Ag  143 Au  143 Ag                 
+  0.961   0.962   0.977   0.987   0.992   0.995   1.002   1.004
+144 Ag  144 Au  145 Au  145 Ag  146 Ag  146 Au  147 Ag  147 Au                 
+  1.011   1.014   1.026   1.030   1.037   1.045   1.049   1.052
+148 Au  148 Ag  149 Ag  149 Au  150 Au  150 Ag  151 Au  151 Ag                 
+  1.069   1.078   1.080   1.093   1.097   1.102   1.110   1.125
+152 Ag  152 Au  153 Ag  153 Au  154 Au  154 Ag  155 Ag  155 Au                 
+  1.129   1.134   1.141   1.144   1.148   1.153   1.155   1.163
+156 Ag  156 Au  157 Au  157 Ag  158 Au  159 Au  158 Ag  159 Ag                 
+  1.183   1.185   1.219   1.225   1.230   1.237   1.238   1.252
+160 Au  160 Ag  161 Au  161 Ag  162 Au  162 Ag  163 Ag  163 Au                 
+  1.257   1.266   1.271   1.273   1.296   1.299   1.307   1.310
+164 Ag  164 Au  165 Ag  165 Au  166 Ag  167 Ag  166 Au  167 Au                 
+  1.322   1.324   1.328   1.345   1.349   1.354   1.377   1.386
+168 Au  168 Ag  169 Ag  169 Au  170 Ag  170 Au  171 Au  171 Ag                 
+  1.394   1.412   1.423   1.427   1.441   1.444   1.447   1.451
+172 Au  172 Ag  173 Au  173 Ag  174 Au  174 Ag  175 Ag  175 Au                 
+  1.468   1.473   1.483   1.483   1.491   1.498   1.503   1.508
+176 Ag  176 Au  177 Au  177 Ag  178 Au  178 Ag  179 Ag  179 Au                 
+  1.509   1.511   1.515   1.524   1.527   1.534   1.538   1.546
+180 Ag  180 Au  181 Ag  181 Au  182 Au  182 Ag  183 Au  183 Ag                 
+  1.548   1.551   1.558   1.558   1.575   1.575   1.598   1.603
+184 Au  184 Ag  185 Ag  185 Au  186 Au  186 Ag  187 Au  187 Ag                 
+  1.605   1.608   1.613   1.614   1.625   1.633   1.637   1.644
+188 Au  188 Ag  189 Ag  189 Au  190 Au  190 Ag  191 Au  191 Ag                 
+  1.645   1.651   1.659   1.663   1.663   1.671   1.687   1.696
+192 Au  192 Ag  193 Au  194 Au  193 Ag  195 Au  194 Ag  195 Ag                 
+  1.699   1.699   1.716   1.722   1.725   1.735   1.744   1.745
+196 Ag  196 Au  197 Au  197 Ag  198 Au  198 Ag  199 Au  199 Ag                 
+  1.760   1.777   1.785   1.789   1.791   1.796   1.799   1.820
+200 Au  200 Ag  201 Au  201 Ag  202 Au  202 Ag  203 Au  204 Au                 
+  1.841   1.866   1.867   1.874   1.892   1.896   1.907   1.917
+203 Ag  204 Ag  205 Au  205 Ag  206 Au  206 Ag  207 Au  207 Ag                 
+  1.918   1.933   1.938   1.947   1.959   1.963   1.967   1.975
+208 Ag  208 Au  209 Ag  209 Au  210 Ag  210 Au  211 Ag  211 Au                 
+  1.983   1.986   2.003   2.013   2.017   2.025   2.033   2.037
+212 Au  212 Ag  213 Au  214 Au  213 Ag  214 Ag  215 Ag  216 Ag                 
+  2.047   2.054   2.065   2.069   2.073   2.085   2.087   2.092
+215 Au  217 Ag  216 Au  217 Au  218 Ag  218 Au  219 Ag  219 Au                 
+  2.098   2.107   2.117   2.120   2.122   2.133   2.136   2.141
+220 Ag  220 Au  221 Ag  222 Ag  221 Au  223 Ag  222 Au  223 Au                 
+  2.168   2.174   2.177   2.177   2.188   2.193   2.194   2.202
+224 Ag  224 Au  225 Au  225 Ag  226 Ag  226 Au  227 Au  227 Ag                 
+  2.212   2.220   2.240   2.245   2.250   2.255   2.261   2.265
+228 Ag  228 Au  229 Ag  229 Au  230 Au  230 Ag  231 Au  231 Ag                 
+  2.265   2.281   2.286   2.298   2.299   2.318   2.321   2.324
+232 Au  232 Ag  233 Ag  234 Ag  233 Au  234 Au  235 Ag  236 Ag                 
+  2.343   2.350   2.366   2.378   2.385   2.398   2.401   2.406
+235 Au  236 Au  237 Ag  237 Au  238 Ag  238 Au  239 Ag  240 Ag                 
+  2.409   2.411   2.424   2.454   2.457   2.460   2.461   2.489
+239 Au  241 Ag  240 Au  242 Ag  241 Au  243 Ag  242 Au  244 Ag                 
+  2.497   2.504   2.530   2.545   2.545   2.568   2.568   2.569
+243 Au  244 Au  245 Ag  245 Au  246 Ag  246 Au  247 Au  247 Ag                 
+  2.582   2.595   2.597   2.604   2.609   2.617   2.617   2.634
+248 Ag  248 Au  249 Ag  250 Ag  249 Au  250 Au  251 Ag  251 Au                 
+  2.636   2.646   2.650   2.660   2.664   2.681   2.691   2.693
+252 Ag  252 Au  253 Ag  253 Au  254 Ag  254 Au  255 Au  255 Ag                 
+  2.699   2.705   2.717   2.718   2.723   2.728   2.728   2.745
+256 Ag  256 Au  257 Ag  257 Au  258 Ag  259 Ag  258 Au  259 Au                 
+  2.746   2.765   2.767   2.773   2.773   2.786   2.789   2.796
+260 Ag  260 Au  261 Ag  261 Au  262 Ag  263 Ag  262 Au  263 Au                 
+  2.803   2.806   2.811   2.811   2.825   2.826   2.842   2.847
+264 Ag  264 Au  265 Ag  265 Au  266 Ag  266 Au  267 Au  267 Ag                 
+  2.857   2.863   2.877   2.879   2.894   2.895   2.899   2.899
+268 Ag  268 Au  269 Au  269 Ag  270 Au  270 Ag  271 Ag  271 Au                 
+  2.907   2.915   2.918   2.925   2.937   2.940   2.945   2.951
+272 Au  272 Ag  273 Au  273 Ag  274 Ag  274 Au  275 Ag  275 Au                 
+  2.956   2.966   2.976   2.977   2.990   2.992   3.003   3.007
+276 Au  276 Ag  277 Ag  277 Au  278 Au  278 Ag  279 Ag  279 Au                 
+  3.017   3.019   3.034   3.037   3.048   3.050   3.054   3.058
+280 Au  280 Ag  281 Ag  281 Au  282 Au  282 Ag  283 Ag  283 Au                 
+  3.069   3.071   3.086   3.086   3.089   3.097   3.104   3.109
+284 Au  284 Ag  285 Au  285 Ag  286 Ag  286 Au  287 Au  287 Ag                 
+  3.134   3.134   3.135   3.146   3.149   3.149   3.156   3.162
+288 Ag  288 Au  289 Au  289 Ag  290 Ag  290 Au  291 Au  291 Ag                 
+  3.185   3.191   3.197   3.202   3.203   3.203   3.212   3.214
+292 Au  292 Ag  293 Au  294 Au  293 Ag  294 Ag  295 Ag  295 Au                 
+  3.222   3.231   3.232   3.243   3.244   3.249   3.258   3.262
+296 Au  296 Ag  297 Au  298 Au  297 Ag  298 Ag  299 Ag  299 Au                 
+  3.267   3.282   3.286   3.293   3.302   3.304   3.309   3.314
+300 Au  300 Ag  301 Au  301 Ag  302 Au  302 Ag  303 Ag  303 Au                 
+  3.318   3.321   3.324   3.329   3.343   3.345   3.350   3.357
+304 Au  304 Ag  305 Au  305 Ag  306 Ag  306 Au  307 Au  307 Ag                 
+  3.366   3.371   3.373   3.380   3.383   3.387   3.394   3.403
+308 Au  308 Ag  309 Au  309 Ag  310 Ag  310 Au  311 Au  311 Ag                 
+  3.405   3.413   3.418   3.427   3.441   3.443   3.448   3.448
+312 Au  312 Ag  313 Au  313 Ag  314 Au  314 Ag  315 Ag  315 Au                 
+  3.458   3.468   3.472   3.478   3.479   3.492   3.492   3.501
+316 Au  316 Ag  317 Au  317 Ag  318 Au  319 Au  318 Ag  320 Au                 
+  3.501   3.504   3.511   3.524   3.527   3.531   3.532   3.539
+319 Ag  320 Ag  321 Au  321 Ag  322 Au  322 Ag  323 Au  323 Ag                 
+  3.542   3.547   3.555   3.561   3.580   3.581   3.596   3.597
+324 Ag  324 Au  325 Ag  325 Au  326 Ag  326 Au  327 Au  327 Ag                 
+  3.606   3.615   3.632   3.635   3.638   3.639   3.655   3.657
+328 Ag  328 Au  329 Ag  329 Au  330 Au  330 Ag  331 Au  331 Ag                 
+  3.672   3.681   3.685   3.690   3.693   3.699   3.743   3.744
+332 Au  332 Ag  333 Au  333 Ag  334 Ag  334 Au  335 Au  335 Ag                 
+  3.749   3.750   3.796   3.798   3.838   3.838   3.859   3.860
+336 Ag  336 Au  337 Au  337 Ag  338 Ag  338 Au  339 Au  339 Ag                 
+  3.894   3.908   3.919   3.923   3.941   3.946   3.957   3.984
+340 Ag  340 Au  341 Au  341 Ag  342 Ag  342 Au  343 Ag  343 Au                 
+  4.000   4.000   4.001   4.004   4.016   4.018   4.029   4.031
+344 Au  344 Ag  345 Au  345 Ag  346 Ag  346 Au  347 Au  347 Ag                 
+  4.043   4.048   4.052   4.058   4.075   4.078   4.117   4.125
+348 Au  348 Ag  349 Ag  349 Au  350 Ag  350 Au  351 Au  351 Ag                 
+  4.175   4.181   4.216   4.217   4.233   4.238   4.261   4.277
+352 Au  352 Ag  353 Ag  353 Au  354 Ag  354 Au  355 Ag  355 Au                 
+  4.305   4.313   4.325   4.333   4.335   4.336   4.337   4.340
+356 Ag  356 Au  357 Ag  357 Au  358 Ag  358 Au  359 Au  359 Ag                 
+  4.367   4.370   4.372   4.374   4.385   4.385   4.409   4.425
+360 Au  360 Ag  361 Ag  361 Au  362 Au  362 Ag  363 Ag  363 Au                 
+  4.439   4.445   4.447   4.451   4.465   4.483   4.497   4.511
+364 Ag  364 Au  365 Au  365 Ag  366 Ag  366 Au  367 Ag  367 Au                 
+  4.523   4.529   4.563   4.570   4.590   4.614   4.671   4.671
+368 Au  368 Ag  369 Ag  369 Au  370 Au  370 Ag  371 Au  371 Ag                 
+  4.692   4.703   4.718   4.726   4.751   4.765   4.771   4.781
+372 Ag  372 Au  373 Ag  373 Au  374 Ag  374 Au  375 Ag  375 Au                 
+  4.807   4.807   4.840   4.841   4.873   4.873   4.902   4.907
+376 Au  376 Ag  377 Ag  377 Au  378 Au  378 Ag  379 Ag  379 Au                 
+  4.942   4.959   5.035   5.038   5.074   5.077   5.094   5.098
+380 Ag  380 Au  381 Ag  381 Au  382 Ag  382 Au  383 Ag  383 Au                 
+  5.230   5.236   5.243   5.246   5.273   5.275   5.341   5.348
+384 Ag  384 Au  385 Ag  385 Au  386 Ag  386 Au  387 Au  387 Ag                 
+  5.377   5.378   5.385   5.395   5.397   5.433   5.445   5.447
+388 Au  388 Ag  389 Ag  389 Au  390 Ag  390 Au  391 Ag  391 Au                 
+  5.465   5.470   5.488   5.512   5.538   5.538   5.556   5.584
+392 Au  392 Ag  393 Ag  393 Au  394 Ag  394 Au  395 Au  396 Au                 
+  5.589   5.619   5.639   5.685   5.697   5.707   5.707   5.712
+395 Ag  396 Ag  397 Ag  397 Au  398 Ag  399 Ag  398 Au  399 Au                 
+  5.723   5.730   5.740   5.758   5.843   5.844   5.846   5.916
+400 Ag  400 Au  401 Ag  401 Au  402 Ag  402 Au  403 Ag  403 Au                 
+  5.976   6.105   6.112   6.123   6.130   6.134   6.163   6.163
+404 Au  404 Ag  405 Ag  405 Au  406 Au  406 Ag  407 Ag  407 Au                 
+  6.173   6.241   6.290   6.294   6.305   6.321   6.363   6.364
+408 Au  408 Ag  409 Au  409 Ag  410 Au  410 Ag  411 Au  411 Ag                 
+  6.406   6.460   6.470   6.480   6.496   6.537   6.554   6.568
+412 Au  412 Ag  413 Au  413 Ag  414 Au  414 Ag  415 Au  415 Ag                 
+  6.588   6.598   6.615   6.625   6.643   6.644   6.655   6.720
+416 Ag  416 Au  417 Ag  417 Au  418 Ag  418 Au  419 Ag  419 Au                 
+  6.722   6.739   6.802   6.835   6.914   6.914   6.930   6.935
+420 Ag  420 Au  421 Au  421 Ag  422 Ag  422 Au  423 Ag  423 Au                 
+  6.967   6.980   7.025   7.041   7.045   7.051   7.077   7.081
+424 Au  424 Ag  425 Ag  425 Au  426 Ag  426 Au  427 Ag  427 Au                 
+  7.087   7.151   7.169   7.183   7.245   7.277   7.296   7.319
+428 Ag  428 Au  429 Ag  429 Au  430 Ag  430 Au  431 Ag  432 Ag                 
+  7.320   7.343   7.363   7.378   7.390   7.394   7.511   7.511
+431 Au  432 Au  433 Ag  433 Au  434 Ag  434 Au  435 Ag  435 Au                 
+  7.585   7.639   7.671   7.690   7.788   7.865  22.717  22.727
+436 Ag  436 Au  437 Ag  437 Au  438 Au  438 Ag  439 Ag  439 Au                 
+ 22.882  22.882  23.167  23.168  23.233  23.233  23.401  23.404
+440 Au  440 Ag  441 Ag  441 Au  442 Ag  442 Au  443 Ag  443 Au                 
+ 23.447  23.453  23.780  23.781  23.846  23.851  24.075  24.093
+444 Ag  444 Au  445 Ag  445 Au  446 Au  446 Ag  447 Ag  447 Au                 
+ 44.773  44.826  44.832  44.880  44.946  45.051  45.288  45.289
+448 Au  448 Ag  449 Au  449 Ag  450 Ag  450 Au  451 Ag  451 Au                 
+
+ Beta MOs, Restricted
+ -- Occupied --                  
+-19.208 -19.208 -19.191 -19.191 -19.153 -19.153 -19.143 -19.143
+  1 Au    1 Ag    2 Ag    2 Au    3 Au    3 Ag    4 Au    4 Ag                 
+-10.331 -10.331 -10.320 -10.320 -10.270 -10.270 -10.218 -10.218
+  5 Au    5 Ag    6 Ag    6 Au    7 Au    7 Ag    8 Ag    8 Au                 
+-10.209 -10.209 -10.205 -10.205 -10.202 -10.202 -10.200 -10.200
+  9 Au    9 Ag   10 Au   10 Ag   11 Au   11 Ag   12 Au   12 Ag                 
+-10.195 -10.195  -1.107  -1.104  -1.100  -1.090  -1.018  -1.017
+ 13 Ag   13 Au   14 Ag   14 Au   15 Ag   15 Au   16 Au   16 Ag                 
+ -1.016  -1.004  -0.859  -0.858  -0.769  -0.767  -0.762  -0.761
+ 17 Au   17 Ag   18 Ag   18 Au   19 Ag   19 Au   20 Ag   20 Au                 
+ -0.728  -0.728  -0.661  -0.647  -0.621  -0.620  -0.590  -0.578
+ 21 Ag   21 Au   22 Ag   22 Au   23 Au   23 Ag   24 Ag   24 Au                 
+ -0.565  -0.559  -0.521  -0.499  -0.491  -0.481  -0.473  -0.472
+ 25 Au   25 Ag   26 Au   26 Ag   27 Au   27 Ag   28 Ag   28 Au                 
+ -0.464  -0.464  -0.461  -0.452  -0.448  -0.445  -0.433  -0.431
+ 29 Au   29 Ag   30 Au   30 Ag   31 Au   31 Ag   32 Ag   32 Au                 
+ -0.427  -0.423  -0.421  -0.420  -0.401  -0.391  -0.390  -0.385
+ 33 Au   33 Ag   34 Au   34 Ag   35 Ag   35 Au   36 Ag   36 Au                 
+ -0.384  -0.368  -0.367  -0.364  -0.356  -0.355  -0.344  -0.343
+ 37 Ag   37 Au   38 Ag   38 Au   39 Ag   39 Au   40 Ag   40 Au                 
+ -0.342  -0.336  -0.308  -0.298  -0.292  -0.290  -0.275  -0.270
+ 41 Ag   41 Au   42 Ag   42 Au   43 Ag   43 Au   44 Ag   44 Au                 
+ -0.259  -0.258  -0.257  -0.257  -0.247  -0.247
+ 45 Au   45 Ag   46 Au   46 Ag   47 Au   47 Ag                                 
+ -- Virtual --                   
+ -0.092  -0.088  -0.048  -0.048  -0.028  -0.028   0.010   0.015
+ 48 Au   48 Ag   49 Ag   49 Au   50 Au   50 Ag   51 Au   51 Ag                 
+  0.024   0.027   0.030   0.032   0.057   0.064   0.070   0.080
+ 52 Ag   52 Au   53 Au   53 Ag   54 Ag   54 Au   55 Ag   55 Au                 
+  0.084   0.086   0.090   0.096   0.098   0.098   0.104   0.113
+ 56 Ag   56 Au   57 Ag   57 Au   58 Au   58 Ag   59 Au   59 Ag                 
+  0.116   0.117   0.123   0.130   0.134   0.138   0.138   0.149
+ 60 Au   60 Ag   61 Ag   61 Au   62 Ag   62 Au   63 Ag   63 Au                 
+  0.150   0.153   0.157   0.170   0.174   0.184   0.188   0.188
+ 64 Au   64 Ag   65 Au   66 Au   65 Ag   66 Ag   67 Ag   67 Au                 
+  0.193   0.194   0.196   0.200   0.200   0.201   0.212   0.216
+ 68 Au   68 Ag   69 Au   69 Ag   70 Au   70 Ag   71 Au   71 Ag                 
+  0.219   0.219   0.234   0.237   0.238   0.240   0.242   0.248
+ 72 Au   72 Ag   73 Ag   73 Au   74 Ag   74 Au   75 Ag   76 Ag                 
+  0.253   0.258   0.268   0.270   0.272   0.272   0.285   0.290
+ 75 Au   76 Au   77 Ag   78 Ag   77 Au   78 Au   79 Ag   79 Au                 
+  0.294   0.296   0.299   0.303   0.307   0.308   0.317   0.321
+ 80 Au   80 Ag   81 Ag   81 Au   82 Au   82 Ag   83 Ag   83 Au                 
+  0.330   0.331   0.334   0.342   0.343   0.348   0.350   0.354
+ 84 Ag   84 Au   85 Ag   85 Au   86 Au   87 Au   86 Ag   87 Ag                 
+  0.358   0.358   0.362   0.367   0.373   0.373   0.382   0.386
+ 88 Au   88 Ag   89 Ag   89 Au   90 Au   90 Ag   91 Ag   91 Au                 
+  0.391   0.392   0.397   0.400   0.403   0.408   0.408   0.412
+ 92 Ag   92 Au   93 Ag   93 Au   94 Ag   95 Ag   94 Au   95 Au                 
+  0.413   0.417   0.422   0.424   0.425   0.430   0.433   0.440
+ 96 Ag   96 Au   97 Ag   98 Ag   97 Au   98 Au   99 Ag   99 Au                 
+  0.448   0.448   0.457   0.458   0.462   0.466   0.469   0.476
+100 Ag  100 Au  101 Ag  101 Au  102 Ag  102 Au  103 Ag  104 Ag                 
+  0.477   0.486   0.492   0.498   0.501   0.502   0.507   0.513
+103 Au  104 Au  105 Au  105 Ag  106 Au  106 Ag  107 Ag  108 Ag                 
+  0.515   0.521   0.536   0.540   0.548   0.551   0.556   0.564
+107 Au  109 Ag  108 Au  110 Ag  109 Au  110 Au  111 Ag  111 Au                 
+  0.571   0.587   0.590   0.590   0.594   0.606   0.611   0.614
+112 Ag  112 Au  113 Ag  113 Au  114 Ag  115 Ag  114 Au  116 Ag                 
+  0.616   0.630   0.630   0.636   0.645   0.649   0.659   0.666
+115 Au  116 Au  117 Au  117 Ag  118 Au  118 Ag  119 Au  119 Ag                 
+  0.668   0.672   0.675   0.685   0.688   0.702   0.704   0.712
+120 Au  121 Au  120 Ag  121 Ag  122 Au  122 Ag  123 Ag  123 Au                 
+  0.713   0.714   0.720   0.724   0.736   0.745   0.747   0.748
+124 Ag  124 Au  125 Au  125 Ag  126 Au  126 Ag  127 Au  127 Ag                 
+  0.755   0.758   0.767   0.767   0.773   0.780   0.783   0.788
+128 Au  128 Ag  129 Ag  129 Au  130 Au  130 Ag  131 Ag  131 Au                 
+  0.799   0.804   0.814   0.815   0.819   0.824   0.825   0.836
+132 Au  132 Ag  133 Ag  133 Au  134 Au  134 Ag  135 Au  135 Ag                 
+  0.846   0.856   0.865   0.868   0.875   0.881   0.884   0.897
+136 Ag  136 Au  137 Ag  137 Au  138 Ag  138 Au  139 Ag  140 Ag                 
+  0.900   0.910   0.915   0.918   0.932   0.934   0.943   0.951
+139 Au  140 Au  141 Au  141 Ag  142 Au  142 Ag  143 Au  143 Ag                 
+  0.961   0.962   0.977   0.987   0.992   0.995   1.002   1.004
+144 Ag  144 Au  145 Au  145 Ag  146 Ag  146 Au  147 Ag  147 Au                 
+  1.011   1.014   1.026   1.030   1.037   1.045   1.049   1.052
+148 Au  148 Ag  149 Ag  149 Au  150 Au  150 Ag  151 Au  151 Ag                 
+  1.069   1.078   1.080   1.093   1.097   1.102   1.110   1.125
+152 Ag  152 Au  153 Ag  153 Au  154 Au  154 Ag  155 Ag  155 Au                 
+  1.129   1.134   1.141   1.144   1.148   1.153   1.155   1.163
+156 Ag  156 Au  157 Au  157 Ag  158 Au  159 Au  158 Ag  159 Ag                 
+  1.183   1.185   1.219   1.225   1.230   1.237   1.238   1.252
+160 Au  160 Ag  161 Au  161 Ag  162 Au  162 Ag  163 Ag  163 Au                 
+  1.257   1.266   1.271   1.273   1.296   1.299   1.307   1.310
+164 Ag  164 Au  165 Ag  165 Au  166 Ag  167 Ag  166 Au  167 Au                 
+  1.322   1.324   1.328   1.345   1.349   1.354   1.377   1.386
+168 Au  168 Ag  169 Ag  169 Au  170 Ag  170 Au  171 Au  171 Ag                 
+  1.394   1.412   1.423   1.427   1.441   1.444   1.447   1.451
+172 Au  172 Ag  173 Au  173 Ag  174 Au  174 Ag  175 Ag  175 Au                 
+  1.468   1.473   1.483   1.483   1.491   1.498   1.503   1.508
+176 Ag  176 Au  177 Au  177 Ag  178 Au  178 Ag  179 Ag  179 Au                 
+  1.509   1.511   1.515   1.524   1.527   1.534   1.538   1.546
+180 Ag  180 Au  181 Ag  181 Au  182 Au  182 Ag  183 Au  183 Ag                 
+  1.548   1.551   1.558   1.558   1.575   1.575   1.598   1.603
+184 Au  184 Ag  185 Ag  185 Au  186 Au  186 Ag  187 Au  187 Ag                 
+  1.605   1.608   1.613   1.614   1.625   1.633   1.637   1.644
+188 Au  188 Ag  189 Ag  189 Au  190 Au  190 Ag  191 Au  191 Ag                 
+  1.645   1.651   1.659   1.663   1.663   1.671   1.687   1.696
+192 Au  192 Ag  193 Au  194 Au  193 Ag  195 Au  194 Ag  195 Ag                 
+  1.699   1.699   1.716   1.722   1.725   1.735   1.744   1.745
+196 Ag  196 Au  197 Au  197 Ag  198 Au  198 Ag  199 Au  199 Ag                 
+  1.760   1.777   1.785   1.789   1.791   1.796   1.799   1.820
+200 Au  200 Ag  201 Au  201 Ag  202 Au  202 Ag  203 Au  204 Au                 
+  1.841   1.866   1.867   1.874   1.892   1.896   1.907   1.917
+203 Ag  204 Ag  205 Au  205 Ag  206 Au  206 Ag  207 Au  207 Ag                 
+  1.918   1.933   1.938   1.947   1.959   1.963   1.967   1.975
+208 Ag  208 Au  209 Ag  209 Au  210 Ag  210 Au  211 Ag  211 Au                 
+  1.983   1.986   2.003   2.013   2.017   2.025   2.033   2.037
+212 Au  212 Ag  213 Au  214 Au  213 Ag  214 Ag  215 Ag  216 Ag                 
+  2.047   2.054   2.065   2.069   2.073   2.085   2.087   2.092
+215 Au  217 Ag  216 Au  217 Au  218 Ag  218 Au  219 Ag  219 Au                 
+  2.098   2.107   2.117   2.120   2.122   2.133   2.136   2.141
+220 Ag  220 Au  221 Ag  222 Ag  221 Au  223 Ag  222 Au  223 Au                 
+  2.168   2.174   2.177   2.177   2.188   2.193   2.194   2.202
+224 Ag  224 Au  225 Au  225 Ag  226 Ag  226 Au  227 Au  227 Ag                 
+  2.212   2.220   2.240   2.245   2.250   2.255   2.261   2.265
+228 Ag  228 Au  229 Ag  229 Au  230 Au  230 Ag  231 Au  231 Ag                 
+  2.265   2.281   2.286   2.298   2.299   2.318   2.321   2.324
+232 Au  232 Ag  233 Ag  234 Ag  233 Au  234 Au  235 Ag  236 Ag                 
+  2.343   2.350   2.366   2.378   2.385   2.398   2.401   2.406
+235 Au  236 Au  237 Ag  237 Au  238 Ag  238 Au  239 Ag  240 Ag                 
+  2.409   2.411   2.424   2.454   2.457   2.460   2.461   2.489
+239 Au  241 Ag  240 Au  242 Ag  241 Au  243 Ag  242 Au  244 Ag                 
+  2.497   2.504   2.530   2.545   2.545   2.568   2.568   2.569
+243 Au  244 Au  245 Ag  245 Au  246 Ag  246 Au  247 Au  247 Ag                 
+  2.582   2.595   2.597   2.604   2.609   2.617   2.617   2.634
+248 Ag  248 Au  249 Ag  250 Ag  249 Au  250 Au  251 Ag  251 Au                 
+  2.636   2.646   2.650   2.660   2.664   2.681   2.691   2.693
+252 Ag  252 Au  253 Ag  253 Au  254 Ag  254 Au  255 Au  255 Ag                 
+  2.699   2.705   2.717   2.718   2.723   2.728   2.728   2.745
+256 Ag  256 Au  257 Ag  257 Au  258 Ag  259 Ag  258 Au  259 Au                 
+  2.746   2.765   2.767   2.773   2.773   2.786   2.789   2.796
+260 Ag  260 Au  261 Ag  261 Au  262 Ag  263 Ag  262 Au  263 Au                 
+  2.803   2.806   2.811   2.811   2.825   2.826   2.842   2.847
+264 Ag  264 Au  265 Ag  265 Au  266 Ag  266 Au  267 Au  267 Ag                 
+  2.857   2.863   2.877   2.879   2.894   2.895   2.899   2.899
+268 Ag  268 Au  269 Au  269 Ag  270 Au  270 Ag  271 Ag  271 Au                 
+  2.907   2.915   2.918   2.925   2.937   2.940   2.945   2.951
+272 Au  272 Ag  273 Au  273 Ag  274 Ag  274 Au  275 Ag  275 Au                 
+  2.956   2.966   2.976   2.977   2.990   2.992   3.003   3.007
+276 Au  276 Ag  277 Ag  277 Au  278 Au  278 Ag  279 Ag  279 Au                 
+  3.017   3.019   3.034   3.037   3.048   3.050   3.054   3.058
+280 Au  280 Ag  281 Ag  281 Au  282 Au  282 Ag  283 Ag  283 Au                 
+  3.069   3.071   3.086   3.086   3.089   3.097   3.104   3.109
+284 Au  284 Ag  285 Au  285 Ag  286 Ag  286 Au  287 Au  287 Ag                 
+  3.134   3.134   3.135   3.146   3.149   3.149   3.156   3.162
+288 Ag  288 Au  289 Au  289 Ag  290 Ag  290 Au  291 Au  291 Ag                 
+  3.185   3.191   3.197   3.202   3.203   3.203   3.212   3.214
+292 Au  292 Ag  293 Au  294 Au  293 Ag  294 Ag  295 Ag  295 Au                 
+  3.222   3.231   3.232   3.243   3.244   3.249   3.258   3.262
+296 Au  296 Ag  297 Au  298 Au  297 Ag  298 Ag  299 Ag  299 Au                 
+  3.267   3.282   3.286   3.293   3.302   3.304   3.309   3.314
+300 Au  300 Ag  301 Au  301 Ag  302 Au  302 Ag  303 Ag  303 Au                 
+  3.318   3.321   3.324   3.329   3.343   3.345   3.350   3.357
+304 Au  304 Ag  305 Au  305 Ag  306 Ag  306 Au  307 Au  307 Ag                 
+  3.366   3.371   3.373   3.380   3.383   3.387   3.394   3.403
+308 Au  308 Ag  309 Au  309 Ag  310 Ag  310 Au  311 Au  311 Ag                 
+  3.405   3.413   3.418   3.427   3.441   3.443   3.448   3.448
+312 Au  312 Ag  313 Au  313 Ag  314 Au  314 Ag  315 Ag  315 Au                 
+  3.458   3.468   3.472   3.478   3.479   3.492   3.492   3.501
+316 Au  316 Ag  317 Au  317 Ag  318 Au  319 Au  318 Ag  320 Au                 
+  3.501   3.504   3.511   3.524   3.527   3.531   3.532   3.539
+319 Ag  320 Ag  321 Au  321 Ag  322 Au  322 Ag  323 Au  323 Ag                 
+  3.542   3.547   3.555   3.561   3.580   3.581   3.596   3.597
+324 Ag  324 Au  325 Ag  325 Au  326 Ag  326 Au  327 Au  327 Ag                 
+  3.606   3.615   3.632   3.635   3.638   3.639   3.655   3.657
+328 Ag  328 Au  329 Ag  329 Au  330 Au  330 Ag  331 Au  331 Ag                 
+  3.672   3.681   3.685   3.690   3.693   3.699   3.743   3.744
+332 Au  332 Ag  333 Au  333 Ag  334 Ag  334 Au  335 Au  335 Ag                 
+  3.749   3.750   3.796   3.798   3.838   3.838   3.859   3.860
+336 Ag  336 Au  337 Au  337 Ag  338 Ag  338 Au  339 Au  339 Ag                 
+  3.894   3.908   3.919   3.923   3.941   3.946   3.957   3.984
+340 Ag  340 Au  341 Au  341 Ag  342 Ag  342 Au  343 Ag  343 Au                 
+  4.000   4.000   4.001   4.004   4.016   4.018   4.029   4.031
+344 Au  344 Ag  345 Au  345 Ag  346 Ag  346 Au  347 Au  347 Ag                 
+  4.043   4.048   4.052   4.058   4.075   4.078   4.117   4.125
+348 Au  348 Ag  349 Ag  349 Au  350 Ag  350 Au  351 Au  351 Ag                 
+  4.175   4.181   4.216   4.217   4.233   4.238   4.261   4.277
+352 Au  352 Ag  353 Ag  353 Au  354 Ag  354 Au  355 Ag  355 Au                 
+  4.305   4.313   4.325   4.333   4.335   4.336   4.337   4.340
+356 Ag  356 Au  357 Ag  357 Au  358 Ag  358 Au  359 Au  359 Ag                 
+  4.367   4.370   4.372   4.374   4.385   4.385   4.409   4.425
+360 Au  360 Ag  361 Ag  361 Au  362 Au  362 Ag  363 Ag  363 Au                 
+  4.439   4.445   4.447   4.451   4.465   4.483   4.497   4.511
+364 Ag  364 Au  365 Au  365 Ag  366 Ag  366 Au  367 Ag  367 Au                 
+  4.523   4.529   4.563   4.570   4.590   4.614   4.671   4.671
+368 Au  368 Ag  369 Ag  369 Au  370 Au  370 Ag  371 Au  371 Ag                 
+  4.692   4.703   4.718   4.726   4.751   4.765   4.771   4.781
+372 Ag  372 Au  373 Ag  373 Au  374 Ag  374 Au  375 Ag  375 Au                 
+  4.807   4.807   4.840   4.841   4.873   4.873   4.902   4.907
+376 Au  376 Ag  377 Ag  377 Au  378 Au  378 Ag  379 Ag  379 Au                 
+  4.942   4.959   5.035   5.038   5.074   5.077   5.094   5.098
+380 Ag  380 Au  381 Ag  381 Au  382 Ag  382 Au  383 Ag  383 Au                 
+  5.230   5.236   5.243   5.246   5.273   5.275   5.341   5.348
+384 Ag  384 Au  385 Ag  385 Au  386 Ag  386 Au  387 Au  387 Ag                 
+  5.377   5.378   5.385   5.395   5.397   5.433   5.445   5.447
+388 Au  388 Ag  389 Ag  389 Au  390 Ag  390 Au  391 Ag  391 Au                 
+  5.465   5.470   5.488   5.512   5.538   5.538   5.556   5.584
+392 Au  392 Ag  393 Ag  393 Au  394 Ag  394 Au  395 Au  396 Au                 
+  5.589   5.619   5.639   5.685   5.697   5.707   5.707   5.712
+395 Ag  396 Ag  397 Ag  397 Au  398 Ag  399 Ag  398 Au  399 Au                 
+  5.723   5.730   5.740   5.758   5.843   5.844   5.846   5.916
+400 Ag  400 Au  401 Ag  401 Au  402 Ag  402 Au  403 Ag  403 Au                 
+  5.976   6.105   6.112   6.123   6.130   6.134   6.163   6.163
+404 Au  404 Ag  405 Ag  405 Au  406 Au  406 Ag  407 Ag  407 Au                 
+  6.173   6.241   6.290   6.294   6.305   6.321   6.363   6.364
+408 Au  408 Ag  409 Au  409 Ag  410 Au  410 Ag  411 Au  411 Ag                 
+  6.406   6.460   6.470   6.480   6.496   6.537   6.554   6.568
+412 Au  412 Ag  413 Au  413 Ag  414 Au  414 Ag  415 Au  415 Ag                 
+  6.588   6.598   6.615   6.625   6.643   6.644   6.655   6.720
+416 Ag  416 Au  417 Ag  417 Au  418 Ag  418 Au  419 Ag  419 Au                 
+  6.722   6.739   6.802   6.835   6.914   6.914   6.930   6.935
+420 Ag  420 Au  421 Au  421 Ag  422 Ag  422 Au  423 Ag  423 Au                 
+  6.967   6.980   7.025   7.041   7.045   7.051   7.077   7.081
+424 Au  424 Ag  425 Ag  425 Au  426 Ag  426 Au  427 Ag  427 Au                 
+  7.087   7.151   7.169   7.183   7.245   7.277   7.296   7.319
+428 Ag  428 Au  429 Ag  429 Au  430 Ag  430 Au  431 Ag  432 Ag                 
+  7.320   7.343   7.363   7.378   7.390   7.394   7.511   7.511
+431 Au  432 Au  433 Ag  433 Au  434 Ag  434 Au  435 Ag  435 Au                 
+  7.585   7.639   7.671   7.690   7.788   7.865  22.717  22.727
+436 Ag  436 Au  437 Ag  437 Au  438 Au  438 Ag  439 Ag  439 Au                 
+ 22.882  22.882  23.167  23.168  23.233  23.233  23.401  23.404
+440 Au  440 Ag  441 Ag  441 Au  442 Ag  442 Au  443 Ag  443 Au                 
+ 23.447  23.453  23.780  23.781  23.846  23.851  24.075  24.093
+444 Ag  444 Au  445 Ag  445 Au  446 Au  446 Ag  447 Ag  447 Au                 
+ 44.773  44.826  44.832  44.880  44.946  45.051  45.288  45.289
+448 Au  448 Ag  449 Au  449 Ag  450 Ag  450 Au  451 Ag  451 Au                 
+ --------------------------------------------------------------
+
+          Ground-State Mulliken Net Atomic Charges
+
+     Atom                 Charge (a.u.)
+  ----------------------------------------
+      1 C                     0.140355
+      2 C                     0.443971
+      3 O                    -0.513393
+      4 O                    -0.386205
+      5 H                     0.129701
+      6 C                    -0.224694
+      7 C                     0.220186
+      8 O                    -0.388373
+      9 C                     0.371125
+     10 C                    -0.027565
+     11 C                    -0.140943
+     12 O                    -0.286681
+     13 H                     0.345734
+     14 C                    -0.251533
+     15 H                     0.096537
+     16 C                    -0.073899
+     17 H                     0.096773
+     18 H                     0.125411
+     19 H                     0.108109
+     20 H                     0.118668
+     21 H                     0.096715
+     22 C                     0.371125
+     23 C                    -0.251533
+     24 O                    -0.388373
+     25 O                    -0.286681
+     26 H                     0.118668
+     27 H                     0.125411
+     28 H                     0.108109
+     29 H                     0.345734
+     30 O                    -0.386205
+     31 C                     0.443971
+     32 C                     0.220186
+     33 O                    -0.513393
+     34 C                     0.140355
+     35 C                    -0.140943
+     36 C                    -0.224694
+     37 C                    -0.073899
+     38 H                     0.096773
+     39 H                     0.129701
+     40 C                    -0.027565
+     41 H                     0.096715
+     42 H                     0.096537
+  ----------------------------------------
+  Sum of atomic charges =     0.000000
+
+ -----------------------------------------------------------------
+                    Cartesian Multipole Moments
+ -----------------------------------------------------------------
+    Charge (ESU x 10^10)
+                -0.0000
+    Dipole Moment (Debye)
+         X      -0.0000      Y      -0.0000      Z      -0.0000
+       Tot       0.0000
+    Quadrupole Moments (Debye-Ang)
+        XX    -115.9931     XY       7.6154     YY    -125.5812
+        XZ     -16.4148     YZ       8.0936     ZZ    -160.9956
+    Octopole Moments (Debye-Ang^2)
+       XXX      -0.0000    XXY      -0.0000    XYY      -0.0000
+       YYY      -0.0000    XXZ      -0.0000    XYZ      -0.0000
+       YYZ      -0.0000    XZZ       0.0000    YZZ       0.0000
+       ZZZ       0.0000
+    Hexadecapole Moments (Debye-Ang^3)
+      XXXX  -12434.3553   XXXY     267.7387   XXYY   -2471.9969
+      XYYY    -193.1193   YYYY   -3014.7823   XXXZ    -410.2119
+      XXYZ     170.7191   XYYZ     -20.0237   YYYZ      59.2775
+      XXZZ   -2738.4844   XYZZ     -16.0677   YYZZ    -676.6842
+      XZZZ     -30.8320   YZZZ      19.6302   ZZZZ    -429.2982
+ -----------------------------------------------------------------
+
+ ---------------------------------------------------------------------
+ *                     Fragment's binding energy                     *
+ ---------------------------------------------------------------------
+    Fragment           E(TOTAL)         E(CP-CORR)           DE(BSSE)
+ ---------------------------------------------------------------------
+           1    -649.2707444802    -649.2712835609       0.0005390806
+           2    -649.2707444802    -649.2712835609       0.0005390807
+     Complex   -1298.5813364628
+ ---------------------------------------------------------------------
+  DE, kJ/mol    -104.6208590687    -101.7901129792
+ ---------------------------------------------------------------------
+
+ Total job time:  245.91s(wall), 2473.78s(cpu) 
+ Tue Sep 22 19:17:42 2026
+
+        *************************************************************
+        *                                                           *
+        *  Thank you very much for using Q-Chem.  Have a nice day.  *
+        *                                                           *
+        *************************************************************
+
+
