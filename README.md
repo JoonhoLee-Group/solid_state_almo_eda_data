@@ -1,6 +1,6 @@
 This repository contains scripts and data supporting the manuscript
 
-> * Chemical Origins of Non-Bonded Interactions Within and Between Solids* 
+> *Chemical Origins of Non-Bonded Interactions Within and Between Solids*.
 
 ## Directory Structure
 
